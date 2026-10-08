@@ -36,6 +36,18 @@ const saveM = async (body: object) => {
   return result;
 };
 
+const getBeaconListM = async (body: object) => {
+  const result = await Fetch.request('PORM020201SVC', 'getBeaconListM', {
+    body: JSON.stringify({
+      PORM020201F1: body,
+    }),
+  });
+  if (result.TYPE === -1) {
+    Util.toastMsg(result.MSG, 'error');
+  }
+  return result.PORM020201G1;
+};
+
 const saveBeaconM = async (body: object) => {
   const result = await Fetch.request('PORM020201SVC', 'saveBeaconM', {
     body: JSON.stringify({
@@ -67,6 +79,8 @@ const getCurrentBeaconRecordM = async (body: object) => {
 };
 
 export {
+  // 등록된 비콘리스트 조회
+  getBeaconListM,
   // 최근 비콘으로 등록된 기록 조회
   getCurrentBeaconRecordM,
   // 특정월의 출퇴근 관련 정보 조회

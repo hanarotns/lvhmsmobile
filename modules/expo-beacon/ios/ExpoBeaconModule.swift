@@ -1,8 +1,7 @@
 import CoreLocation
 import ExpoModulesCore
 
-// iOS는 CoreBluetooth 스캔 결과에서 iBeacon 광고를 제거하므로
-// (react-native-ble-plx로는 절대 수신 불가) CoreLocation ranging으로 받는다.
+// iOS에서는 CoreLocation ranging으로 등록된 UUID의 iBeacon을 감지한다.
 public class ExpoBeaconModule: Module {
   private var locationManager: CLLocationManager?
   private var delegate: BeaconLocationDelegate?
@@ -25,7 +24,6 @@ public class ExpoBeaconModule: Module {
       }
     }
 
-    // 위치 권한(사용하는 동안). 아직 결정 전이면 시스템 팝업 응답까지 기다린다.
     AsyncFunction("requestAuthorization") { (promise: Promise) in
       let manager = self.setUpManagerIfNeeded()
       let status = manager.authorizationStatus
@@ -41,14 +39,17 @@ public class ExpoBeaconModule: Module {
       return CLLocationManager.isRangingAvailable()
     }
 
+    // 기존 API 호환용
     Function("startRanging") { (uuidString: String) in
-      guard let uuid = UUID(uuidString: uuidString) else {
-        self.sendEvent("onError", ["message": "Invalid beacon UUID: \(uuidString)"])
-        return
-      }
       DispatchQueue.main.async {
-        let manager = self.setUpManagerIfNeeded()
-        manager.startRangingBeacons(satisfying: CLBeaconIdentityConstraint(uuid: uuid))
+        self.startRangingForUuids([uuidString])
+      }
+    }
+
+    // 서버에서 조회한 여러 UUID를 동시에 ranging한다.
+    Function("startRangingMultiple") { (uuidStrings: [String]) in
+      DispatchQueue.main.async {
+        self.startRangingForUuids(uuidStrings)
       }
     }
 
@@ -56,6 +57,21 @@ public class ExpoBeaconModule: Module {
       DispatchQueue.main.async {
         self.stopAllRanging()
       }
+    }
+  }
+
+  private func startRangingForUuids(_ uuidStrings: [String]) {
+    let manager = setUpManagerIfNeeded()
+    stopAllRanging()
+
+    var seen = Set<UUID>()
+    for uuidString in uuidStrings {
+      guard let uuid = UUID(uuidString: uuidString) else {
+        sendEvent("onError", ["message": "Invalid beacon UUID: \(uuidString)"])
+        continue
+      }
+      guard seen.insert(uuid).inserted else { continue }
+      manager.startRangingBeacons(satisfying: CLBeaconIdentityConstraint(uuid: uuid))
     }
   }
 
@@ -80,7 +96,6 @@ public class ExpoBeaconModule: Module {
   }
 
   fileprivate func handleAuthorizationChange(_ status: CLAuthorizationStatus) {
-    // 매니저 생성 직후에도 현재 상태로 한 번 호출된다. 결정 전이면 무시.
     if status == .notDetermined { return }
     let result = Self.authorizationString(status)
     let promises = pendingAuthorizationPromises
@@ -129,7 +144,6 @@ public class ExpoBeaconModule: Module {
   }
 }
 
-// Module은 NSObject가 아니므로 delegate를 별도 객체로 둔다.
 private class BeaconLocationDelegate: NSObject, CLLocationManagerDelegate {
   weak var module: ExpoBeaconModule?
 

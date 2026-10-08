@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, StyleSheet, View } from 'react-native';
+import { Animated, Platform, StyleSheet, View } from 'react-native';
 
 import { Icon, LVButton, LVColors, Text } from '@/src/components';
 import { Util } from '@/src/lib';
@@ -26,6 +26,7 @@ interface EmployeeInfo {
 
 interface BeaconAttendanceScreenProps {
   empInfo: EmployeeInfo;
+  setLoading: (loading: boolean) => void;
 }
 
 type Tone = 'searching' | 'detected' | 'problem';
@@ -129,12 +130,18 @@ const BeaconAttendanceScreen = ({
   empInfo,
   setLoading,
 }: BeaconAttendanceScreenProps) => {
-  const [currentRecord, setCurrentRecord] = useState({});
+  const [currentRecord, setCurrentRecord] = useState<{
+    WA_LOG_DATETIME?: string;
+    WAT_AREA_NAME?: string;
+  }>({});
+  const [beaconUuids, setBeaconUuids] = useState<string[]>([]);
+  const [beaconListLoaded, setBeaconListLoaded] = useState(false);
+  const [beaconListValid, setBeaconListValid] = useState(false);
 
   const isFocused = useIsFocused();
 
   const { status, matchedBeacon, error, startScan, stopScan } =
-    useBeaconScanner();
+    useBeaconScanner(beaconUuids);
 
   /**
    * 스캔 시작 시각
@@ -145,14 +152,63 @@ const BeaconAttendanceScreen = ({
   const scanStartedAtRef = useRef<number | null>(null);
 
   useEffect(() => {
-    mount();
+    void mount();
   }, []);
 
   const mount = async () => {
     const payload = {};
     const result = await WLOAction.getCurrentBeaconRecordM(payload);
-    setCurrentRecord(result);
+    setCurrentRecord(result ?? {});
   };
+
+  // TODO: getBeaconListM은 실제 서버 API 이름으로 교체하고 응답 구조를 확인해야 한다.
+  useEffect(() => {
+    if (!isFocused) return;
+    let cancelled = false;
+    setBeaconListLoaded(false);
+    setBeaconListValid(false);
+    setBeaconUuids([]);
+
+    const loadBeaconUuids = async () => {
+      try {
+        const result = await (WLOAction as any).getBeaconListM({
+          COMPANY_CODE: empInfo?.COMPANY_CODE,
+        });
+        // 예상 응답: [{ UUID: '...' }] 또는 { data: [{ UUID: '...' }] }
+
+        console.log('@@ result', result);
+        const list = Array.isArray(result) ? result : result?.data;
+        if (!Array.isArray(list))
+          throw new Error('비콘 UUID 조회 응답 형식이 올바르지 않습니다.');
+        const uuids = [
+          ...new Set(
+            list.map((item: any) =>
+              String(item.UUID ?? '')
+                .trim()
+                .toLowerCase(),
+            ),
+          ),
+        ].filter((uuid) =>
+          /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(uuid),
+        );
+        if (!cancelled) {
+          setBeaconUuids(uuids);
+          setBeaconListValid(true);
+        }
+      } catch (e) {
+        console.error('[BEACON] UUID 목록 조회 실패:', e);
+        if (!cancelled)
+          Util.toastMsg('비콘 목록을 불러오지 못했습니다.', 'error');
+      } finally {
+        if (!cancelled) setBeaconListLoaded(true);
+      }
+    };
+
+    void loadBeaconUuids();
+    return () => {
+      cancelled = true;
+    };
+  }, [isFocused, empInfo?.COMPANY_CODE]);
 
   const handleSave = async () => {
     const deviceInfo = await AsyncStorage.getItem('deviceInfo');
@@ -183,10 +239,23 @@ const BeaconAttendanceScreen = ({
       },
     ];
     setLoading(true);
-    await WLOAction.saveBeaconM(payload);
-    setLoading(false);
+    try {
+      await WLOAction.saveBeaconM(payload);
+    } finally {
+      setLoading(false);
+    }
     const payload2 = {};
     const result = await WLOAction.getCurrentBeaconRecordM(payload2);
+
+    if (
+      !Util.isEmpty(currentRecord) &&
+      !Util.isEmpty(result) &&
+      currentRecord?.WA_LOG_DATETIME === result?.WA_LOG_DATETIME
+    ) {
+      Util.toastMsg('출입 가능한 비콘이 확인되지 않았습니다.', 'error');
+      return;
+    }
+
     setCurrentRecord(result);
   };
 
@@ -196,7 +265,12 @@ const BeaconAttendanceScreen = ({
    * ============================================================================
    */
   useEffect(() => {
-    if (isFocused) {
+    if (
+      isFocused &&
+      beaconListLoaded &&
+      beaconListValid &&
+      (beaconUuids.length > 0 || Platform.OS === 'android')
+    ) {
       scanStartedAtRef.current = Date.now();
 
       console.log('');
@@ -217,7 +291,14 @@ const BeaconAttendanceScreen = ({
 
       stopScan();
     }
-  }, [isFocused, startScan, stopScan]);
+  }, [
+    isFocused,
+    beaconListLoaded,
+    beaconListValid,
+    beaconUuids,
+    startScan,
+    stopScan,
+  ]);
 
   /**
    * ============================================================================

@@ -6,7 +6,6 @@ import { State } from 'react-native-ble-plx';
 import ExpoBeacon from '@/modules/expo-beacon';
 
 import { bleManager } from './bleManager';
-import { TARGET_BEACON_UUID, TARGET_MAJOR, TARGET_MINOR } from './constants';
 import { findIBeaconInRawScanRecord, parseIBeacon } from './parseIBeacon';
 import { requestBlePermissions } from './permissions';
 
@@ -32,20 +31,16 @@ const EMIT_INTERVAL_MS = 1000;
 const STALE_TIMEOUT_MS = 10000;
 const STALE_CHECK_INTERVAL_MS = 1000;
 
-function matchesTarget(beacon: { uuid: string; major: number; minor: number }) {
-  if (beacon.uuid.toLowerCase() !== TARGET_BEACON_UUID.toLowerCase()) {
-    return false;
-  }
-  if (TARGET_MAJOR !== undefined && beacon.major !== TARGET_MAJOR) {
-    return false;
-  }
-  if (TARGET_MINOR !== undefined && beacon.minor !== TARGET_MINOR) {
-    return false;
-  }
-  return true;
-}
+// iOS/Android 모두 서버에서 조회한 UUID 목록만 감지 대상으로 사용한다.
+// Major/Minor 등록 여부는 서버에서 최종 검증한다.
+export function useBeaconScanner(beaconUuids: string[] = []) {
+  const uuidKey = [...new Set(beaconUuids.map((uuid) => uuid.trim().toLowerCase()))]
+    .filter((uuid) => /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(uuid))
+    .sort()
+    .join(',');
+  const uuidKeyRef = useRef(uuidKey);
+  uuidKeyRef.current = uuidKey;
 
-export function useBeaconScanner() {
   const [status, setStatus] = useState<BeaconScanStatus>('idle');
   const [matchedBeacon, setMatchedBeacon] = useState<MatchedBeacon | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -136,7 +131,11 @@ export function useBeaconScanner() {
         const beacon =
           findIBeaconInRawScanRecord(device.rawScanRecord) ??
           parseIBeacon(device.manufacturerData);
-        if (!beacon || !matchesTarget(beacon)) return;
+        if (!beacon) return;
+
+        // Android도 서버에서 조회한 UUID 목록에 포함된 비콘만 화면에 반영한다.
+        const uuids = uuidKeyRef.current.split(',').filter(Boolean);
+        if (!uuids.includes(beacon.uuid.toLowerCase())) return;
 
         reportBeacon(beacon, device.rssi);
       },
@@ -153,11 +152,17 @@ export function useBeaconScanner() {
       return;
     }
 
+    const uuids = uuidKeyRef.current.split(',').filter(Boolean);
+    if (!uuids.length) {
+      failScan('스캔할 비콘 UUID가 등록되지 않았습니다.');
+      return;
+    }
+
     rangingSubsRef.current = [
       ExpoBeacon.addListener('onBeacons', ({ beacons }) => {
         // rssi 0은 이번 주기에 신호를 못 받은 비콘(proximity unknown)이다.
         const strongest = beacons
-          .filter((beacon) => beacon.rssi !== 0 && matchesTarget(beacon))
+          .filter((beacon) => beacon.rssi !== 0 && uuids.includes(beacon.uuid.toLowerCase()))
           .sort((a, b) => b.rssi - a.rssi)[0];
         if (!strongest) return;
 
@@ -167,7 +172,7 @@ export function useBeaconScanner() {
         failScan(message);
       }),
     ];
-    ExpoBeacon.startRanging(TARGET_BEACON_UUID);
+    ExpoBeacon.startRangingMultiple(uuids);
   }, [failScan, reportBeacon]);
 
   /**
@@ -175,6 +180,7 @@ export function useBeaconScanner() {
    */
   const beginScan = useCallback(() => {
     if (isScanningRef.current) return;
+    if (!uuidKeyRef.current) return;
 
     setStatus('scanning');
     setMatchedBeacon(null);
@@ -232,6 +238,16 @@ export function useBeaconScanner() {
 
     beginScan();
   }, [beginScan]);
+
+
+  // 서버 UUID 목록이 갱신되면 Android/iOS 모두 기존 스캔을 중지하고 다시 시작한다.
+  useEffect(() => {
+    if (!wantScanRef.current) return;
+    stopRawScan();
+    setMatchedBeacon(null);
+    setStatus('scanning');
+    if (uuidKey) beginScan();
+  }, [uuidKey, beginScan, stopRawScan]);
 
   // 블루투스를 껐다 켜는 경우를 따라가기 위한 구독.
   // 일회성 확인만 하면 사용자가 스캔 중 BT를 토글했을 때 복구되지 않는다.

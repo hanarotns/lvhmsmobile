@@ -21,6 +21,7 @@ declare class ExpoBeaconModule extends NativeModule<ExpoBeaconEvents> {
   requestAuthorization(): Promise<BeaconAuthorization>;
   isRangingAvailable(): boolean;
   startRanging(uuid: string): void;
+  startRangingMultiple(uuids: string[]): void;
   stopRanging(): void;
 }
 
