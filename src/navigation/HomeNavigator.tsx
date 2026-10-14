@@ -12,6 +12,7 @@ import ETC010301 from '../screens/Etc/ETC010301';
 import ETC010401 from '../screens/Etc/ETC010401';
 import ETC010402 from '../screens/Etc/ETC010402';
 import ETC010403 from '../screens/Etc/ETC010403';
+import ETC010501 from '../screens/Etc/ETC010501';
 // 근태
 import WLO010101 from '../screens/WorkLog/WLO010101';
 // 휴가
@@ -96,6 +97,11 @@ export const HomeNavigator = (props) => (
       name='ETC010403'
       component={ETC010403}
       options={{ title: '증명서 현황 상세' }}
+    />
+    <Stack.Screen
+      name='ETC010501'
+      component={ETC010501}
+      options={{ title: '입사기록카드' }}
     />
     <Stack.Screen
       name='WLO010101'

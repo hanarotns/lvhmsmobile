@@ -143,6 +143,23 @@ const ETC010101 = () => {
               <Text style={styles.menuText}>결재선 설정</Text>
             </TouchableOpacity>
             <Divider />
+            <TouchableOpacity
+              onPress={() => {
+                const isCheckMenuPermi = menuInfo.some(
+                  (item) => item.CODE === 'MMETC010501',
+                );
+                if (isCheckMenuPermi) {
+                  movingScreen.navigate('ETC010501');
+                } else {
+                  Alert.alert('알림', '서비스 준비중입니다.');
+                }
+              }}
+              style={styles.menuButton}
+            >
+              <Icon name='view-grid-outline' color='#373747' />
+              <Text style={styles.menuText}>입사기록카드</Text>
+            </TouchableOpacity>
+            <Divider />
           </View>
           <View style={styles.floatingButton}>
             <TouchableOpacity onPress={logout} style={styles.menuButton}>
