@@ -1,3 +1,4 @@
+import { Util } from '@/src/lib';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import React, { useState } from 'react';
@@ -13,9 +14,6 @@ import {
   View,
 } from 'react-native';
 import { FieldConfig, Option } from '../Etc/data/personnelData';
-
-export const formatDisplayDate = (v?: string) =>
-  v?.length === 8 ? `${v.slice(0, 4)}.${v.slice(4, 6)}.${v.slice(6, 8)}` : '';
 
 const toDate = (v?: string) =>
   v?.length === 8
@@ -152,7 +150,7 @@ export const DateField = ({
         }}
       >
         <Text style={value ? s.value : s.placeholder}>
-          {formatDisplayDate(value) || '날짜를 선택해주세요.'}
+          {Util.convertDateTime(value) || '날짜를 선택해주세요.'}
         </Text>
         <Ionicons name='calendar-outline' size={18} color='#657687' />
       </TouchableOpacity>

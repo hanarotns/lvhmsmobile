@@ -25,7 +25,6 @@ import {
   ComboField,
   DateField,
   FileField,
-  formatDisplayDate,
   InputField,
 } from '../components/PersonnelForm';
 import RecordSection from '../components/RecordSection';
@@ -51,6 +50,7 @@ import {
   yesNoOptions,
 } from './data/personnelData';
 
+import { Util } from '@/src/lib';
 import * as EmpAction from './ActionEmp';
 
 type SectionKey =
@@ -308,7 +308,7 @@ export default function ETC010501() {
                 <Text style={s.sub}>{basicInfo.empId}</Text>
                 <Text style={s.department}>{basicInfo.department}</Text>
                 <Text style={s.sub}>
-                  입사일 {formatDisplayDate(basicInfo.enterDate)}
+                  입사일 {Util.convertDateTime(basicInfo.enterDate)}
                 </Text>
               </View>
             </View>
