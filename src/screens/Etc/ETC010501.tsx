@@ -46,7 +46,6 @@ import {
   familyFields,
   genderOptions,
   languageFields,
-  lunarOptions,
   militaryOptions,
   veteranTypeOptions,
   yesNoOptions,
@@ -346,20 +345,6 @@ export default function ETC010501() {
                   residentNo: formatResidentNo(v),
                 }))
               }
-            />
-            <DateField
-              label='생년월일'
-              required
-              value={basicInfo.birthDate}
-              onChange={(birthDate) =>
-                setBasicInfo((p) => ({ ...p, birthDate }))
-              }
-            />
-            <ComboField
-              label='생년월일 구분'
-              value={basicInfo.lunarYn}
-              options={lunarOptions}
-              onChange={(lunarYn) => setBasicInfo((p) => ({ ...p, lunarYn }))}
             />
             <ComboField
               label='성별'
