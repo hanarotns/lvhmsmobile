@@ -62,7 +62,8 @@
           "neverForLocation": false
         }
       ],
-      "./plugins/withBeaconScanPermission"
+      "./plugins/withBeaconScanPermission",
+      "expo-font"
     ],
     "experiments": {
       "typedRoutes": true,
