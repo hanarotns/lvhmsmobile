@@ -107,17 +107,26 @@ export default function ETC010501() {
     // const res01 = await EmpAction.getSessionEmpInfo(); // @@ HMS 테이블 안쓰는지 확인
     const res02 = await EmpAction.get2(payload);
     const res03 = await EmpAction.getTBase(payload);
+    setBasicInfo({ ...res02, ...res03?.['0'] });
     const res04 = await EmpAction.getTBody(payload);
+    setMilitaryInfo(res04?.['0']);
     const res05 = await EmpAction.getTBankAcct(payload);
+    setAccountList(res05);
     // const res06 = await EmpAction.getTAsset(payload); // @@ 회사자산
     // const res07 = await EmpAction.getTAppoint(payload); // @@ 발령
     const res08 = await EmpAction.getTFamily(payload);
+    setFamilyList(res08);
     const res09 = await EmpAction.getTCareer(payload);
+    setCareerList(res09);
     const res10 = await EmpAction.getTSchool(payload);
+    setEducationList(res10);
     // const res11 = await EmpAction.getTAward(payload); // @@ 포상
     const res12 = await EmpAction.getTLicence(payload);
+    setCertificateList(res12);
     const res13 = await EmpAction.getTLanguage(payload);
+    setLanguageList(res13);
     const res14 = await EmpAction.getTEvaluation_Overseas(payload);
+    setLanguageList(res14);
 
     setLoading(false);
   };
@@ -304,11 +313,11 @@ export default function ETC010501() {
                 <Ionicons name='person' size={40} color='#A7B0B9' />
               </View>
               <View style={s.profileText}>
-                <Text style={s.empName}>{basicInfo.empName}</Text>
-                <Text style={s.sub}>{basicInfo.empId}</Text>
-                <Text style={s.department}>{basicInfo.department}</Text>
+                <Text style={s.empName}>{basicInfo?.EMP_NAME_KO}</Text>
+                <Text style={s.sub}>{basicInfo?.EMP_ID}</Text>
+                <Text style={s.department}>{basicInfo?.DEPT_NAME}</Text>
                 <Text style={s.sub}>
-                  입사일 {Util.convertDateTime(basicInfo.enterDate)}
+                  입사일 {Util.convertDateTime(basicInfo?.ENTER_DATE)}
                 </Text>
               </View>
             </View>
@@ -316,53 +325,58 @@ export default function ETC010501() {
             <InputField
               label='휴대전화'
               required
-              value={basicInfo.phone}
+              value={basicInfo?.MOBILE_NO}
               keyboardType='phone-pad'
-              onChange={(phone) => setBasicInfo((p) => ({ ...p, phone }))}
+              onChange={(MOBILE_NO) =>
+                setBasicInfo((p) => ({ ...p, MOBILE_NO }))
+              }
             />
             <InputField
               label='현주소'
               required
-              value={basicInfo.address}
-              onChange={(address) => setBasicInfo((p) => ({ ...p, address }))}
+              value={basicInfo?.HOME_ADDRESS}
+              onChange={(HOME_ADDRESS) =>
+                setBasicInfo((p) => ({ ...p, HOME_ADDRESS }))
+              }
             />
             <InputField
               label='이메일'
               required
-              value={basicInfo.email}
+              value={basicInfo?.EMAIL}
               keyboardType='email-address'
-              onChange={(email) => setBasicInfo((p) => ({ ...p, email }))}
+              onChange={(EMAIL) => setBasicInfo((p) => ({ ...p, EMAIL }))}
             />
             <InputField
               label='주민등록번호'
               required
-              value={basicInfo.residentNo}
+              value={basicInfo?.REGIENT_NO}
               keyboardType='number-pad'
               maxLength={14}
               onChange={(v) =>
                 setBasicInfo((p) => ({
                   ...p,
-                  residentNo: formatResidentNo(v),
+                  REGIENT_NO: formatResidentNo(v),
                 }))
               }
             />
             <ComboField
               label='성별'
-              value={basicInfo.gender}
+              value={basicInfo?.GENDER}
               options={genderOptions}
-              onChange={(gender) => setBasicInfo((p) => ({ ...p, gender }))}
+              onChange={(GENDER) => setBasicInfo((p) => ({ ...p, GENDER }))}
             />
             <ComboField
               label='혈액형'
-              value={basicInfo.bloodType}
+              value={basicInfo?.BLOOD_TYPE}
               options={bloodTypeOptions}
-              onChange={(bloodType) =>
-                setBasicInfo((p) => ({ ...p, bloodType }))
+              onChange={(BLOOD_TYPE) =>
+                setBasicInfo((p) => ({ ...p, BLOOD_TYPE }))
               }
             />
+            {/* @@ 추후 추가 @@ */}
             <FileField
               label='기타 첨부파일'
-              fileName={basicInfo.etcFileName}
+              fileName={basicInfo?.etcFileName}
               onChange={(etcFileName) =>
                 setBasicInfo((p) => ({ ...p, etcFileName }))
               }
@@ -376,6 +390,7 @@ export default function ETC010501() {
             onPress={() => toggle('military')}
           >
             <SubTitle title='보훈정보' />
+            {/* @@ 추후 추가 @@ */}
             <ComboField
               label='보훈종류'
               value={militaryInfo.veteranType}
@@ -386,86 +401,86 @@ export default function ETC010501() {
             />
             <ComboField
               label='보훈여부'
-              value={militaryInfo.veteranYn}
+              value={militaryInfo?.MERITS_FLAG}
               options={yesNoOptions}
               onChange={(veteranYn) =>
-                setMilitaryInfo((p) => ({ ...p, veteranYn }))
+                setMilitaryInfo((p) => ({ ...p, MERITS_FLAG }))
               }
             />
             <InputField
               label='보훈번호'
-              value={militaryInfo.veteranNo}
-              onChange={(veteranNo) =>
-                setMilitaryInfo((p) => ({ ...p, veteranNo }))
+              value={militaryInfo?.MERITS_NO}
+              onChange={(MERITS_NO) =>
+                setMilitaryInfo((p) => ({ ...p, MERITS_NO }))
               }
             />
             <SubTitle title='장애정보' />
             <InputField
               label='장애등급'
-              value={militaryInfo.disabilityGrade}
-              onChange={(disabilityGrade) =>
-                setMilitaryInfo((p) => ({ ...p, disabilityGrade }))
+              value={militaryInfo.DISABLED_LEVEL}
+              onChange={(DISABLED_LEVEL) =>
+                setMilitaryInfo((p) => ({ ...p, DISABLED_LEVEL }))
               }
             />
             <ComboField
               label='장애유무'
-              value={militaryInfo.disabilityYn}
+              value={militaryInfo.DISABLED_FLAG}
               options={yesNoOptions}
-              onChange={(disabilityYn) =>
-                setMilitaryInfo((p) => ({ ...p, disabilityYn }))
+              onChange={(DISABLED_FLAG) =>
+                setMilitaryInfo((p) => ({ ...p, DISABLED_FLAG }))
               }
             />
             <DateField
               label='장애인정일'
-              value={militaryInfo.disabilityDate}
-              onChange={(disabilityDate) =>
-                setMilitaryInfo((p) => ({ ...p, disabilityDate }))
+              value={militaryInfo.DISABILITY_RECOGNITION_DATE}
+              onChange={(DISABILITY_RECOGNITION_DATE) =>
+                setMilitaryInfo((p) => ({ ...p, DISABILITY_RECOGNITION_DATE }))
               }
             />
             <InputField
               label='장애내역'
-              value={militaryInfo.disabilityDetail}
+              value={militaryInfo.DISABLED_DETAIL}
               multiline
-              onChange={(disabilityDetail) =>
-                setMilitaryInfo((p) => ({ ...p, disabilityDetail }))
+              onChange={(DISABLED_DETAIL) =>
+                setMilitaryInfo((p) => ({ ...p, DISABLED_DETAIL }))
               }
             />
             <FileField
               label='장애내역 첨부'
-              fileName={militaryInfo.disabilityFileName}
-              onChange={(disabilityFileName) =>
-                setMilitaryInfo((p) => ({ ...p, disabilityFileName }))
+              fileName={militaryInfo.DISABLED_ATTACH_NO}
+              onChange={(DISABLED_ATTACH_NO) =>
+                setMilitaryInfo((p) => ({ ...p, DISABLED_ATTACH_NO }))
               }
             />
             <SubTitle title='병역정보' />
             <ComboField
               label='병역'
-              value={militaryInfo.militaryType}
+              value={militaryInfo.MILITARY_SERVICE}
               options={militaryOptions}
-              onChange={(militaryType) =>
-                setMilitaryInfo((p) => ({ ...p, militaryType }))
+              onChange={(MILITARY_SERVICE) =>
+                setMilitaryInfo((p) => ({ ...p, MILITARY_SERVICE }))
               }
             />
             <InputField
               label='병역 면제사유'
-              value={militaryInfo.militaryExemptionReason}
+              value={militaryInfo.EXEMPTION_REASON}
               placeholder='면제인 경우 입력해주세요.'
-              onChange={(militaryExemptionReason) =>
-                setMilitaryInfo((p) => ({ ...p, militaryExemptionReason }))
+              onChange={(EXEMPTION_REASON) =>
+                setMilitaryInfo((p) => ({ ...p, EXEMPTION_REASON }))
               }
             />
             <DateField
               label='병역 시작일'
-              value={militaryInfo.militaryStartDate}
-              onChange={(militaryStartDate) =>
-                setMilitaryInfo((p) => ({ ...p, militaryStartDate }))
+              value={militaryInfo.MILITARY_S_DATE}
+              onChange={(MILITARY_S_DATE) =>
+                setMilitaryInfo((p) => ({ ...p, MILITARY_S_DATE }))
               }
             />
             <DateField
               label='병역 종료일'
-              value={militaryInfo.militaryEndDate}
-              onChange={(militaryEndDate) =>
-                setMilitaryInfo((p) => ({ ...p, militaryEndDate }))
+              value={militaryInfo.MILITARY_E_DATE}
+              onChange={(MILITARY_E_DATE) =>
+                setMilitaryInfo((p) => ({ ...p, MILITARY_E_DATE }))
               }
             />
           </SimpleAccordion>
