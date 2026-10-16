@@ -19,6 +19,7 @@ import { useSessionStore } from '@/src/stores/sessionStore';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import * as icon from '@/src/assets/images';
+import { useBeaconScanner } from '@/src/beacon/useBeaconScanner';
 import {
   Icon,
   KeyboardAwareScrollView,
@@ -49,6 +50,7 @@ import * as Action from './Action';
 import BeaconAttendanceScreen from './BeaconAttendanceScreen';
 import LaborNoticeScreen from './LaborNoticeScreen';
 import LaborNoticeScreenNEW from './LaborNoticeScreen_NEW';
+import LocationStatusBar from './LocationStatusBar';
 import SecondAuthScreen from './SecondAuthScreen';
 dayjs.extend(customParseFormat);
 
@@ -82,6 +84,148 @@ const MYH010101 = ({ navigation }) => {
   const [laborRefusal, setLaborRefusal] = useState({});
   const [isSecondAuthScreen, setIsSecondAuthScreen] = useState(false);
   const [offsiteInfo, setOffsiteInfo] = useState({});
+  const [beaconList, setBeaconList] = useState<any[]>([]);
+  const [beaconUuids, setBeaconUuids] = useState<string[]>([]);
+  const [beaconLoading, setBeaconLoading] = useState(true);
+  const { matchedBeacon, startScan, stopScan } = useBeaconScanner(beaconUuids);
+  // 비콘 목록 조회 및 최초 스캔 유예 중에는 GPS 조회를 보류한다.
+  const [beaconScanReady, setBeaconScanReady] = useState(false);
+  const [trackerLoading, setTrackerLoading] = useState(true);
+  const trackerLoadingRef = useRef(true);
+  const finishTrackerLoading = () => {
+    trackerLoadingRef.current = false;
+    setTrackerLoading(false);
+  };
+  const beginTrackerLoading = () => {
+    trackerLoadingRef.current = true;
+    setTrackerLoading(true);
+  };
+  const registeredBeaconRef = useRef<any>(null);
+  const beaconLoadingRef = useRef(true);
+  const beaconScanReadyRef = useRef(false);
+  const gpsRequestRef = useRef(false);
+  const gpsEpochRef = useRef(0);
+  const gpsAllowed = () =>
+    !registeredBeaconRef.current &&
+    !beaconLoadingRef.current &&
+    beaconScanReadyRef.current;
+
+  const loadBeaconList = async () => {
+    beaconLoadingRef.current = true;
+    setBeaconLoading(true);
+    try {
+      const result = await (WLOAction as any).getBeaconListM({
+        COMPANY_CODE: empInfo?.COMPANY_CODE,
+      });
+      const list = Array.isArray(result) ? result : result?.data;
+      if (!Array.isArray(list)) throw new Error('비콘 목록 응답 형식 오류');
+      setBeaconList(list);
+      setBeaconUuids([
+        ...new Set(
+          list
+            .map((item: any) =>
+              String(item.UUID ?? '')
+                .trim()
+                .toLowerCase(),
+            )
+            .filter((uuid: string) =>
+              /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(uuid),
+            ),
+        ),
+      ]);
+    } catch (e) {
+      console.error('[HOME] 비콘 목록 조회 실패:', e);
+      setBeaconList([]);
+      setBeaconUuids([]);
+    } finally {
+      beaconLoadingRef.current = false;
+      setBeaconLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!isFocused || !empInfo?.COMPANY_CODE) {
+      stopScan();
+      return;
+    }
+    void loadBeaconList();
+    return () => stopScan();
+  }, [isFocused, empInfo?.COMPANY_CODE]);
+
+  useEffect(() => {
+    if (isFocused && !beaconLoading && beaconUuids.length > 0) {
+      void startScan();
+    } else {
+      stopScan();
+    }
+    return () => stopScan();
+  }, [isFocused, beaconLoading, beaconUuids, startScan, stopScan]);
+
+  const registeredBeacon =
+    matchedBeacon &&
+    beaconList.find(
+      (item: any) =>
+        String(item.UUID ?? '')
+          .trim()
+          .toLowerCase() ===
+          String(matchedBeacon.uuid ?? '')
+            .trim()
+            .toLowerCase() &&
+        Number(item.MAJOR) === Number(matchedBeacon.major) &&
+        Number(item.MINOR) === Number(matchedBeacon.minor),
+    );
+  // 최신 스캔 결과를 비동기 콜백에서도 즉시 참조한다.
+  registeredBeaconRef.current = registeredBeacon || null;
+  const previousBeaconKeyRef = useRef('');
+  const beaconKey = registeredBeacon
+    ? `${registeredBeacon.UUID}:${registeredBeacon.MAJOR}:${registeredBeacon.MINOR}`
+    : '';
+  if (beaconKey !== previousBeaconKeyRef.current) {
+    previousBeaconKeyRef.current = beaconKey;
+    gpsEpochRef.current += 1;
+  }
+
+  useEffect(() => {
+    if (registeredBeacon) finishTrackerLoading();
+  }, [beaconKey]);
+
+  useEffect(() => {
+    beaconScanReadyRef.current = false;
+    setBeaconScanReady(false);
+    if (!isFocused || beaconLoading) return;
+    if (beaconUuids.length === 0) {
+      beaconScanReadyRef.current = true;
+      setBeaconScanReady(true);
+      return;
+    }
+    // 최초 스캔 결과를 기다린 뒤 비콘이 없을 때만 GPS를 허용
+    const timer = setTimeout(() => {
+      beaconScanReadyRef.current = true;
+      setBeaconScanReady(true);
+    }, 2500);
+    return () => clearTimeout(timer);
+  }, [isFocused, beaconLoading, beaconUuids]);
+
+  console.log('## registeredBeacon.BEACON_NAME', registeredBeacon);
+
+  const trackerStatus = registeredBeacon
+    ? 'BEACON'
+    : nearestOffice?.ET_STATUS === 'Y'
+      ? 'GPS'
+      : 'NONE';
+  const trackerLocationName = registeredBeacon
+    ? String(registeredBeacon.BEACON_NAME ?? '비콘 감지')
+    : nearestOffice?.ET_STATUS === 'Y'
+      ? String(nearestOffice?.ET_AREA_NAME ?? '')
+      : typeof address === 'string' && address
+        ? address
+        : '근무지에서 벗어나 있어요.';
+
+  const refreshTracker = () => {
+    beginTrackerLoading();
+    void loadBeaconList();
+    // GPS는 비콘 우선 확인 후 아래 effect에서 필요할 때만 조회
+  };
 
   // 화면 정의하기
   const notice1 = laborNotice1;
@@ -134,18 +278,15 @@ const MYH010101 = ({ navigation }) => {
 
   useEffect(() => {
     if (isSecondAuthScreen || !isFocused || isVisibleModal) return;
-    // @@ mount일 때 제외 (중복 동작하지 않도록)
-    if (!Util.isEmpty(empInfo)) {
-      getLatLon();
-    }
-    const interval = setInterval(async () => {
-      await getLatLon();
+    if (!Util.isEmpty(empInfo) && gpsAllowed()) void getLatLon();
+    const interval = setInterval(() => {
+      if (gpsAllowed()) void getLatLon();
     }, 30000);
 
     return () => {
       clearInterval(interval);
     };
-  }, [isSecondAuthScreen, isFocused, isVisibleModal]);
+  }, [isSecondAuthScreen, isFocused, isVisibleModal, beaconScanReady]);
 
   // 환경설정 후 화면 돌아왔을 때 한 번 더 체크
   // @@ 앱권한 추가 시, 계속 호출해서 일단 제거
@@ -173,11 +314,8 @@ const MYH010101 = ({ navigation }) => {
 
   // 위치(position)가 세팅되면 그때 사무소 조회하기
   useEffect(() => {
-    if (!Util.isEmpty(position)) {
-      setNearestOffice({});
-      getNearOfficeM();
-    }
-  }, [position]);
+    if (!Util.isEmpty(position) && gpsAllowed()) void getNearOfficeM();
+  }, [position, beaconScanReady, registeredBeacon]);
 
   // 사원정보 저장 후, 나머지 정보도 확인.
   useEffect(() => {
@@ -196,7 +334,9 @@ const MYH010101 = ({ navigation }) => {
     const isPassDeviceId = empInfo?.MOBILE_ID === deviceId;
 
     // testerId 확인
-    const isTesterId = sessionInfo?.USER_ID === 'shpark93.ha'; // @@ 임시로 지정함.
+    const isTesterId = sessionInfo?.USER_ID === 'shpark93'; // @@ 임시로 지정함.
+
+    console.log('@@ isTesterId', isTesterId);
 
     if (!isQa && !isPassDeviceId && !isTesterId) {
       setIsSecondAuthScreen(true);
@@ -206,8 +346,11 @@ const MYH010101 = ({ navigation }) => {
       await getLaborInfo();
       setIsSecondAuthScreen(false);
       setCoverLoading(false);
-      await checkAboutLocation();
-      await getLatLon();
+      // GPS는 비콘 스캔이 끝난 후 필요할 때만 조회한다.
+      if (gpsAllowed()) {
+        await checkAboutLocation();
+        await getLatLon();
+      }
     }
   };
 
@@ -336,20 +479,31 @@ const MYH010101 = ({ navigation }) => {
    * 위경도 가져오기
    */
   const getLatLon = async () => {
-    let position = await Location.getLastKnownPositionAsync({
-      maxAge: 30000,
-    });
-    if (!position) {
-      position = await Location.getCurrentPositionAsync({
-        accuracy: Location.Accuracy.Balanced,
+    if (!gpsAllowed() || gpsRequestRef.current) return;
+    gpsRequestRef.current = true;
+    beginTrackerLoading();
+    const epoch = gpsEpochRef.current;
+    try {
+      let position = await Location.getLastKnownPositionAsync({
+        maxAge: 30000,
       });
+      if (!position) {
+        position = await Location.getCurrentPositionAsync({
+          accuracy: Location.Accuracy.Balanced,
+        });
+      }
+      const latLon = {
+        lat: position?.coords?.latitude,
+        lon: position?.coords?.longitude,
+        timestamp: position?.timestamp,
+      };
+      if (gpsAllowed() && epoch === gpsEpochRef.current) setPosition(latLon);
+    } catch (e) {
+      console.error('[HOME] GPS 조회 실패:', e);
+      finishTrackerLoading();
+    } finally {
+      gpsRequestRef.current = false;
     }
-    const latLon = {
-      lat: position?.coords?.latitude,
-      lon: position?.coords?.longitude,
-      timestamp: position?.timestamp,
-    };
-    setPosition(latLon);
   };
 
   /**
@@ -452,33 +606,44 @@ const MYH010101 = ({ navigation }) => {
    * 가장 가까운 사무소 조회
    */
   const getNearOfficeM = async () => {
-    const payload = {
-      WA_LAT: position?.lat,
-      WA_LON: position?.lon,
-      // 참고 데이터
-      device: {
-        date: dayjs(new Date()).format('YYYYMMDDHHmmss'),
-        timestamp: position?.timestamp,
-      },
-    };
-    const reverseGeoInfo = await Location.reverseGeocodeAsync({
-      latitude: position?.lat,
-      longitude: position?.lon,
-    });
-    const tempAddress = [
-      reverseGeoInfo?.[0]?.region,
-      reverseGeoInfo?.[0]?.city,
-      reverseGeoInfo?.[0]?.district,
-    ]
-      .filter(Boolean)
-      .join(' ');
-    setAdress(tempAddress);
-    const result = await WLOAction.getNearOfficeM(payload);
-    setOffsiteInfo({
-      WAT_AREA_NAME:
-        result?.ET_STATUS === 'Y' ? result.ET_AREA_NAME : tempAddress,
-    });
-    setTimeout(() => setNearestOffice(result), 300);
+    if (!gpsAllowed()) return;
+    const epoch = gpsEpochRef.current;
+    try {
+      const payload = {
+        WA_LAT: position?.lat,
+        WA_LON: position?.lon,
+        // 참고 데이터
+        device: {
+          date: dayjs(new Date()).format('YYYYMMDDHHmmss'),
+          timestamp: position?.timestamp,
+        },
+      };
+      if (!gpsAllowed() || epoch !== gpsEpochRef.current) return;
+      const reverseGeoInfo = await Location.reverseGeocodeAsync({
+        latitude: position?.lat,
+        longitude: position?.lon,
+      });
+      const tempAddress = [
+        reverseGeoInfo?.[0]?.region,
+        reverseGeoInfo?.[0]?.city,
+        reverseGeoInfo?.[0]?.district,
+      ]
+        .filter(Boolean)
+        .join(' ');
+      if (!gpsAllowed() || epoch !== gpsEpochRef.current) return;
+      setAdress(tempAddress);
+      const result = await WLOAction.getNearOfficeM(payload);
+      if (!gpsAllowed() || epoch !== gpsEpochRef.current) return;
+      setOffsiteInfo({
+        WAT_AREA_NAME:
+          result?.ET_STATUS === 'Y' ? result.ET_AREA_NAME : tempAddress,
+      });
+      setNearestOffice(result);
+    } catch (e) {
+      console.error('[HOME] 지점 조회 실패:', e);
+    } finally {
+      finishTrackerLoading();
+    }
   };
 
   /**
@@ -679,7 +844,7 @@ const MYH010101 = ({ navigation }) => {
   const LayoutOfTracker = () => {
     return (
       <View>
-        <View style={styles.tracker}>
+        {/* <View style={styles.tracker}>
           {nearestOffice?.ET_STATUS === 'N' && (
             <View style={LVStyles.row}>
               <Image
@@ -713,7 +878,18 @@ const MYH010101 = ({ navigation }) => {
           ) : (
             <ActivityIndicator size='large' color='gray' />
           )}
-        </View>
+        </View> */}
+        {trackerLoading ? (
+          <View style={[styles.tracker, { justifyContent: 'center' }]}>
+            <ActivityIndicator size='large' color='gray' />
+          </View>
+        ) : (
+          <LocationStatusBar
+            status={trackerStatus}
+            locationName={trackerLocationName}
+            onRefresh={refreshTracker}
+          />
+        )}
         <View style={{ height: 8 }} />
         <View style={styles.trackerBottomView}>
           <Text style={styles.trackerRightText}>
@@ -994,7 +1170,7 @@ const MYH010101 = ({ navigation }) => {
                 <>
                   <View style={styles.layout}>
                     {LayoutOfGreeting()}
-                    <LayoutOfTracker />
+                    {LayoutOfTracker()}
                     <LayoutOfCards />
                   </View>
                   {isVisibleModal &&
