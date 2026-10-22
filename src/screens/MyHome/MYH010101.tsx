@@ -334,7 +334,7 @@ const MYH010101 = ({ navigation }) => {
     const isPassDeviceId = empInfo?.MOBILE_ID === deviceId;
 
     // testerId 확인
-    const isTesterId = sessionInfo?.USER_ID === 'shpark93'; // @@ 임시로 지정함.
+    const isTesterId = sessionInfo?.USER_ID === 'shpark93.ha'; // @@ 임시로 지정함.
 
     console.log('@@ isTesterId', isTesterId);
 
