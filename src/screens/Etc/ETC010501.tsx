@@ -12,6 +12,7 @@ import {
   SafeAreaView,
   Text,
 } from '@/src/components';
+import { Util } from '@/src/lib';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import React, { useEffect, useState } from 'react';
 import {
@@ -30,27 +31,13 @@ import {
 import RecordSection from '../components/RecordSection';
 import {
   accountFields,
-  bloodTypeOptions,
   careerFields,
   certificateFields,
-  dummyAccountList,
-  dummyCareerList,
-  dummyCertificateList,
-  dummyEducationList,
-  dummyEmpInfo,
-  dummyFamilyList,
-  dummyLanguageList,
-  dummyMilitaryInfo,
   educationFields,
   familyFields,
-  genderOptions,
   languageFields,
-  militaryOptions,
-  veteranTypeOptions,
-  yesNoOptions,
-} from './data/personnelData';
+} from './data/personnelFields';
 
-import { Util } from '@/src/lib';
 import * as EmpAction from './ActionEmp';
 
 type SectionKey =
@@ -80,14 +67,14 @@ export default function ETC010501() {
   const setEmpInfo = useEmpStore((state) => state.setEmpInfo);
 
   const [open, setOpen] = useState<SectionKey[]>([]);
-  const [basicInfo, setBasicInfo] = useState(dummyEmpInfo);
-  const [militaryInfo, setMilitaryInfo] = useState(dummyMilitaryInfo);
-  const [familyList, setFamilyList] = useState(dummyFamilyList);
-  const [careerList, setCareerList] = useState(dummyCareerList);
-  const [educationList, setEducationList] = useState(dummyEducationList);
-  const [certificateList, setCertificateList] = useState(dummyCertificateList);
-  const [languageList, setLanguageList] = useState(dummyLanguageList);
-  const [accountList, setAccountList] = useState(dummyAccountList);
+  const [basicInfo, setBasicInfo] = useState<Record<string, any>>({});
+  const [militaryInfo, setMilitaryInfo] = useState<Record<string, any>>({});
+  const [familyList, setFamilyList] = useState<any[]>([]);
+  const [careerList, setCareerList] = useState<any[]>([]);
+  const [educationList, setEducationList] = useState<any[]>([]);
+  const [certificateList, setCertificateList] = useState<any[]>([]);
+  const [languageList, setLanguageList] = useState<any[]>([]);
+  const [accountList, setAccountList] = useState<any[]>([]);
 
   const [loading, setLoading] = useState(true);
   const [confirming, setConfirming] = useState(false);
@@ -109,7 +96,7 @@ export default function ETC010501() {
     const res03 = await EmpAction.getTBase(payload);
     setBasicInfo({ ...res02, ...res03?.['0'] });
     const res04 = await EmpAction.getTBody(payload);
-    setMilitaryInfo(res04?.['0']);
+    setMilitaryInfo(res04?.['0'] ?? {});
     const res05 = await EmpAction.getTBankAcct(payload);
     setAccountList(res05);
     // const res06 = await EmpAction.getTAsset(payload); // @@ 회사자산
@@ -268,23 +255,35 @@ export default function ETC010501() {
     ],
   ];
 
-  const save = () =>
-    console.log(
-      JSON.stringify(
-        {
-          basicInfo,
-          militaryInfo,
-          familyList,
-          careerList,
-          educationList,
-          certificateList,
-          languageList,
-          accountList,
-        },
-        null,
-        2,
-      ),
-    );
+  const save = async () => {
+    setLoading(true);
+    const result = await EmpAction.save({
+      POR040113F202: basicInfo,
+      POR040113TF3011: basicInfo,
+      POR040113TF3012: {},
+      POR040113TF310: militaryInfo,
+      POR040113TG302: { data: familyList },
+      POR040113TG303: { data: careerList },
+      POR040113TG304: { data: educationList },
+      POR040113TG305: { data: [] }, // 포상
+      POR040113TG306: { data: [] }, // 징계
+      POR040113TG307: { data: certificateList },
+      POR040113TG308: { data: languageList },
+      POR040113TG309: { data: [] }, // 교육
+      POR040113TG311: { data: [] }, // 발령
+      POR040113TG312: { data: [] }, // 연봉
+      POR040113TG313: { data: [] }, // 직군
+      POR040113TG314: { data: [] }, // 인사고과(해외)
+      POR040113TG315: { data: [] }, // 회사자산
+      POR040113TG316: { data: accountList },
+      POR040113TG317: { data: [] }, // HR발령
+    });
+    setLoading(false);
+
+    if (result?.TYPE === 1) {
+      Util.toastMsg('정상적으로 저장되었습니다.', 'info');
+    }
+  };
 
   const handleRefresh = () => {
     setRefreshing(true);
@@ -362,13 +361,13 @@ export default function ETC010501() {
             <ComboField
               label='성별'
               value={basicInfo?.GENDER}
-              options={genderOptions}
+              commonCode='gender'
               onChange={(GENDER) => setBasicInfo((p) => ({ ...p, GENDER }))}
             />
             <ComboField
               label='혈액형'
               value={basicInfo?.BLOOD_TYPE}
-              options={bloodTypeOptions}
+              commonCode='bloodType'
               onChange={(BLOOD_TYPE) =>
                 setBasicInfo((p) => ({ ...p, BLOOD_TYPE }))
               }
@@ -394,7 +393,7 @@ export default function ETC010501() {
             <ComboField
               label='보훈종류'
               value={militaryInfo.veteranType}
-              options={veteranTypeOptions}
+              commonCode='veteranType'
               onChange={(veteranType) =>
                 setMilitaryInfo((p) => ({ ...p, veteranType }))
               }
@@ -402,8 +401,8 @@ export default function ETC010501() {
             <ComboField
               label='보훈여부'
               value={militaryInfo?.MERITS_FLAG}
-              options={yesNoOptions}
-              onChange={(veteranYn) =>
+              commonCode='yesNo'
+              onChange={(MERITS_FLAG) =>
                 setMilitaryInfo((p) => ({ ...p, MERITS_FLAG }))
               }
             />
@@ -425,7 +424,7 @@ export default function ETC010501() {
             <ComboField
               label='장애유무'
               value={militaryInfo.DISABLED_FLAG}
-              options={yesNoOptions}
+              commonCode='yesNo'
               onChange={(DISABLED_FLAG) =>
                 setMilitaryInfo((p) => ({ ...p, DISABLED_FLAG }))
               }
@@ -456,7 +455,7 @@ export default function ETC010501() {
             <ComboField
               label='병역'
               value={militaryInfo.MILITARY_SERVICE}
-              options={militaryOptions}
+              commonCode='military'
               onChange={(MILITARY_SERVICE) =>
                 setMilitaryInfo((p) => ({ ...p, MILITARY_SERVICE }))
               }

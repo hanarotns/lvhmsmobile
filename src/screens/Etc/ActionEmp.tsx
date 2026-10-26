@@ -170,6 +170,16 @@ const getTEvaluation_Overseas = async (body: object) => {
   return result.PORM010116TG0314;
 };
 
+const save = async (body: object) => {
+  const result = await Fetch.request('POR040113SVC', 'save', {
+    body: JSON.stringify(body),
+  });
+  if (result.TYPE === -1) {
+    Util.toastMsg(result.MSG, 'error');
+  }
+  return result;
+};
+
 export {
   get2,
   getSessionEmpInfo,
@@ -185,4 +195,5 @@ export {
   getTLanguage,
   getTLicence,
   getTSchool,
+  save,
 };

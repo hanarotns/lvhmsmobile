@@ -1,9 +1,11 @@
 import { Util } from '@/src/lib';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import DateTimePicker from '@react-native-community/datetimepicker';
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
+  ActivityIndicator,
   KeyboardTypeOptions,
+  ScrollView,
   Modal,
   Platform,
   Pressable,
@@ -13,7 +15,8 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { FieldConfig, Option } from '../Etc/data/personnelData';
+import { FieldConfig, Option } from '../Etc/data/personnelFields';
+import { CommonCodeKey, getPersonnelStaticOptions, loadPersonnelCommonCode } from '../Etc/data/personnelCommonCodes';
 
 const toDate = (v?: string) =>
   v?.length === 8
@@ -68,32 +71,83 @@ export const InputField = ({
 export const ComboField = ({
   label,
   value,
-  options = [],
+  commonCode,
+  options,
   required,
   placeholder = '선택해주세요.',
   onChange,
 }: {
   label: string;
   value: string;
+  commonCode?: CommonCodeKey;
   options?: Option[];
   required?: boolean;
   placeholder?: string;
   onChange: (v: string) => void;
 }) => {
   const [visible, setVisible] = useState(false);
-  const selected = options.find((x) => x.value === value);
+  const [loadedOptions, setLoadedOptions] = useState<Option[]>([]);
+  const [loadingOptions, setLoadingOptions] = useState(false);
+  const [optionsError, setOptionsError] = useState('');
+  const hasLoaded = useRef(false);
+  const requestInFlight = useRef(false);
+  // options를 직접 전달하면 공통코드 설정보다 우선합니다. 빈 배열도 고정값입니다.
+  const staticOptions = options ?? getPersonnelStaticOptions(commonCode);
+  const currentOptions = staticOptions ?? loadedOptions;
+  const selected = currentOptions.find((x) => x.HQCODE === value);
+
+  const fetchOptions = async () => {
+    if (staticOptions !== undefined || hasLoaded.current || requestInFlight.current) return;
+    requestInFlight.current = true;
+    setLoadingOptions(true);
+    setOptionsError('');
+    try {
+      if (!commonCode) throw new Error('현재 선택 목록을 사용할 수 없습니다.');
+      const result = await loadPersonnelCommonCode(commonCode);
+      if (
+        !Array.isArray(result) ||
+        !result.every((item) =>
+          item != null &&
+          typeof item.HQCODE === 'string' &&
+          typeof item.HQNAME === 'string'
+        )
+      ) {
+        throw new Error('Invalid common code response');
+      }
+      setLoadedOptions(result);
+      hasLoaded.current = true;
+    } catch (error) {
+      // 실패한 조회는 캐시하지 않아 다시 시도할 수 있습니다.
+      setOptionsError(error instanceof Error && error.message
+        ? error.message
+        : '목록을 불러오지 못했습니다. 다시 시도해주세요.');
+    } finally {
+      requestInFlight.current = false;
+      setLoadingOptions(false);
+    }
+  };
+
+  const openCombo = () => {
+    setVisible(true);
+    void fetchOptions();
+  };
   return (
     <>
       <View style={s.field}>
         <Label label={label} required={required} />
-        <TouchableOpacity style={s.select} onPress={() => setVisible(true)}>
-          <Text style={selected ? s.value : s.placeholder}>
-            {selected?.label || placeholder}
+        <TouchableOpacity style={s.select} onPress={openCombo}>
+          <Text style={selected || value ? s.value : s.placeholder}>
+            {selected?.HQNAME ?? (value || placeholder)}
           </Text>
           <Ionicons name='chevron-down' size={18} color='#7F8994' />
         </TouchableOpacity>
       </View>
-      <Modal visible={visible} transparent animationType='fade'>
+      <Modal
+        visible={visible}
+        transparent
+        animationType='fade'
+        onRequestClose={() => setVisible(false)}
+      >
         <Pressable style={s.overlay} onPress={() => setVisible(false)}>
           <Pressable style={s.modal} onPress={() => {}}>
             <View style={s.modalHeader}>
@@ -102,23 +156,43 @@ export const ComboField = ({
                 <Ionicons name='close' size={23} color='#555F68' />
               </TouchableOpacity>
             </View>
-            {options.map((x) => (
-              <TouchableOpacity
-                key={x.value}
-                style={s.option}
-                onPress={() => {
-                  onChange(x.value);
-                  setVisible(false);
-                }}
-              >
-                <Text style={[s.optionText, x.value === value && s.selected]}>
-                  {x.label}
-                </Text>
-                {x.value === value && (
-                  <Ionicons name='checkmark' size={19} color='#3978B5' />
-                )}
-              </TouchableOpacity>
-            ))}
+            {staticOptions === undefined && loadingOptions ? (
+              <View style={s.optionsStatus}>
+                <ActivityIndicator size='small' color='#3978B5' />
+                <Text>목록을 불러오는 중입니다.</Text>
+              </View>
+            ) : staticOptions === undefined && optionsError ? (
+              <View style={s.optionsStatus}>
+                <Text>{optionsError}</Text>
+                <TouchableOpacity onPress={() => void fetchOptions()}>
+                  <Text style={s.selected}>다시 시도</Text>
+                </TouchableOpacity>
+              </View>
+            ) : currentOptions.length === 0 ? (
+              <View style={s.optionsStatus}>
+                <Text>선택할 항목이 없습니다.</Text>
+              </View>
+            ) : (
+              <ScrollView style={s.optionsList} keyboardShouldPersistTaps='handled'>
+                {currentOptions.map((x) => (
+                  <TouchableOpacity
+                    key={x.HQCODE}
+                    style={s.option}
+                    onPress={() => {
+                      onChange(x.HQCODE);
+                      setVisible(false);
+                    }}
+                  >
+                    <Text style={[s.optionText, x.HQCODE === value && s.selected]}>
+                      {x.HQNAME}
+                    </Text>
+                    {x.HQCODE === value && (
+                      <Ionicons name='checkmark' size={19} color='#3978B5' />
+                    )}
+                  </TouchableOpacity>
+                ))}
+              </ScrollView>
+            )}
           </Pressable>
         </Pressable>
       </Modal>
@@ -220,6 +294,7 @@ export const PersonnelField = ({
       <ComboField
         label={field.label}
         value={value}
+        commonCode={field.commonCode}
         options={field.options}
         required={field.required}
         placeholder={field.placeholder}
@@ -323,6 +398,8 @@ const s = StyleSheet.create({
     justifyContent: 'space-between',
   },
   modalTitle: { fontSize: 17, fontWeight: '700', color: '#292E34' },
+  optionsList: { flexShrink: 1 },
+  optionsStatus: { paddingVertical: 24, alignItems: 'center', gap: 12 },
   option: {
     minHeight: 50,
     flexDirection: 'row',

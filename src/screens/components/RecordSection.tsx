@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { FieldConfig } from '../Etc/data/personnelData';
+import { FieldConfig } from '../Etc/data/personnelFields';
 import { PersonnelField } from './PersonnelForm';
 
 type Props = {
