@@ -844,41 +844,6 @@ const MYH010101 = ({ navigation }) => {
   const LayoutOfTracker = () => {
     return (
       <View>
-        {/* <View style={styles.tracker}>
-          {nearestOffice?.ET_STATUS === 'N' && (
-            <View style={LVStyles.row}>
-              <Image
-                source={icon.ico_nolocation}
-                style={styles.noLocatedIcon}
-              />
-              <View style={{ width: 8 }} />
-              <Text style={styles.noLocatedText}>
-                {!Util.isEmpty(address) ? address : `근무지에서 벗어나 있어요.`}
-              </Text>
-            </View>
-          )}
-          {nearestOffice?.ET_STATUS === 'Y' && (
-            <View style={LVStyles.row}>
-              <Image source={icon.ico_location} style={styles.locatedIcon} />
-              <View style={{ width: 8 }} />
-              <Text style={styles.locatedText}>
-                {nearestOffice?.ET_AREA_NAME}
-              </Text>
-            </View>
-          )}
-          {nearestOffice?.ET_STATUS ? (
-            <Icon
-              onPress={() => {
-                setNearestOffice({});
-                getLatLon();
-              }}
-              name='refresh'
-              color='#B0B9C1'
-            />
-          ) : (
-            <ActivityIndicator size='large' color='gray' />
-          )}
-        </View> */}
         {trackerLoading ? (
           <View style={[styles.tracker, { justifyContent: 'center' }]}>
             <ActivityIndicator size='large' color='gray' />
