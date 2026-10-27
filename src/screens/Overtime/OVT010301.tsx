@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Alert, StyleSheet, View } from 'react-native';
 
 import { useEmpStore } from '@/src/stores/empStore';
 import { useLoginStore } from '@/src/stores/loginStore';
@@ -536,7 +536,23 @@ const OVT010301 = ({ navigation }) => {
             {Util.isEmpty(dt?.CONFIRM_JOB_NO) && dt?.AP_STATUS === 'A' && (
               <LVButton
                 title={'예정취소'}
-                onPress={handleCancelSchedule}
+                onPress={() => {
+                  Alert.alert(
+                    '주의',
+                    `연장예정 취소 후, 해당일자는 재신청 불가합니다.\n취소하시겠습니까?`,
+                    [
+                      {
+                        text: '아니오',
+                      },
+                      {
+                        text: '예',
+                        onPress: () => {
+                          handleCancelSchedule();
+                        },
+                      },
+                    ],
+                  );
+                }}
                 buttonStyle={LVStyles.defaultButton}
               />
             )}
