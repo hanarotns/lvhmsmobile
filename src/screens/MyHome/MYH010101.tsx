@@ -206,6 +206,24 @@ const MYH010101 = ({ navigation }) => {
     return () => clearTimeout(timer);
   }, [isFocused, beaconLoading, beaconUuids]);
 
+  // 비콘이 변경되거나 감지가 해제되면 이전 GPS 결과를 재사용하지 않는다.
+  // 비콘 해제 후에는 아래 GPS effect가 새 위치를 조회한다.
+  useEffect(() => {
+    setNearestOffice({});
+    setPosition({});
+  }, [beaconKey]);
+
+  // 출퇴근 저장에 사용할 위치: 비콘 우선, 없으면 GPS.
+  const attendanceOffice = registeredBeacon
+    ? {
+        ET_AREA_CODE: registeredBeacon.BEACON_ID,
+        ET_AREA_NAME: registeredBeacon.BEACON_NAME,
+        ET_SEQ_NO: null,
+        ET_STATUS: 'Y',
+        SAVE_TYPE: registeredBeacon.BEACON_ID,
+      }
+    : nearestOffice;
+
   console.log('## registeredBeacon.BEACON_NAME', registeredBeacon);
 
   const trackerStatus = registeredBeacon
@@ -286,7 +304,13 @@ const MYH010101 = ({ navigation }) => {
     return () => {
       clearInterval(interval);
     };
-  }, [isSecondAuthScreen, isFocused, isVisibleModal, beaconScanReady]);
+  }, [
+    isSecondAuthScreen,
+    isFocused,
+    isVisibleModal,
+    beaconScanReady,
+    beaconKey,
+  ]);
 
   // 환경설정 후 화면 돌아왔을 때 한 번 더 체크
   // @@ 앱권한 추가 시, 계속 호출해서 일단 제거
@@ -358,7 +382,7 @@ const MYH010101 = ({ navigation }) => {
   useEffect(() => {
     if (checkType) {
       if (['S', 'E'].includes(checkType)) {
-        if (nearestOffice?.ET_STATUS === 'N') {
+        if (attendanceOffice?.ET_STATUS === 'N') {
           setIsVisibleModal(true);
           return;
         } else {
@@ -651,7 +675,11 @@ const MYH010101 = ({ navigation }) => {
    */
   const saveM = async (checkType: string) => {
     // 위치 재설정 중 저장 불가 체크로직 추가
-    if (Util.isEmpty(nearestOffice)) {
+    if (
+      beaconLoading ||
+      (!registeredBeacon && !beaconScanReady) ||
+      Util.isEmpty(attendanceOffice)
+    ) {
       Alert.alert('알림', `위치 재설정 중입니다.\n잠시후 다시시도해주세요`);
       return;
     }
@@ -670,13 +698,15 @@ const MYH010101 = ({ navigation }) => {
       WA_GUBUN: 'GW', // GW(일반)으로 값고정 (나머지 미사용)
       WA_TYPE: checkType,
       FWH_TYPE: 'S', // 간주근로'A' 미사용으로 선택 일반/선택'S' 하드코딩
-      WAT_AREA: nearestOffice?.ET_AREA_CODE,
+      WAT_AREA: attendanceOffice?.ET_AREA_CODE,
       WAT_AREA_NAME:
         checkType !== 'O'
-          ? nearestOffice?.ET_AREA_NAME
+          ? attendanceOffice?.ET_AREA_NAME
           : offsiteInfo?.WAT_AREA_NAME,
-      WAT_AREA_SEQ: nearestOffice?.ET_SEQ_NO,
-      WAT_STATUS: nearestOffice?.ET_STATUS,
+      WAT_AREA_SEQ: attendanceOffice?.ET_SEQ_NO,
+      WAT_STATUS: attendanceOffice?.ET_STATUS,
+      // 서버 saveM에서 SAVE_TYPE 필드를 수신하는지 확인 필요
+      SAVE_TYPE: attendanceOffice?.SAVE_TYPE,
       MOBILE_INFO: deviceInfo,
       MOBILE_TOKEN: deviceId,
       // 외근인 경우만.
@@ -1140,7 +1170,7 @@ const MYH010101 = ({ navigation }) => {
                   </View>
                   {isVisibleModal &&
                     ['S', 'E'].includes(checkType) &&
-                    nearestOffice?.ET_STATUS === 'N' && (
+                    attendanceOffice?.ET_STATUS === 'N' && (
                       <LVModal
                         title={'알림'}
                         titleIcon={icon.ico_warning}
