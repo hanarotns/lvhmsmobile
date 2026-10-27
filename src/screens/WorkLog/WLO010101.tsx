@@ -1,6 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 
+import { useEmpStore } from '@/src/stores/empStore';
+import { useLoginStore } from '@/src/stores/loginStore';
+import { useSessionStore } from '@/src/stores/sessionStore';
+
 import {
   Icon,
   LVColors,
@@ -22,6 +26,12 @@ dayjs.locale('ko');
 
 const WLO010101 = () => {
   const isFocused = useIsFocused();
+  const loginInfo = useLoginStore((state) => state.loginInfo);
+  const setLoginInfo = useLoginStore((state) => state.setLoginInfo);
+  const sessionInfo = useSessionStore((state) => state.sessionInfo);
+  const setSessionInfo = useSessionStore((state) => state.setSessionInfo);
+  const empInfo = useEmpStore((state) => state.empInfo);
+  const setEmpInfo = useEmpStore((state) => state.setEmpInfo);
 
   const [loading, setLoading] = useState(true);
 
@@ -238,7 +248,7 @@ const WLO010101 = () => {
                     {date.day}
                   </Text>
                 </TouchableOpacity>
-                {marking?.shift && (
+                {empInfo?.COMPANY_CODE === 'HTNSHA' && marking?.shift && (
                   <>
                     <View
                       style={{
