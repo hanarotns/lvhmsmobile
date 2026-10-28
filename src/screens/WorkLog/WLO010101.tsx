@@ -318,8 +318,33 @@ const WLO010101 = () => {
 };
 export default WLO010101;
 
+/** 근무일 기준 정확히 다음 날 퇴근한 기록인지 확인 */
+const isNextDayCheckout = (elem: any): boolean => {
+  if (elem?.WA_TYPE !== 'E') return false;
+
+  const logDateTime = String(elem?.WA_LOG_DATETIME ?? '');
+  const workingDate = String(elem?.WA_LOG_DATE ?? '');
+  if (!/^\d{14}$/.test(logDateTime) || !/^\d{8}$/.test(workingDate)) {
+    return false;
+  }
+
+  const workingDay = dayjs(
+    `${workingDate.slice(0, 4)}-${workingDate.slice(4, 6)}-${workingDate.slice(6, 8)}`,
+  );
+  if (!workingDay.isValid() || workingDay.format('YYYYMMDD') !== workingDate) {
+    return false;
+  }
+
+  return (
+    logDateTime.slice(0, 8) === workingDay.add(1, 'day').format('YYYYMMDD')
+  );
+};
+
 const Form = (props: any) => {
   const { elem } = props;
+  const nextDayCheckout = isNextDayCheckout(elem);
+  const logDate = String(elem?.WA_LOG_DATETIME ?? '').slice(4, 8);
+  const displayLogDate = `${logDate.slice(0, 2)}-${logDate.slice(2, 4)}`;
 
   let bg1 = LVColors.primary;
   let bg2 = '#F0F6FA';
@@ -350,23 +375,34 @@ const Form = (props: any) => {
         >
           <View style={{ width: '20%' }}>
             <Text style={styles.label}>시간</Text>
-            <Text style={styles.value}>
-              {Util.convertDateTime('', elem?.WA_LOG_TIME).trim() || '-'}
-            </Text>
+            <View style={styles.cardValueArea}>
+              {nextDayCheckout && (
+                <Text style={styles.logDateText}>{displayLogDate}</Text>
+              )}
+              <Text style={styles.value}>
+                {Util.convertDateTime('', elem?.WA_LOG_TIME).trim() || '-'}
+              </Text>
+            </View>
           </View>
           <View style={{ width: '20%' }}>
             <Text style={styles.label}>구분</Text>
-            <Text style={styles.value}>{elem?.WA_TYPE_NM || '-'}</Text>
+            <View style={styles.cardValueArea}>
+              <Text style={styles.value}>{elem?.WA_TYPE_NM || '-'}</Text>
+            </View>
           </View>
           <View style={{ width: '20%' }}>
             <Text style={styles.label}>반경여부</Text>
-            <Text style={styles.value}>{elem?.WAT_STATUS_NM || '-'}</Text>
+            <View style={styles.cardValueArea}>
+              <Text style={styles.value}>{elem?.WAT_STATUS_NM || '-'}</Text>
+            </View>
           </View>
           <View style={{ width: '40%' }}>
             <Text style={styles.label}>지점명</Text>
-            <Text style={styles.value} numberOfLines={1}>
-              {elem?.WAT_STATUS === 'Y' ? elem?.WAT_AREA_NAME : '-'}
-            </Text>
+            <View style={styles.cardValueArea}>
+              <Text style={styles.value} numberOfLines={1}>
+                {elem?.WAT_STATUS === 'Y' ? elem?.WAT_AREA_NAME : '-'}
+              </Text>
+            </View>
           </View>
         </View>
       )}
@@ -452,6 +488,11 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     fontSize: 14,
   },
+  subValue: {
+    color: '#454D58',
+    fontWeight: '600',
+    fontSize: 12,
+  },
   text: {
     fontWeight: '800',
   },
@@ -465,6 +506,16 @@ const styles = StyleSheet.create({
   cardSignature: {
     width: 4,
     borderRadius: 4,
+  },
+  logDateText: {
+    marginBottom: 4,
+    color: '#65758B',
+    fontSize: 12,
+    fontWeight: '500',
+  },
+  cardValueArea: {
+    minHeight: 40,
+    justifyContent: 'center',
   },
   generalCardForm: {
     flex: 1,
