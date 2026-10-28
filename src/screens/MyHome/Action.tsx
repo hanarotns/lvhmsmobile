@@ -167,6 +167,21 @@ const getAnnualLeavePromotionInfo = async (body: object) => {
 };
 
 /**
+ * 연차촉진 공지 (1차, 재알림, 2차)
+ */
+const getALPromotionInfo = async (body: object) => {
+  const result = await Fetch.request('PORM020113SVC', 'getALPromotionInfo', {
+    body: JSON.stringify({
+      PORM020113F1: body,
+    }),
+  });
+  if (result.TYPE === -1) {
+    Util.toastMsg(result.MSG, 'error');
+  }
+  return result.PORM020113F1;
+};
+
+/**
  * 노무수령거부 공지
  */
 const LaborRefusal_get = async (body: object) => {
@@ -301,6 +316,8 @@ export {
   checkAuthNumber,
   // 파일 삭제
   deleteFile,
+  // 연차촉진 조회
+  getALPromotionInfo,
   getAnnualLeavePromotionInfo,
   // 유저정보조회
   getEmpInfoM,

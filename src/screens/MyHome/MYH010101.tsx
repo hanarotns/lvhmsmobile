@@ -440,26 +440,10 @@ const MYH010101 = ({ navigation }) => {
     };
     let isCheckMenuPermi = menuInfo.some((item) => item.CODE === 'MMLEA030101');
     if (isCheckMenuPermi) {
-      const res1 = await Action.getAnnualLeavePromotionInfo({
-        ...payload,
-        LABORREFUSAL_GUBUN: '1',
-      });
-      setLaborNotice1(res1);
-      if (Util.isEmpty(res1)) {
-        const res1R = await Action.getAnnualLeavePromotionInfo({
-          ...payload,
-          LABORREFUSAL_GUBUN: '1R',
-        });
-        setLaborNotice1R(res1R);
-
-        if (Util.isEmpty(res1R)) {
-          const res2 = await Action.getAnnualLeavePromotionInfo({
-            ...payload,
-            LABORREFUSAL_GUBUN: '2',
-          });
-          setLaborNotice2(res2);
-        }
-      }
+      const res = await Action.getALPromotionInfo(payload);
+      setLaborNotice1({ ...res, LABORREFUSAL_GUBUN: '1' });
+      setLaborNotice1R({ ...res, LABORREFUSAL_GUBUN: '1R' });
+      setLaborNotice2({ ...res, LABORREFUSAL_GUBUN: '2' });
     }
     if (!isCheckMenuPermi) {
       isCheckMenuPermi = menuInfo.some((item) => item.CODE === 'MMLEA020101');
