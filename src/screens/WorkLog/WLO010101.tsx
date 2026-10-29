@@ -266,6 +266,16 @@ const WLO010101 = () => {
                     />
                   </>
                 )}
+                {empInfo?.COMPANY_CODE !== 'HTNSHA' && marking?.shift && (
+                  <>
+                    <View
+                      style={{
+                        ...styles.bar,
+                        backgroundColor: '#27A7FF',
+                      }}
+                    />
+                  </>
+                )}
               </View>
             );
           }}
