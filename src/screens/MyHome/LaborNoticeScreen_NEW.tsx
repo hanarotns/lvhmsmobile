@@ -275,8 +275,9 @@ const AnnualLeaveNotice2 = ({ data }) => {
 
       <View style={styles.noticeContainer}>
         <Text style={styles.noticeText}>
-          ※ 단, 지정 휴가일이 근무 스케줄에 따른 휴무일인 경우, 그 다음 첫
-          근무일을 사용시기로 지정합니다.
+          ※ 지정된 사용일에는 실제로 휴가를 사용하시기 바랍니다. 업무상 사정
+          등으로 지정일 변경이 필요한 경우에는 회사 규정에 따라 사전에 변경을
+          신청해 주십시오.
         </Text>
       </View>
       <View style={styles.signBox}>
