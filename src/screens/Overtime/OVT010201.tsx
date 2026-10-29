@@ -283,8 +283,9 @@ const OVT010201 = () => {
               title={'내용'}
               children={
                 <Input
-                  placeholder='시간외 근무 사유를 입력하세요.'
+                  placeholder='시간외 근무 사유를 입력하세요. (최대 150자)'
                   value={overtimeInfo?.REASON}
+                  maxLength={150}
                   onChangeText={(p) => {
                     setOvertimeInfo({
                       ...overtimeInfo,
