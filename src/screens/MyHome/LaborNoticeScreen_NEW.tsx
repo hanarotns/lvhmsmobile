@@ -279,8 +279,12 @@ const AnnualLeaveNotice2 = ({ data }) => {
           근무일을 사용시기로 지정합니다.
         </Text>
       </View>
-
-      <Text style={styles.companyName}>{data?.COMPANY_NAME_LC}</Text>
+      <View style={styles.signBox}>
+        <Text style={styles.signText}>
+          {data.YYYY}년 {data.MM}월 {data.DD}일
+        </Text>
+        <Text style={styles.signText}>{data.COMPANY_NAME_LC}(직인생략)</Text>
+      </View>
     </View>
   );
 };
@@ -563,13 +567,6 @@ const styles = StyleSheet.create({
     fontSize: 13,
     lineHeight: 21,
     color: '#555555',
-  },
-  companyName: {
-    marginTop: 40,
-    fontSize: 17,
-    fontWeight: '700',
-    color: '#111111',
-    textAlign: 'center',
   },
 });
 
