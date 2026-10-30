@@ -730,7 +730,7 @@ const SGN010201 = () => {
                     </Text>
 
                     {renderLabelMessage(field.checkId)}
-                  </View>{' '}
+                  </View>
                   {renderTextField(field.checkId)}
                 </React.Fragment>
               ))}
