@@ -803,7 +803,7 @@ const MYH010101 = ({ navigation }) => {
 
   const handleConfirmNotice1R = async () => {
     await Action.saveRefusalNotice(laborNotice1R);
-    setLaborNotice1({});
+    setLaborNotice1R({});
     let isCheckMenuPermi = menuInfo.some((item) => item.CODE === 'MMLEA030101');
     if (isCheckMenuPermi) {
       return movingScreen.navigate('LEA030101');
