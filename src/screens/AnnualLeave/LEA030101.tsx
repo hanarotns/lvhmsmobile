@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Alert, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Alert, StyleSheet, View } from 'react-native';
 
 import { useEmpStore } from '@/src/stores/empStore';
 import { useLoginStore } from '@/src/stores/loginStore';
@@ -10,7 +10,6 @@ import * as icon from '@/src/assets/images';
 import {
   LVButton,
   LVCard,
-  LVFilterBottomSheet,
   LVLoadingIndicator,
   LVMovingDateOfArrow,
   LVNoData,
@@ -32,7 +31,6 @@ import {
 } from '@react-navigation/native';
 import dayjs from 'dayjs';
 import 'dayjs/locale/ko';
-import { SlidersHorizontal } from 'lucide-react-native';
 import * as Action from './Action';
 
 const LEA030101 = () => {
@@ -57,14 +55,6 @@ const LEA030101 = () => {
 
   const bottomSheetRef = useRef<BottomSheetModal>(null);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
-
-  const onPressFilter = () => {
-    if (isFilterOpen) {
-      bottomSheetRef.current?.dismiss();
-    } else {
-      bottomSheetRef.current?.present();
-    }
-  };
 
   useEffect(() => {
     mount();
@@ -137,20 +127,6 @@ const LEA030101 = () => {
     setLoading(false);
   };
 
-  const handelResearch = async () => {
-    setLoading(true);
-    const payload = {
-      ...commonInfo,
-      DATE_GUBUN: 'VA_DATE',
-      S_ADD_DATE_FROM: dayjs(fromDate).format('YYYYMMDD'),
-      S_ADD_DATE_TO: dayjs(toDate).format('YYYYMMDD'),
-    };
-
-    const res = await Action.getListMOfSchedule(payload);
-    setList(res);
-    setLoading(false);
-  };
-
   const handleRefresh = () => {
     setRefreshing(true);
     setTimeout(() => {
@@ -213,23 +189,6 @@ const LEA030101 = () => {
           )}
         </View>
       </ScrollView>
-      <View style={LVStyles.filterIconButtonView}>
-        <TouchableOpacity
-          style={LVStyles.filterIconButton}
-          onPress={onPressFilter}
-        >
-          <SlidersHorizontal size={24} color='#FFF' />
-        </TouchableOpacity>
-      </View>
-      <LVFilterBottomSheet
-        ref={bottomSheetRef}
-        onSearch={handelResearch}
-        fromDate={fromDate}
-        setFromDate={setFromDate}
-        toDate={toDate}
-        setToDate={setToDate}
-        onChange={(index) => setIsFilterOpen(index !== -1)}
-      />
       {loading && <LVLoadingIndicator />}
     </SafeAreaView>
   );
