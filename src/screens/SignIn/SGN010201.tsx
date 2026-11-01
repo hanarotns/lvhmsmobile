@@ -18,6 +18,8 @@ import * as Action from './Action';
 
 type MemberInfo = {
   companyCode: string;
+  vendorCode: string;
+  vendorName: string;
   pw: string;
   pwChk: string;
   name: string;
@@ -40,6 +42,7 @@ const FIELD_LIST: {
   required?: boolean;
 }[] = [
   { checkId: 'companyCode', label: '법인', required: true },
+  { checkId: 'vendorCode', label: '소속업체' },
   { checkId: 'phoneNumber', label: '휴대폰 번호(아이디)', required: true },
   { checkId: 'pw', label: '비밀번호', required: true },
   { checkId: 'pwChk', label: '비밀번호 확인', required: true },
@@ -56,6 +59,8 @@ const pwRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,16}$/;
 
 const initialMemberInfo: MemberInfo = {
   companyCode: '',
+  vendorCode: '',
+  vendorName: '',
   pw: '',
   pwChk: '',
   name: '',
@@ -76,19 +81,47 @@ const SGN010201 = () => {
   const [phoneAuthCode, setPhoneAuthCode] = useState('');
   const [phoneAuthMessage, setPhoneAuthMessage] = useState('');
   const [companyList, setCompanyList] = useState([]);
+  const [vendorList, setVendorList] = useState([]);
 
   useEffect(() => {
     mount();
   }, []);
 
+  useEffect(() => {
+    setVendorList([]);
+
+    if (!memberInfo.companyCode) {
+      return;
+    }
+
+    let isActive = true;
+
+    const getVendorList = async () => {
+      const vendorRes = await Action.getVendorList({
+        OPEN_API_YN: 'Y',
+        GCODE: 'TEMP_AGENCY',
+        S_COMPANY_CODE: memberInfo.companyCode,
+      });
+      if (isActive) {
+        setVendorList(vendorRes);
+      }
+    };
+
+    getVendorList();
+
+    return () => {
+      isActive = false;
+    };
+  }, [memberInfo.companyCode]);
+
   const mount = async () => {
     setLoading(true);
 
-    const res = await Action.getCompanyList({
+    const companyRes = await Action.getCompanyList({
       OPEN_API_YN: 'Y',
       GCODE: 'DAY_USE_COMPANY_CODE',
     });
-    setCompanyList(res);
+    setCompanyList(companyRes);
 
     setLoading(false);
   };
@@ -121,6 +154,9 @@ const SGN010201 = () => {
     switch (key) {
       case 'companyCode':
         if (!value) return '법인을 선택하세요.';
+        return '';
+
+      case 'vendorCode':
         return '';
 
       case 'pw':
@@ -177,6 +213,13 @@ const SGN010201 = () => {
   const isPhoneFormatValid = phoneRegex.test(memberInfo.phoneNumber);
 
   const updateMemberInfo = (key: keyof MemberInfo, value: string) => {
+    if (
+      (key === 'vendorCode' || key === 'vendorName') &&
+      !memberInfo.companyCode
+    ) {
+      return;
+    }
+
     let nextValue = value;
 
     if (key === 'birthday' || key === 'phoneNumber') {
@@ -200,7 +243,19 @@ const SGN010201 = () => {
       [key]: true,
     }));
 
-    setMemberInfo(nextMemberInfo);
+    setMemberInfo((prev) => {
+      const nextInfo: MemberInfo = {
+        ...prev,
+        [key]: nextValue,
+      };
+
+      if (key === 'companyCode' && nextValue !== prev.companyCode) {
+        nextInfo.vendorCode = '';
+        nextInfo.vendorName = '';
+      }
+
+      return nextInfo;
+    });
 
     setErrors((prev) => {
       const nextErrors = { ...prev };
@@ -247,6 +302,12 @@ const SGN010201 = () => {
     switch (key) {
       case 'companyCode':
         if (memberInfo.companyCode) {
+          return { text: '선택되었습니다.', type: 'success' };
+        }
+        return { text: '', type: '' };
+
+      case 'vendorCode':
+        if (memberInfo.vendorCode) {
           return { text: '선택되었습니다.', type: 'success' };
         }
         return { text: '', type: '' };
@@ -298,6 +359,7 @@ const SGN010201 = () => {
   const validateForm = () => {
     const nextTouched: TouchedFields = {
       companyCode: true,
+      vendorCode: true,
       pw: true,
       pwChk: true,
       name: true,
@@ -309,6 +371,7 @@ const SGN010201 = () => {
 
     const nextErrors: ValidationErrors = {
       companyCode: validateField('companyCode', memberInfo.companyCode),
+      vendorCode: validateField('vendorCode', memberInfo.vendorCode),
       pw: validateField('pw', memberInfo.pw),
       pwChk: validateField('pwChk', memberInfo.pwChk),
       name: validateField('name', memberInfo.name),
@@ -428,6 +491,8 @@ const SGN010201 = () => {
       const payload = {
         OPEN_API_YN: 'Y',
         COMPANY_CODE: memberInfo.companyCode,
+        VENDOR_CODE: memberInfo.vendorCode,
+        VENDOR_NAME: memberInfo.vendorName,
         USER_ID: memberInfo.phoneNumber,
         PW: memberInfo.pw,
         USER_NAME: memberInfo.name,
@@ -531,6 +596,29 @@ const SGN010201 = () => {
             placeholder='법인을 선택하세요.'
             onChange={(value: string) => updateMemberInfo('companyCode', value)}
             onBlur={() => handleBlurField('companyCode')}
+            style={styles.textFieldSt}
+          />
+        );
+
+      case 'vendorCode':
+        return (
+          <LVSelectBox
+            key={memberInfo.companyCode}
+            data={vendorList}
+            value={memberInfo.vendorCode}
+            displayField='VENDOR_NAME'
+            valueField='VENDOR_CODE'
+            disabled={!memberInfo.companyCode}
+            placeholder={
+              memberInfo.companyCode
+                ? '소속업체를 선택하세요.'
+                : '법인을 먼저 선택하세요.'
+            }
+            onChange={(value: string, display: string) => {
+              updateMemberInfo('vendorCode', value);
+              updateMemberInfo('vendorName', display);
+            }}
+            onBlur={() => handleBlurField('vendorCode')}
             style={styles.textFieldSt}
           />
         );
