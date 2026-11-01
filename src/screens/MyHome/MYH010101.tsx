@@ -256,7 +256,9 @@ const MYH010101 = ({ navigation }) => {
   const notice2 = laborNotice2;
   const refusal = laborRefusal;
   const getHomeViewType = () => {
-    let isCheckMenuPermi = menuInfo.some((item) => item.CODE === 'MMLEA030101');
+    const isCheckMenuPermi = menuInfo.some(
+      (item) => item.CODE === 'MMLEA030101',
+    );
     if (isCheckMenuPermi) {
       if (
         laborNotice1?.LABORREFUSAL_GUBUN === '1' &&
@@ -276,9 +278,7 @@ const MYH010101 = ({ navigation }) => {
         laborNotice2?.REM_VC_QTY > 0
       )
         return 'NOTICE_2_NEW';
-    }
-    isCheckMenuPermi = menuInfo.some((item) => item.CODE === 'MMLEA020101');
-    if (isCheckMenuPermi) {
+    } else if (menuInfo.some((item) => item.CODE === 'MMLEA020101')) {
       if (notice1?.LABOR_CHECK === 'N' && notice1?.REM_VC_QTY > 0)
         return 'NOTICE_1';
       if (notice2?.LABOR_CHECK === 'N' && notice2?.REM_VC_QTY > 0)
@@ -438,7 +438,9 @@ const MYH010101 = ({ navigation }) => {
       S_EMP_ID: empInfo?.EMP_ID,
       S_TO_DATE: dayjs(new Date()).format('YYYYMMDD'),
     };
-    let isCheckMenuPermi = menuInfo.some((item) => item.CODE === 'MMLEA030101');
+    const isCheckMenuPermi = menuInfo.some(
+      (item) => item.CODE === 'MMLEA030101',
+    );
     if (isCheckMenuPermi) {
       const res1 = await Action.getAnnualLeavePromotionInfo({
         ...payload,
@@ -460,16 +462,12 @@ const MYH010101 = ({ navigation }) => {
           setLaborNotice2(res2);
         }
       }
-    }
-    if (!isCheckMenuPermi) {
-      isCheckMenuPermi = menuInfo.some((item) => item.CODE === 'MMLEA020101');
-      if (isCheckMenuPermi) {
-        const res1 = await Action.LaborRefusalNotice(payload);
-        setLaborNotice1(res1?.[0]);
-        if (Util.isEmpty(res1?.[0])) {
-          const res2 = await Action.LaborRefusalNotice2(payload);
-          setLaborNotice2(res2?.[0]);
-        }
+    } else if (menuInfo.some((item) => item.CODE === 'MMLEA020101')) {
+      const res1 = await Action.LaborRefusalNotice(payload);
+      setLaborNotice1(res1?.[0]);
+      if (Util.isEmpty(res1?.[0])) {
+        const res2 = await Action.LaborRefusalNotice2(payload);
+        setLaborNotice2(res2?.[0]);
       }
     }
     const res3 = await Action.LaborRefusal_get(payload);
