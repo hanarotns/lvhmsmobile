@@ -180,7 +180,7 @@ const LEA030101 = () => {
               onPressItem={(item) => {
                 console.log('선택한 항목:', item.TITLE);
                 if (item.TITLE === '연차사용계획 신청') {
-                  movingScreen.navigate('LEA020301');
+                  // movingScreen.navigate('LEA020301');
                 }
               }}
             />
