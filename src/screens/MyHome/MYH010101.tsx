@@ -855,9 +855,21 @@ const MYH010101 = ({ navigation }) => {
     return (
       <View>
         <View style={LVStyles.row}>
-          <Text style={styles.greetingText}>
-            {`${empInfo?.EMP_NAME_LC}님\n안녕하세요.`}
-          </Text>
+          {/* profileType === 'sec' 일용직 보안 출입을 의미 */}
+          {profileType === 'sec' ? (
+            <View>
+              {!Util.isEmpty(empInfo?.VENDOR_NAME) && (
+                <Text style={styles.vendorName}>{empInfo?.VENDOR_NAME}</Text>
+              )}
+              <Text style={styles.greetingText}>
+                {`${empInfo?.EMP_NAME_LC}님\n안녕하세요.`}
+              </Text>
+            </View>
+          ) : (
+            <Text style={styles.greetingText}>
+              {`${empInfo?.EMP_NAME_LC}님\n안녕하세요.`}
+            </Text>
+          )}
           {profileType === 'sec' ? (
             <View style={{ ...styles.profileImg, ...styles.securityIconBack }}>
               <Icon name='shield-check' size={50} color='#27A7FFCC' />
@@ -1370,6 +1382,11 @@ const styles = StyleSheet.create({
     width: 100,
     height: 100,
     borderRadius: 50,
+  },
+  vendorName: {
+    fontWeight: '700',
+    fontSize: 20,
+    lineHeight: 24,
   },
   greetingText: {
     fontWeight: '700',
