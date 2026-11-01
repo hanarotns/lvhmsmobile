@@ -291,6 +291,30 @@ const getTimelineMOfSchedule = async (body: object) => {
   return result.PORU010304G1;
 };
 
+const getInfoMOfSchedule2 = async (body: object) => {
+  const result = await Fetch.request('PORU010304SVC', 'getInfoM2', {
+    body: JSON.stringify({
+      PORU010304F1: body,
+    }),
+  });
+  if (result.TYPE === -1) {
+    Util.toastMsg(result.MSG, 'error');
+  }
+  return result.PORU010304F1;
+};
+
+const getTimelineMOfSchedule2 = async (body: object) => {
+  const result = await Fetch.request('PORU010304SVC', 'getTimelineM2', {
+    body: JSON.stringify({
+      PORU010304F1: body,
+    }),
+  });
+  if (result.TYPE === -1) {
+    Util.toastMsg(result.MSG, 'error');
+  }
+  return result.PORU010304G1;
+};
+
 const getDetailMOfSchedule = async (body: object) => {
   const result = await Fetch.request('PORU010304SVC', 'getDetailM', {
     body: JSON.stringify({
@@ -466,11 +490,13 @@ export {
   getDtOfSchedule,
   getInfoM,
   getInfoMOfSchedule,
+  getInfoMOfSchedule2,
   getListM,
   getListMOfSchedule,
   getOfChange,
   getPTHR_DGMD,
   getTimelineMOfSchedule,
+  getTimelineMOfSchedule2,
   recall,
   recallForApprover,
   recallForApproverOfSchedule,

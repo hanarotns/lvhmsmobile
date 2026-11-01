@@ -101,7 +101,7 @@ const LEA030101 = () => {
       YYYYMMDD: selectedDate.format('YYYYMMDD'),
       TO_YEAR: selectedDate.format('YYYY'), // @@
     };
-    const res1 = await Action.getInfoMOfSchedule(payload1);
+    const res1 = await Action.getInfoMOfSchedule2(payload1);
     if (res1) {
       const dateS = dayjs(res1?.APPLY_S_DATE, 'YYYYMMDD').toDate();
       const dateE = dayjs(res1?.APPLY_E_DATE, 'YYYYMMDD').toDate();
@@ -114,7 +114,7 @@ const LEA030101 = () => {
         S_ADD_DATE_FROM: res1?.APPLY_S_DATE,
         S_ADD_DATE_TO: res1?.APPLY_E_DATE,
       };
-      const res2 = await Action.getTimelineMOfSchedule(payload2);
+      const res2 = await Action.getTimelineMOfSchedule2(payload2);
       setStats(res1);
       setList(res2);
     } else {
@@ -206,23 +206,11 @@ const LayoutOfStats = (props: any) => {
             <View>
               <View style={LVStyles.row}>
                 <Text>적용 일수</Text>
-                {!!stats?.GT_CONT_AL_CNT && (
-                  <LVTooltip
-                    content={`※ 적용일수=법정연차(${stats?.GT_STAT_AL_CNT}일)+약정연차(${stats?.GT_CONT_AL_CNT}일)`}
-                    placement='top'
-                  >
-                    <Ionicons
-                      name='information-circle-outline'
-                      size={20}
-                      color='#777'
-                    />
-                  </LVTooltip>
-                )}
               </View>
               <Text></Text>
             </View>
           }
-          value={stats?.GT_NC_QTY}
+          value={stats?.VC_QTY}
           cardStyle={{ backgroundColor: '#F7F8FB' }}
           valueStyle={{ color: '#6A727B' }}
         />
@@ -232,9 +220,9 @@ const LayoutOfStats = (props: any) => {
             <View>
               <View style={LVStyles.row}>
                 <Text>1차촉진</Text>
-                {!!stats?.P1_CONT_AL_CNT && (
+                {!!stats?.CONT_AL_CNT && (
                   <LVTooltip
-                    content={`※ 촉진일수=법정연차(${stats?.P1_STAT_AL_CNT}일)+약정연차(${stats?.P1_CONT_AL_CNT}일)`}
+                    content={`※ 촉진일수=법정연차(${stats?.STAT_AL_CNT}일)+약정연차(${stats?.CONT_AL_CNT}일)`}
                     placement='top'
                   >
                     <Ionicons
@@ -249,8 +237,8 @@ const LayoutOfStats = (props: any) => {
             </View>
           }
           value={
-            !!stats?.P1_REM_VC_QTY
-              ? `${stats?.P1_REM_VC_QTY || 0}/${stats?.PERIOD || 0}`
+            !!stats?.REM_VC_QTY
+              ? `${stats?.REM_VC_QTY || 0}/${stats?.PERIOD || 0}`
               : '-'
             // @@ 신청 당시 값을 저장할지 고민해볼 것
           }
@@ -263,27 +251,11 @@ const LayoutOfStats = (props: any) => {
             <View>
               <View style={LVStyles.row}>
                 <Text>2차촉진</Text>
-                {!!stats?.P2_CONT_AL_CNT && (
-                  <LVTooltip
-                    content={`※ 촉진일수=법정연차(${stats?.P2_STAT_AL_CNT}일)+약정연차(${stats?.P2_CONT_AL_CNT}일)`}
-                    placement='top'
-                  >
-                    <Ionicons
-                      name='information-circle-outline'
-                      size={20}
-                      color='#777'
-                    />
-                  </LVTooltip>
-                )}
               </View>
               <Text>(촉진/신청)</Text>
             </View>
           }
-          value={
-            !!stats?.P2_REM_VC_QTY
-              ? `${stats?.P2_REM_VC_QTY || 0}/${stats?.PERIOD || 0}`
-              : '-'
-          }
+          value={'-'}
           cardStyle={{ backgroundColor: '#F4F6F8' }}
           valueStyle={{ color: '#939DAA', fontSize: 16 }}
         />
