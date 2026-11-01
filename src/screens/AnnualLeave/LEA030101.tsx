@@ -339,12 +339,4 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingTop: 16,
   },
-  labelText: {
-    fontWeight: '600',
-    color: '#939DAA',
-  },
-  mainText: {
-    fontWeight: '700',
-    fontSize: 14,
-  },
 });
