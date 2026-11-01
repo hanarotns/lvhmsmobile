@@ -118,7 +118,7 @@ const save = async (body: object) => {
 };
 
 /**
- * 연차촉진 1차 공지
+ * 연차촉진 1차 공지_구버전
  */
 const LaborRefusalNotice = async (body: object) => {
   const result = await Fetch.request('PORM020113SVC', 'LaborRefusalNotice', {
@@ -133,7 +133,7 @@ const LaborRefusalNotice = async (body: object) => {
 };
 
 /**
- * 연차촉진 2차 공지
+ * 연차촉진 2차 공지_구버전
  */
 const LaborRefusalNotice2 = async (body: object) => {
   const result = await Fetch.request('PORM020113SVC', 'LaborRefusalNotice2', {
@@ -148,7 +148,8 @@ const LaborRefusalNotice2 = async (body: object) => {
 };
 
 /**
- * 연차촉진 공지 (1차, 재알림, 2차)
+ * 추후삭제(API 대체(getALPromotionInfo)로 인한 미사용)
+ * 연차촉진 공지_신규버전1 (1차, 재알림, 2차)
  */
 const getAnnualLeavePromotionInfo = async (body: object) => {
   const result = await Fetch.request(
@@ -167,7 +168,7 @@ const getAnnualLeavePromotionInfo = async (body: object) => {
 };
 
 /**
- * 연차촉진 공지 (1차, 재알림, 2차)
+ * 연차촉진 공지 (1차, 재알림, 2차)_신규버전2
  */
 const getALPromotionInfo = async (body: object) => {
   const result = await Fetch.request('PORM020113SVC', 'getALPromotionInfo', {
@@ -197,10 +198,25 @@ const LaborRefusal_get = async (body: object) => {
 };
 
 /**
- * 연차촉진 1,2차 공지 확인 일시 저장.
+ * 연차촉진 1,2차 공지 확인 일시 저장_OLD & 신규버전1
  */
 const saveRefusalNotice = async (body: object) => {
   const result = await Fetch.request('PORM020113SVC', 'save', {
+    body: JSON.stringify({
+      PORM020113F1: body,
+    }),
+  });
+  if (result.TYPE === -1) {
+    Util.toastMsg(result.MSG, 'error');
+  }
+  return result;
+};
+
+/**
+ * 연차촉진 1,2차 공지 확인 일시 저장_OLD & 신규버전1
+ */
+const saveLaborNew = async (body: object) => {
+  const result = await Fetch.request('PORM020113SVC', 'saveLaborNew', {
     body: JSON.stringify({
       PORM020113F1: body,
     }),
@@ -334,6 +350,7 @@ export {
   LaborRefusalNotice2,
   // 입사지원
   save,
+  saveLaborNew,
   saveMobileId,
   saveRefusalNotice,
   saveUserCp,

@@ -436,32 +436,16 @@ const MYH010101 = ({ navigation }) => {
     const payload = {
       S_COMPANY_CODE: empInfo?.COMPANY_CODE,
       S_EMP_ID: empInfo?.EMP_ID,
-      S_TO_DATE: dayjs(new Date()).format('YYYYMMDD'),
+      S_TO_DATE: '20260723',
     };
     const isCheckMenuPermi = menuInfo.some(
       (item) => item.CODE === 'MMLEA030101',
     );
     if (isCheckMenuPermi) {
-      const res1 = await Action.getAnnualLeavePromotionInfo({
-        ...payload,
-        LABORREFUSAL_GUBUN: '1',
-      });
-      setLaborNotice1(res1);
-      if (Util.isEmpty(res1)) {
-        const res1R = await Action.getAnnualLeavePromotionInfo({
-          ...payload,
-          LABORREFUSAL_GUBUN: '1R',
-        });
-        setLaborNotice1R(res1R);
-
-        if (Util.isEmpty(res1R)) {
-          const res2 = await Action.getAnnualLeavePromotionInfo({
-            ...payload,
-            LABORREFUSAL_GUBUN: '2',
-          });
-          setLaborNotice2(res2);
-        }
-      }
+      const res = await Action.getALPromotionInfo(payload);
+      setLaborNotice1(res);
+      setLaborNotice1R(res);
+      setLaborNotice2(res);
     } else if (menuInfo.some((item) => item.CODE === 'MMLEA020101')) {
       const res1 = await Action.LaborRefusalNotice(payload);
       setLaborNotice1(res1?.[0]);
@@ -787,34 +771,48 @@ const MYH010101 = ({ navigation }) => {
   };
 
   const handleConfirmNotice1 = async () => {
-    await Action.saveRefusalNotice(laborNotice1);
-    setLaborNotice1({});
     let isCheckMenuPermi = menuInfo.some((item) => item.CODE === 'MMLEA030101');
     if (isCheckMenuPermi) {
+      await Action.saveLaborNew(laborNotice1);
+      setLaborNotice1({});
       return movingScreen.navigate('LEA030101');
     }
     isCheckMenuPermi = menuInfo.some((item) => item.CODE === 'MMLEA020101');
     if (isCheckMenuPermi) {
+      await Action.saveRefusalNotice(laborNotice1);
+      setLaborNotice1({});
       return movingScreen.navigate('LEA020101');
     }
   };
 
   const handleConfirmNotice1R = async () => {
-    await Action.saveRefusalNotice(laborNotice1R);
-    setLaborNotice1R({});
     let isCheckMenuPermi = menuInfo.some((item) => item.CODE === 'MMLEA030101');
     if (isCheckMenuPermi) {
+      await Action.saveLaborNew(laborNotice1R);
+      setLaborNotice1R({});
       return movingScreen.navigate('LEA030101');
     }
     isCheckMenuPermi = menuInfo.some((item) => item.CODE === 'MMLEA020101');
     if (isCheckMenuPermi) {
+      await Action.saveRefusalNotice(laborNotice1R);
+      setLaborNotice1R({});
       return movingScreen.navigate('LEA020101');
     }
   };
 
   const handleConfirmNotice2 = async () => {
-    await Action.saveRefusalNotice(laborNotice2);
-    setLaborNotice2({});
+    let isCheckMenuPermi = menuInfo.some((item) => item.CODE === 'MMLEA030101');
+    if (isCheckMenuPermi) {
+      await Action.saveLaborNew(laborNotice2);
+      setLaborNotice2({});
+      return movingScreen.navigate('LEA030101');
+    }
+    isCheckMenuPermi = menuInfo.some((item) => item.CODE === 'MMLEA020101');
+    if (isCheckMenuPermi) {
+      await Action.saveRefusalNotice(laborNotice2);
+      setLaborNotice2({});
+      return movingScreen.navigate('LEA020101');
+    }
   };
 
   const handleConfirmRefusal = async () => {

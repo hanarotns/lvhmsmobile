@@ -3,6 +3,27 @@ import { Util } from '@/src/lib';
 import React from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
+function formatDate(value: string | number | null | undefined) {
+  if (value == null || value === '') return '';
+
+  const str = String(value);
+  const year = str.slice(0, 4);
+  const month = Number(str.slice(4, 6));
+  const day = Number(str.slice(6, 8));
+
+  return `${year}년 ${month}월 ${day}일`;
+}
+
+function formatYearMonth(value: string | number | null | undefined) {
+  if (value == null || value === '') return '';
+
+  const str = String(value);
+  const year = str.slice(0, 4);
+  const month = str.slice(4, 6);
+
+  return `${year}.${month}`;
+}
+
 const LaborNoticeScreen = ({ type, data = {}, onConfirm }) => {
   return (
     <View style={styles.container}>
@@ -29,7 +50,7 @@ const LaborNoticeScreen = ({ type, data = {}, onConfirm }) => {
 };
 
 /**
- * 연차 촉진 1차 / 재알림
+ * 연차 촉진 1차 / 1차 재알림
  */
 const AnnualLeaveNotice = ({ data }) => {
   return (
@@ -73,12 +94,12 @@ const AnnualLeaveNotice = ({ data }) => {
           <Cell label text='구분' flex={0.2} />
           <Cell
             label
-            text={`적용 일수\n(${data.S_DATE || ''} 기준)`}
+            text={`적용 일수\n(${formatYearMonth(data?.APPLY_S_DATE)} 기준)`}
             flex={1}
           />
           <Cell
             label
-            text={`사용연차\n(${data.YYYY || ''}.${data.MM || ''} 기준)`}
+            text={`사용연차\n(${formatYearMonth(data?.FIRST_S_DATE)} 기준)`}
             flex={1}
           />
           <Cell label text={'미사용연차\n(연차촉진 대상)'} flex={1} />
@@ -86,25 +107,25 @@ const AnnualLeaveNotice = ({ data }) => {
 
         <View style={styles.row}>
           <Cell text='수량' flex={0.2} />
-          <Cell text={data.VC_QTY} flex={1} />
-          <Cell text={data.VA_PERIOD} flex={1} />
-          <Cell text={data.REM_VC_QTY} flex={1} strongBorder />
+          <Cell text={data?.VC_QTY} flex={1} />
+          <Cell text={data?.USE_QTY} flex={1} />
+          <Cell text={data?.REM_VC_QTY} flex={1} strongBorder />
         </View>
       </View>
 
       <View style={styles.paragraphBox}>
         <Text style={styles.boldText}>
-          {data.YYYY}년 {data.MM}월 {data.DD}일 ~ {data.E_YYYY}년 {data.E_MM}월{' '}
-          {data.E_DD}일 사용 가능한 연차 유급 휴가일수는 {data.REM_VC_QTY}일
-          임을 알려드립니다.
+          {formatDate(data?.FIRST_S_DATE)} ~{' '}
+          {formatDate(data?.PROMO_BASE_E_DATE)} 사용 가능한 연차 유급 휴가일수는{' '}
+          {data?.REM_VC_QTY}일 임을 알려드립니다.
         </Text>
 
         <Text style={styles.paragraph}>
           근로기준법 제61조에 의거,{' '}
           <Text style={styles.boldText}>
-            {data?.NOTICE_END.substring(0, 4)}년{' '}
-            {data?.NOTICE_END.substring(4, 6)}월{' '}
-            {data?.NOTICE_END.substring(6, 8)}일
+            {data?.LABORREFUSAL_GUBUN === '1R'
+              ? formatDate(data?.FIRST_RE_E_DATE)
+              : formatDate(data?.FIRST_E_DATE)}
           </Text>{' '}
           까지 미사용 연차휴가의 사용계획을 본 App을 통해 등록하실 것을 촉구하는
           바입니다.
@@ -124,14 +145,13 @@ const AnnualLeaveNotice = ({ data }) => {
       </View>
 
       <View style={styles.signBox}>
-        <Text style={styles.signText}>
-          {data.YYYY}년 {data.MM}월 {data.DD}일
-        </Text>
-        <Text style={styles.signText}>{data.COMPANY_NAME_LC}(직인생략)</Text>
+        <Text style={styles.signText}>{formatDate(data?.FIRST_S_DATE)}</Text>
+        <Text style={styles.signText}>{data?.COMPANY_NAME}(직인생략)</Text>
       </View>
     </View>
   );
 };
+
 const Cell = (props) => {
   const { text, label, empty, flex = 1, strongBorder } = props;
   return (
@@ -156,11 +176,6 @@ const Cell = (props) => {
  * 연차 촉진 2차
  */
 const AnnualLeaveNotice2 = ({ data }) => {
-  // const totalVacationDays = data.vacationSchedules.reduce(
-  //   (sum, item) => sum + item.days,
-  //   0,
-  // );
-
   return (
     <View style={styles.document}>
       <View style={styles.titleContainer}>
@@ -211,15 +226,18 @@ const AnnualLeaveNotice2 = ({ data }) => {
 
         <DetailRow
           label='1차 촉구일'
-          value={Util.convertDateTime(data?.FIRST_NOTICE_DATE)}
+          value={Util.convertDateTime(data?.FIRST_S_DATE)}
         />
 
         <DetailRow
           label='1차 촉구에 따른 사용계획 회신기한'
-          value={Util.convertDateTime(data?.FIRST_RE_NOTICE_DEADLINE)}
+          value={Util.convertDateTime(data?.FIRST_E_DATE)}
         />
 
-        <DetailRow label='미사용 연차 일수' value={`총 ${data.REM_VC_QTY}일`} />
+        <DetailRow
+          label='미사용 연차 일수'
+          value={`총 ${data?.REM_VC_QTY}일`}
+        />
       </View>
 
       <SectionTitle number='2' title='사용시기 지정 내용' />
@@ -281,14 +299,13 @@ const AnnualLeaveNotice2 = ({ data }) => {
         </Text>
       </View>
       <View style={styles.signBox}>
-        <Text style={styles.signText}>
-          {data.YYYY}년 {data.MM}월 {data.DD}일
-        </Text>
-        <Text style={styles.signText}>{data.COMPANY_NAME_LC}(직인생략)</Text>
+        <Text style={styles.signText}>{formatDate(data?.SECOND_S_DATE)}</Text>
+        <Text style={styles.signText}>{data?.COMPANY_NAME}(직인생략)</Text>
       </View>
     </View>
   );
 };
+
 const SectionTitle = ({ number, title }: { number: string; title: string }) => {
   return (
     <View style={styles.sectionTitleContainer}>
@@ -298,6 +315,7 @@ const SectionTitle = ({ number, title }: { number: string; title: string }) => {
     </View>
   );
 };
+
 const DetailRow = ({ label, value }: { label: string; value: string }) => {
   return (
     <View style={styles.detailRow}>
