@@ -52,8 +52,6 @@ const LEA030101 = () => {
   const [selectedDate, setSelectedDate] = useState(dayjs(new Date()));
   const [stats, setStats] = useState({});
   const [list, setList] = useState([]);
-  const [filteredList, setFilteredList] = useState([]);
-  const [selectedApprType, setSelectedApprType] = useState('ALL');
   const [fromDate, setFromDate] = useState<Date>(new Date());
   const [toDate, setToDate] = useState<Date>(new Date());
 
@@ -88,17 +86,6 @@ const LEA030101 = () => {
       };
     }, []),
   );
-
-  useEffect(() => {
-    const res = list?.filter((e) => {
-      if (selectedApprType === 'ALL') {
-        return true;
-      } else {
-        return selectedApprType.includes(e?.VA_TYPE);
-      }
-    });
-    setFilteredList(res);
-  }, [selectedApprType]);
 
   const commonInfo = {
     S_COMPANY_CODE: empInfo?.COMPANY_CODE,
@@ -140,7 +127,6 @@ const LEA030101 = () => {
       const res2 = await Action.getTimelineMOfSchedule(payload2);
       setStats(res1);
       setList(res2);
-      setFilteredList(res2);
     } else {
       Alert.alert(
         '기초데이터 미설정',
@@ -162,7 +148,6 @@ const LEA030101 = () => {
 
     const res = await Action.getListMOfSchedule(payload);
     setList(res);
-    setFilteredList(res);
     setLoading(false);
   };
 
@@ -213,9 +198,9 @@ const LEA030101 = () => {
           />
         </View>
         <View style={styles.timelineSection}>
-          {!Util.isEmpty(filteredList) ? (
+          {!Util.isEmpty(list) ? (
             <LVTimeline
-              data={filteredList}
+              data={list}
               onPressItem={(item) => {
                 console.log('선택한 항목:', item.TITLE);
                 if (item.TITLE === '연차사용계획 신청') {
