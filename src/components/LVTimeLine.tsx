@@ -289,7 +289,7 @@ const LVTimeLine = ({
                 }
               />
             </View>
-            {item.PERIOD && (
+            {!!item.PERIOD && (
               <>
                 <View style={styles.divider} />
                 <View style={styles.infoArea}>
