@@ -93,7 +93,7 @@ export default function ETC010501() {
     };
     // const res01 = await EmpAction.getSessionEmpInfo(); // @@ HMS 테이블 안쓰는지 확인
     const res02 = await EmpAction.get2(payload);
-    const res03 = await EmpAction.getTBase(payload);
+    const res03 = await EmpAction.getTBase(payload); // 그리드로 반환 됨.
     setBasicInfo({ ...res02, ...res03?.['0'] });
     const res04 = await EmpAction.getTBody(payload);
     setMilitaryInfo(res04?.['0'] ?? {});
