@@ -436,7 +436,7 @@ const MYH010101 = ({ navigation }) => {
     const payload = {
       S_COMPANY_CODE: empInfo?.COMPANY_CODE,
       S_EMP_ID: empInfo?.EMP_ID,
-      S_TO_DATE: '20260723',
+      S_TO_DATE: dayjs(new Date()).format('YYYYMMDD'),
     };
     const isCheckMenuPermi = menuInfo.some(
       (item) => item.CODE === 'MMLEA030101',
