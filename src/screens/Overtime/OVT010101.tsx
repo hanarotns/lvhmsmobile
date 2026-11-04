@@ -285,75 +285,80 @@ const LayoutOfStats = (props: any) => {
 
 const DocuPreviewContent = (props: any) => {
   const { elem, onConfReq } = props;
+
+  const jobNo = elem?.JOB_NO;
+  const confrimJobNo = elem?.CONFIRM_JOB_NO;
+  const isConfirm = !!elem?.CONFIRM_JOB_NO; // 확정데이터 여부
+
+  const planColor = isConfirm ? '#ABBACD' : '#373747';
+  const confirmColor = isConfirm ? '#373747' : '#ABBACD';
+
+  const ndType = elem?.ND_TYPE;
+  const ndDate = elem?.ND_DATE; // 시작일자
+  const startTime = elem?.START_TIME; // 시작시간
+  const normalOffTime = elem?.NORMAL_OFF_TIME; // 정규퇴근시간
+  const closingDate = elem?.CLOSING_DATE; // 종료일자
+  const closingTime = elem?.CLOSING_DATE; // 종료일시
+
+  const confirmNDSdate = elem?.CONFIRM_NDS_DATE;
+  const confirmNDSTime = elem?.CONFIRM_NDS_TIME;
+  const confrimNDEDate = elem?.CONFIRM_NDE_DATE;
+  const confrimNDETime = elem?.CONFIRM_NDE_TIME;
+
+  const planSDateTime = // @@ '연장'인 경우, 연장시작시간 가져오는 로직으로 수정 필요!!! (현재는 정규퇴근시간으로 보여줌.)
+    ndType !== 'OT'
+      ? Util.convertDateTime(ndDate, startTime)
+      : ndDate !== closingDate && normalOffTime < closingTime
+        ? Util.convertDateTime(closingDate, normalOffTime)
+        : Util.convertDateTime(ndDate, normalOffTime);
+  const planEDateTime = Util.convertDateTime('', elem?.CLOSING_TIME);
+  const confirmSDateTime =
+    ndType !== 'OT'
+      ? Util.convertDateTime(confirmNDSdate, confirmNDSTime)
+      : confirmNDSdate !== confrimNDEDate && normalOffTime < confrimNDETime
+        ? Util.convertDateTime(confrimNDEDate, normalOffTime)
+        : Util.convertDateTime(confirmNDSdate, normalOffTime);
+  const confirmEDateTime = Util.convertDateTime('', confrimNDETime);
+
   return (
-    <>
-      <View style={{ flex: 1 }}>
-        <View style={LVStyles.row}>
-          <Text style={styles.labelText}>{elem?.ND_TYPE_NM}</Text>
-          <Text style={styles.labelText}>
-            {elem?.JOB_NO}{' '}
-            {elem?.CONFIRM_JOB_NO ? '/ ' + elem?.CONFIRM_JOB_NO : ''}
-          </Text>
-        </View>
-        <View style={{ height: 8 }} />
+    <View style={{ flex: 1, gap: 8 }}>
+      <View style={LVStyles.row}>
+        <Text style={styles.labelText}>{elem?.ND_TYPE_NM}</Text>
+        <Text style={styles.labelText}>
+          {jobNo} {isConfirm ? '/ ' + confrimJobNo : ''}
+        </Text>
+      </View>
+      <View style={{ ...LVStyles.row, justifyContent: 'flex-start' }}>
+        {/* @@ 예/확정 APPR_STATUS 따로 받는 방식으로 수정 */}
+        <LVChip
+          category='apprStatus'
+          title={`예정 ${elem?.AP_STATUS_NAME}`}
+          code={elem?.AP_STATUS}
+        />
+        <Text style={[styles.dateTimeText, { color: planColor }]}>
+          {planSDateTime} ~ {planEDateTime}
+        </Text>
+      </View>
+      {isConfirm ? (
         <View style={{ ...LVStyles.row, justifyContent: 'flex-start' }}>
-          {/* @@ 예/확정 APPR_STATUS 따로 받는 방식으로 수정 */}
           <LVChip
             category='apprStatus'
-            title={`예정 ${elem?.AP_STATUS_NAME}`}
-            code={elem?.AP_STATUS}
+            title={`확정 ${elem?.CONFIRM_P_STATUS_NAME}`}
+            code={elem?.CONFIRM_P_STATUS}
           />
-          <Text
-            style={{
-              marginLeft: 8,
-              fontWeight: '600',
-              color: elem?.CONFIRM_JOB_NO ? '#ABBACD' : '#373747',
-            }}
-          >
-            {Util.convertDateTime(
-              elem?.ND_DATE,
-              elem?.ND_TYPE !== 'OT' ? elem?.START_TIME : elem?.NORMAL_OFF_TIME,
-              //@@ ND_TYPE = 'OT' 인 경우 연장시작시간 가져오는 로직으로 수정 필요!!!
-            )}
-            {'~'}
-            {Util.convertDateTime('', elem?.CLOSING_TIME)}
+          <Text style={[styles.dateTimeText, { color: confirmColor }]}>
+            {confirmSDateTime} ~ {confirmEDateTime}
           </Text>
         </View>
-        <View style={{ height: 8 }} />
-        {elem?.CONFIRM_JOB_NO ? (
-          <View style={{ ...LVStyles.row, justifyContent: 'flex-start' }}>
-            <LVChip
-              category='apprStatus'
-              title={`확정 ${elem?.CONFIRM_P_STATUS_NAME}`}
-              code={elem?.CONFIRM_P_STATUS}
-            />
-            <Text
-              style={{
-                marginLeft: 8,
-                fontWeight: '600',
-                color: elem?.CONFIRM_JOB_NO ? '#373747' : '#ABBACD',
-              }}
-            >
-              {Util.convertDateTime(
-                elem?.CONFIRM_NDS_DATE,
-                elem?.ND_TYPE === 'OT'
-                  ? elem?.NORMAL_OFF_TIME
-                  : elem?.CONFIRM_NDS_TIME,
-              )}
-              {'~'}
-              {Util.convertDateTime('', elem?.CONFIRM_NDE_TIME)}
-            </Text>
-          </View>
-        ) : (
-          <LVButton
-            title='확정신청'
-            onPress={onConfReq}
-            buttonStyle={styles.confReqButton}
-            textStyle={styles.confReqButtonText}
-          />
-        )}
-      </View>
-    </>
+      ) : (
+        <LVButton
+          title='확정신청'
+          onPress={onConfReq}
+          buttonStyle={styles.confReqButton}
+          textStyle={styles.confReqButtonText}
+        />
+      )}
+    </View>
   );
 };
 
@@ -408,5 +413,9 @@ const styles = StyleSheet.create({
     marginBottom: 4,
     fontSize: 24,
     fontWeight: '700',
+  },
+  dateTimeText: {
+    marginLeft: 8,
+    fontWeight: '600',
   },
 });
