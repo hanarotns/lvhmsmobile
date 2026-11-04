@@ -343,15 +343,6 @@ const DocuPreviewContent = (props: any) => {
               {'~'}
               {Util.convertDateTime('', elem?.CONFIRM_NDE_TIME)}
             </Text>
-            {/* @@ 시간 정확하게 계산하지 않으므로 생략 */}
-            {/* <Text
-              style={{
-                marginLeft: 8,
-                fontWeight: '600',
-                color: '#FF9E3C',
-              }}>
-              {elem?.NC_HOUR}
-            </Text> */}
           </View>
         ) : (
           <LVButton
