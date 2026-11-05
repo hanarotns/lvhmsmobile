@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
@@ -30,6 +31,7 @@ import * as DocumentPicker from 'expo-document-picker';
 import * as Action from './Action';
 
 const WRK010201 = () => {
+  useLanguageVersion();
   const isFocused = useIsFocused();
   const movingScreen = useNavigation();
   const loginInfo = useLoginStore((state) => state.loginInfo);
@@ -176,7 +178,7 @@ const WRK010201 = () => {
       }
 
       if ((pickedFile.size ?? 0) > 5242880) {
-        Util.toastMsg('파일 크기는 5MB 이하여야 합니다.', 'error');
+        Util.toastMsg(trMsg('MOBILE_000022', '파일 크기는 5MB 이하여야 합니다.'), 'error');
         return;
       }
 
@@ -194,7 +196,7 @@ const WRK010201 = () => {
       ]);
     } catch (err) {
       console.log('@@ document picker error', err);
-      Util.toastMsg('파일을 선택하는 중 오류가 발생했습니다.', 'error');
+      Util.toastMsg(trMsg('MOBILE_000057', '파일을 선택하는 중 오류가 발생했습니다.'), 'error');
     }
   };
 
@@ -214,21 +216,21 @@ const WRK010201 = () => {
       }
 
       setFileList((prev) => prev.filter((f) => f.seq !== fileSeq));
-      Util.toastMsg('파일이 삭제되었습니다.', 'success');
+      Util.toastMsg(trMsg('MOBILE_000058', '파일이 삭제되었습니다.'), 'success');
     } catch (error) {
-      Util.toastMsg('파일 삭제 중 오류가 발생했습니다.', 'error');
+      Util.toastMsg(trMsg('MOBILE_000054', '파일 삭제 중 오류가 발생했습니다.'), 'error');
     }
   };
 
   const onPressSubmit = async () => {
     if (!applyForm?.POST_ID) {
-      Util.toastMsg('공고를 선택하세요', 'error');
+      Util.toastMsg(trMsg('MOBILE_000207', '공고를 선택하세요'), 'error');
       return;
     }
 
     const pendingFiles = fileList.filter((f) => !f.uploaded);
     if (pendingFiles.length > 0) {
-      Util.toastMsg('파일 업로드를 먼저 완료해주세요.', 'warning');
+      Util.toastMsg(trMsg('MOBILE_000469', '파일 업로드를 먼저 완료해주세요.'), 'warning');
       return;
     }
 
@@ -275,7 +277,7 @@ const WRK010201 = () => {
       const pendingFiles = fileList.filter((f) => !f.uploaded);
 
       if (pendingFiles.length === 0) {
-        Util.toastMsg('업로드할 파일이 없습니다.', 'info');
+        Util.toastMsg(trMsg('MOBILE_000044', '업로드할 파일이 없습니다.'), 'info');
         setIsFileModal(false);
         return;
       }
@@ -295,7 +297,7 @@ const WRK010201 = () => {
               COMPANY_CODE: uploaded.COMPANY_CODE || companyCode,
             };
           } catch (error) {
-            Util.toastMsg(`${file.fileName} 업로드 실패`, 'error');
+            Util.toastMsg(trMsg('MOBILE_000028', '{value1} 업로드 실패', { value1: file.fileName }), 'error');
             throw error;
           }
         }),
@@ -305,7 +307,7 @@ const WRK010201 = () => {
         prev.map((f) => results.find((r) => r.seq === f.seq) || f),
       );
       setUploadedFiles((prev) => [...prev, ...results]);
-      Util.toastMsg('파일 업로드가 완료되었습니다.', 'success');
+      Util.toastMsg(trMsg('MOBILE_000056', '파일 업로드가 완료되었습니다.'), 'success');
       setIsFileModal(false);
     } catch (error) {
       console.error('파일 업로드 에러:', error);
@@ -319,7 +321,7 @@ const WRK010201 = () => {
       <View style={styles.conditionWrap}>
         <View style={styles.conditionRow}>
           <View style={styles.inlineFieldRow}>
-            <Text style={styles.inlineLabel}>법인</Text>
+            <Text style={styles.inlineLabel}>{trMsg('MOBILE_000577', '법인')}</Text>
 
             <View style={styles.selectWrap}>
               <Select
@@ -327,7 +329,7 @@ const WRK010201 = () => {
                 value={selectedCompany}
                 onSelect={onSelectCompany}
                 style={styles.select}
-                placeholder='법인 선택'
+                placeholder={trMsg('MOBILE_000273', '법인 선택')}
               >
                 {companyList.map((item) => (
                   <SelectItem key={item.code} title={item.name} />
@@ -378,23 +380,23 @@ const WRK010201 = () => {
         </View>
         <View style={{ height: 12 }} />
         <View style={styles.infoRow}>
-          <Text style={styles.infoLabel1}>주요업무</Text>
+          <Text style={styles.infoLabel1}>{trMsg('MOBILE_000437', '주요업무')}</Text>
           <Text style={{}}>{p?.JOBS}</Text>
         </View>
         <View style={styles.infoRow}>
-          <Text style={styles.infoLabel1}>자격요건</Text>
+          <Text style={styles.infoLabel1}>{trMsg('MOBILE_000418', '자격요건')}</Text>
           <Text style={styles.infoValueText}>{p?.QUALIFICATIONS}</Text>
         </View>
         <View style={styles.infoRow}>
-          <Text style={styles.infoLabel1}>근무조건</Text>
+          <Text style={styles.infoLabel1}>{trMsg('MOBILE_000216', '근무조건')}</Text>
           <Text style={styles.infoValueText}>{p?.CONDITIONS || '-'}</Text>
         </View>
         <View style={styles.infoRow}>
-          <Text style={styles.infoLabel1}>복지 및 혜택</Text>
+          <Text style={styles.infoLabel1}>{trMsg('MOBILE_000285', '복지 및 혜택')}</Text>
           <Text style={styles.infoValueText}>{p?.BENEFITS || '-'}</Text>
         </View>
         <View style={styles.infoRow}>
-          <Text style={styles.infoLabel1}>유의사항</Text>
+          <Text style={styles.infoLabel1}>{trMsg('MOBILE_000393', '유의사항')}</Text>
           <Text style={styles.infoValueText}>{p?.NOTICE || '-'}</Text>
         </View>
       </TouchableOpacity>
@@ -404,7 +406,7 @@ const WRK010201 = () => {
   const renderApplyForm = () => {
     return (
       <View style={styles.card}>
-        <Text style={styles.blockTitle}>지원정보</Text>
+        <Text style={styles.blockTitle}>{trMsg('MOBILE_000449', '지원정보')}</Text>
         <View
           style={[
             styles.infoRow,
@@ -412,13 +414,13 @@ const WRK010201 = () => {
           ]}
         >
           <View style={{ flex: 1 }}>
-            <Text style={styles.infoLabel1}>공고명</Text>
+            <Text style={styles.infoLabel1}>{trMsg('MOBILE_000208', '공고명')}</Text>
             <Text style={{ fontWeight: '700', fontSize: 16 }}>
               {applyForm?.POST_NAME || '-'}
             </Text>
           </View>
           <LVButton
-            title='선택'
+            title={trMsg('MOBILE_000552', '선택')}
             onPress={() => {
               setIsPostModal(true);
             }}
@@ -429,7 +431,7 @@ const WRK010201 = () => {
 
         <View style={styles.infoRow}>
           <View style={styles.infoCol}>
-            <Text style={styles.infoLabel2}>근무희망일</Text>
+            <Text style={styles.infoLabel2}>{trMsg('MOBILE_000085', '근무희망일')}</Text>
             <LVDatePicker
               date={hopeDate}
               setDate={setHopeDate}
@@ -438,7 +440,7 @@ const WRK010201 = () => {
           </View>
 
           <View style={[styles.infoCol, styles.infoColLast]}>
-            <Text style={styles.infoLabel2}>근무시작가능일</Text>
+            <Text style={styles.infoLabel2}>{trMsg('MOBILE_000083', '근무시작가능일')}</Text>
             <LVDatePicker
               date={workStartDate}
               setDate={setWorkStartDate}
@@ -449,10 +451,10 @@ const WRK010201 = () => {
 
         <View style={styles.infoRowNoMargin}>
           <View style={styles.infoColFull}>
-            <Text style={styles.infoLabel2}>학력</Text>
+            <Text style={styles.infoLabel2}>{trMsg('MOBILE_000593', '학력')}</Text>
             <Input
               value={applyForm?.EDU}
-              placeholder='학력을 입력해주세요.'
+              placeholder={trMsg('MOBILE_000472', '학력을 입력해주세요.')}
               multiline={true}
               textStyle={styles.inputText}
               style={styles.input}
@@ -462,10 +464,10 @@ const WRK010201 = () => {
         </View>
         <View style={styles.infoRowNoMargin}>
           <View style={styles.infoColFull}>
-            <Text style={styles.infoLabel2}>경력</Text>
+            <Text style={styles.infoLabel2}>{trMsg('MOBILE_000573', '경력')}</Text>
             <Input
               value={applyForm?.CAREER}
-              placeholder='경력을 입력해주세요.'
+              placeholder={trMsg('MOBILE_000202', '경력을 입력해주세요.')}
               multiline={true}
               textStyle={styles.inputText}
               style={styles.input}
@@ -477,10 +479,10 @@ const WRK010201 = () => {
         </View>
         <View style={styles.infoRowNoMargin}>
           <View style={styles.infoColFull}>
-            <Text style={styles.infoLabel2}>스킬</Text>
+            <Text style={styles.infoLabel2}>{trMsg('MOBILE_000336', '스킬')}</Text>
             <Input
               value={applyForm?.SKILLS}
-              placeholder='스킬을 입력해주세요.'
+              placeholder={trMsg('MOBILE_000337', '스킬을 입력해주세요.')}
               multiline={true}
               textStyle={styles.inputText}
               style={styles.input}
@@ -492,10 +494,10 @@ const WRK010201 = () => {
         </View>
         <View style={styles.infoRowNoMargin}>
           <View style={styles.infoColFull}>
-            <Text style={styles.infoLabel2}>비고</Text>
+            <Text style={styles.infoLabel2}>{trMsg('MOBILE_000566', '비고')}</Text>
             <Input
               value={applyForm?.MEMO}
-              placeholder='비고를 입력해주세요.'
+              placeholder={trMsg('MOBILE_000290', '비고를 입력해주세요.')}
               multiline={true}
               textStyle={styles.remarkInputText}
               style={styles.input}
@@ -514,9 +516,9 @@ const WRK010201 = () => {
                 { alignItems: 'flex-end', justifyContent: 'space-between' },
               ]}
             >
-              <Text style={styles.infoLabel2}>첨부파일</Text>
+              <Text style={styles.infoLabel2}>{trMsg('MOBILE_000553', '첨부파일')}</Text>
               <LVButton
-                title='추가'
+                title={trMsg('MOBILE_000145', '추가')}
                 onPress={() => {
                   setIsFileModal(true);
                 }}
@@ -571,13 +573,13 @@ const WRK010201 = () => {
         </KeyboardAwareScrollView>
         <View style={LVStyles.bottomButtonView}>
           <LVButton
-            title='취소'
+            title={trMsg('MOBILE_000564', '취소')}
             onPress={onPressCancel}
             buttonStyle={LVStyles.whiteBgButton}
             textStyle={LVStyles.whiteBgButtonText}
           />
           <LVButton
-            title='지원'
+            title={trMsg('MOBILE_000447', '지원')}
             onPress={onPressSubmit}
             buttonStyle={LVStyles.defaultButton}
           />
@@ -585,7 +587,7 @@ const WRK010201 = () => {
       </View>
       {isPostModal && (
         <LVModal
-          title='공고 선택'
+          title={trMsg('MOBILE_000206', '공고 선택')}
           contents={
             <>
               {renderSearchRow()}
@@ -604,11 +606,11 @@ const WRK010201 = () => {
       )}
       {isFileModal && (
         <LVModal
-          title='첨부파일 추가'
+          title={trMsg('MOBILE_000456', '첨부파일 추가')}
           contents={
             <>
               <LVButton
-                title='파일 선택'
+                title={trMsg('MOBILE_000468', '파일 선택')}
                 onPress={onPressFileAdd}
                 buttonStyle={styles.smallOutlineButton}
                 textStyle={styles.smallOutlineButtonText}
@@ -642,7 +644,7 @@ const WRK010201 = () => {
                 <View style={{ marginTop: 12, alignItems: 'center' }}>
                   <ActivityIndicator size='small' color='#27A7FF' />
                   <Text style={{ color: '#8F9BB3', marginTop: 4 }}>
-                    파일 업로드 중...
+                    {trMsg('MOBILE_000055', '파일 업로드 중...')}
                   </Text>
                 </View>
               )}

@@ -1,4 +1,6 @@
 import React from 'react';
+import { applyPortalInitialization } from '@/src/i18n/portalSession';
+import { createSignInTranslator, getSavedSignInLanguage } from '@/src/i18n/signInLanguage';
 
 import { useEmpStore } from '@/src/stores/empStore';
 import { useLoginStore } from '@/src/stores/loginStore';
@@ -59,10 +61,14 @@ export default function RootNavigator() {
       });
     });
     setLoading(true);
-    Fetch.preCheckSignIn().then(async (result) => {
+    getSavedSignInLanguage().then(async (language) => {
+      const trMsg = createSignInTranslator(language);
+      const result = await Fetch.preCheckSignIn({
+        title: trMsg('MOBILE_000547', '알림'),
+        confirm: trMsg('MOBILE_000549', '확인'),
+      });
       if (result?.session && loginInfo.autoLogin === 'true') {
-        setSessionInfo(result?.session);
-        setMenuInfo(result?.hMenu);
+        applyPortalInitialization(result);
       } else {
         AsyncStorage.removeItem('password');
       }

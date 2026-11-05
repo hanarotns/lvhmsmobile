@@ -1,3 +1,4 @@
+import { trMsg } from '@/src/i18n';
 import { Fetch, Util } from '@/src/lib';
 import env from '@/src/lib/env';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -282,7 +283,7 @@ const uploadFile = async (file, refNo, companyCode = 'HTNS') => {
   console.log('[uploadFile] response', JSON.stringify(result.data));
 
   if (result.TYPE !== 1) {
-    throw new Error(result.MSG || '업로드 실패');
+    throw new Error(result.MSG || trMsg('MOBILE_000535', '업로드 실패'));
   }
 
   return result.data;
@@ -320,7 +321,7 @@ const deleteFile = async (
   console.log('deleteFile result:', JSON.stringify(result));
 
   if (!result || result.TYPE === -1) {
-    const msg = result?.MSG || '파일 삭제 실패';
+    const msg = result?.MSG || trMsg('MOBILE_000540', '파일 삭제 실패');
     Util.toastMsg(msg, 'error');
     throw new Error(msg);
   }

@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import { useEmpStore } from '@/src/stores/empStore';
 import { useLoginStore } from '@/src/stores/loginStore';
 import { useMenuStore } from '@/src/stores/menuStore';
@@ -57,6 +58,7 @@ const formatResidentNo = (v: string) => {
 };
 
 export default function ETC010501() {
+  useLanguageVersion();
   const loginInfo = useLoginStore((state) => state.loginInfo);
   const setLoginInfo = useLoginStore((state) => state.setLoginInfo);
   const sessionInfo = useSessionStore((state) => state.sessionInfo);
@@ -128,7 +130,7 @@ export default function ETC010501() {
   const sections: any[] = [
     [
       'family',
-      '가족',
+      trMsg('MOBILE_000651', '가족'),
       familyList,
       familyFields,
       setFamilyList,
@@ -147,7 +149,7 @@ export default function ETC010501() {
     ],
     [
       'career',
-      '경력',
+      trMsg('MOBILE_000573', '경력'),
       careerList,
       careerFields,
       setCareerList,
@@ -169,7 +171,7 @@ export default function ETC010501() {
     ],
     [
       'education',
-      '학력',
+      trMsg('MOBILE_000593', '학력'),
       educationList,
       educationFields,
       setEducationList,
@@ -191,7 +193,7 @@ export default function ETC010501() {
 
     [
       'certificate',
-      '자격증',
+      trMsg('MOBILE_000588', '자격증'),
       certificateList,
       certificateFields,
       setCertificateList,
@@ -213,7 +215,7 @@ export default function ETC010501() {
     ],
     [
       'language',
-      '어학',
+      trMsg('MOBILE_000652', '어학'),
       languageList,
       languageFields,
       setLanguageList,
@@ -236,7 +238,7 @@ export default function ETC010501() {
     ],
     [
       'account',
-      '개인계좌',
+      trMsg('MOBILE_000522', '개인계좌'),
       accountList,
       accountFields,
       setAccountList,
@@ -281,7 +283,7 @@ export default function ETC010501() {
     setLoading(false);
 
     if (result?.TYPE === 1) {
-      Util.toastMsg('정상적으로 저장되었습니다.', 'info');
+      Util.toastMsg(trMsg('MOBILE_000135', '정상적으로 저장되었습니다.'), 'info');
     }
   };
 
@@ -305,7 +307,7 @@ export default function ETC010501() {
         }
       >
         <View style={{ ...s.container, ...s.content }}>
-          <SectionHeader title='기본정보' />
+          <SectionHeader title={trMsg('MOBILE_000226', '기본정보')} />
           <View style={s.card}>
             <View style={s.profileArea}>
               <View style={s.profile}>
@@ -316,13 +318,13 @@ export default function ETC010501() {
                 <Text style={s.sub}>{basicInfo?.EMP_ID}</Text>
                 <Text style={s.department}>{basicInfo?.DEPT_NAME}</Text>
                 <Text style={s.sub}>
-                  입사일 {Util.convertDateTime(basicInfo?.ENTER_DATE)}
+                  {trMsg('MOBILE_000587', '입사일')} {Util.convertDateTime(basicInfo?.ENTER_DATE)}
                 </Text>
               </View>
             </View>
             <View style={s.divider} />
             <InputField
-              label='휴대전화'
+              label={trMsg('MOBILE_000492', '휴대전화')}
               required
               value={basicInfo?.MOBILE_NO}
               keyboardType='phone-pad'
@@ -331,7 +333,7 @@ export default function ETC010501() {
               }
             />
             <InputField
-              label='현주소'
+              label={trMsg('MOBILE_000640', '현주소')}
               required
               value={basicInfo?.HOME_ADDRESS}
               onChange={(HOME_ADDRESS) =>
@@ -339,14 +341,14 @@ export default function ETC010501() {
               }
             />
             <InputField
-              label='이메일'
+              label={trMsg('MOBILE_000585', '이메일')}
               required
               value={basicInfo?.EMAIL}
               keyboardType='email-address'
               onChange={(EMAIL) => setBasicInfo((p) => ({ ...p, EMAIL }))}
             />
             <InputField
-              label='주민등록번호'
+              label={trMsg('MOBILE_000634', '주민등록번호')}
               required
               value={basicInfo?.REGIENT_NO}
               keyboardType='number-pad'
@@ -359,13 +361,13 @@ export default function ETC010501() {
               }
             />
             <ComboField
-              label='성별'
+              label={trMsg('MOBILE_000581', '성별')}
               value={basicInfo?.GENDER}
               commonCode='gender'
               onChange={(GENDER) => setBasicInfo((p) => ({ ...p, GENDER }))}
             />
             <ComboField
-              label='혈액형'
+              label={trMsg('MOBILE_000641', '혈액형')}
               value={basicInfo?.BLOOD_TYPE}
               commonCode='bloodType'
               onChange={(BLOOD_TYPE) =>
@@ -374,7 +376,7 @@ export default function ETC010501() {
             />
             {/* @@ 추후 추가 @@ */}
             <FileField
-              label='기타 첨부파일'
+              label={trMsg('MOBILE_000228', '기타 첨부파일')}
               fileName={basicInfo?.etcFileName}
               onChange={(etcFileName) =>
                 setBasicInfo((p) => ({ ...p, etcFileName }))
@@ -382,16 +384,16 @@ export default function ETC010501() {
             />
           </View>
 
-          <SectionHeader title='세부정보' />
+          <SectionHeader title={trMsg('MOBILE_000327', '세부정보')} />
           <SimpleAccordion
-            title='신체 / 병역'
+            title={trMsg('MOBILE_000348', '신체 / 병역')}
             isOpen={open.includes('military')}
             onPress={() => toggle('military')}
           >
-            <SubTitle title='보훈정보' />
+            <SubTitle title={trMsg('MOBILE_000284', '보훈정보')} />
             {/* @@ 추후 추가 @@ */}
             <ComboField
-              label='보훈종류'
+              label={trMsg('MOBILE_000604', '보훈종류')}
               value={militaryInfo.veteranType}
               commonCode='veteranType'
               onChange={(veteranType) =>
@@ -399,7 +401,7 @@ export default function ETC010501() {
               }
             />
             <ComboField
-              label='보훈여부'
+              label={trMsg('MOBILE_000603', '보훈여부')}
               value={militaryInfo?.MERITS_FLAG}
               commonCode='yesNo'
               onChange={(MERITS_FLAG) =>
@@ -407,22 +409,22 @@ export default function ETC010501() {
               }
             />
             <InputField
-              label='보훈번호'
+              label={trMsg('MOBILE_000602', '보훈번호')}
               value={militaryInfo?.MERITS_NO}
               onChange={(MERITS_NO) =>
                 setMilitaryInfo((p) => ({ ...p, MERITS_NO }))
               }
             />
-            <SubTitle title='장애정보' />
+            <SubTitle title={trMsg('MOBILE_000422', '장애정보')} />
             <InputField
-              label='장애등급'
+              label={trMsg('MOBILE_000626', '장애등급')}
               value={militaryInfo.DISABLED_LEVEL}
               onChange={(DISABLED_LEVEL) =>
                 setMilitaryInfo((p) => ({ ...p, DISABLED_LEVEL }))
               }
             />
             <ComboField
-              label='장애유무'
+              label={trMsg('MOBILE_000627', '장애유무')}
               value={militaryInfo.DISABLED_FLAG}
               commonCode='yesNo'
               onChange={(DISABLED_FLAG) =>
@@ -430,14 +432,14 @@ export default function ETC010501() {
               }
             />
             <DateField
-              label='장애인정일'
+              label={trMsg('MOBILE_000421', '장애인정일')}
               value={militaryInfo.DISABILITY_RECOGNITION_DATE}
               onChange={(DISABILITY_RECOGNITION_DATE) =>
                 setMilitaryInfo((p) => ({ ...p, DISABILITY_RECOGNITION_DATE }))
               }
             />
             <InputField
-              label='장애내역'
+              label={trMsg('MOBILE_000625', '장애내역')}
               value={militaryInfo.DISABLED_DETAIL}
               multiline
               onChange={(DISABLED_DETAIL) =>
@@ -445,15 +447,15 @@ export default function ETC010501() {
               }
             />
             <FileField
-              label='장애내역 첨부'
+              label={trMsg('MOBILE_000420', '장애내역 첨부')}
               fileName={militaryInfo.DISABLED_ATTACH_NO}
               onChange={(DISABLED_ATTACH_NO) =>
                 setMilitaryInfo((p) => ({ ...p, DISABLED_ATTACH_NO }))
               }
             />
-            <SubTitle title='병역정보' />
+            <SubTitle title={trMsg('MOBILE_000283', '병역정보')} />
             <ComboField
-              label='병역'
+              label={trMsg('MOBILE_000601', '병역')}
               value={militaryInfo.MILITARY_SERVICE}
               commonCode='military'
               onChange={(MILITARY_SERVICE) =>
@@ -461,22 +463,22 @@ export default function ETC010501() {
               }
             />
             <InputField
-              label='병역 면제사유'
+              label={trMsg('MOBILE_000280', '병역 면제사유')}
               value={militaryInfo.EXEMPTION_REASON}
-              placeholder='면제인 경우 입력해주세요.'
+              placeholder={trMsg('MOBILE_000258', '면제인 경우 입력해주세요.')}
               onChange={(EXEMPTION_REASON) =>
                 setMilitaryInfo((p) => ({ ...p, EXEMPTION_REASON }))
               }
             />
             <DateField
-              label='병역 시작일'
+              label={trMsg('MOBILE_000281', '병역 시작일')}
               value={militaryInfo.MILITARY_S_DATE}
               onChange={(MILITARY_S_DATE) =>
                 setMilitaryInfo((p) => ({ ...p, MILITARY_S_DATE }))
               }
             />
             <DateField
-              label='병역 종료일'
+              label={trMsg('MOBILE_000282', '병역 종료일')}
               value={militaryInfo.MILITARY_E_DATE}
               onChange={(MILITARY_E_DATE) =>
                 setMilitaryInfo((p) => ({ ...p, MILITARY_E_DATE }))
@@ -502,7 +504,7 @@ export default function ETC010501() {
       </KeyboardAwareScrollView>
       <View style={LVStyles.bottomButtonView}>
         <LVButton
-          title={'저장'}
+          title={trMsg('MOBILE_000568', '저장')}
           onPress={save}
           buttonStyle={LVStyles.defaultButton}
         />
@@ -515,7 +517,7 @@ export default function ETC010501() {
             size={18}
             color='#FFF'
           />
-          <Text style={s.collapseText}>전체 접기</Text>
+          <Text style={s.collapseText}>{trMsg('MOBILE_000428', '전체 접기')}</Text>
         </TouchableOpacity>
       )}
       {loading && <LVLoadingIndicator />}

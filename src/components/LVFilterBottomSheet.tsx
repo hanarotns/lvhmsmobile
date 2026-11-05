@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import Text from '@/src/components/CustomText';
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import React, { forwardRef, useMemo } from 'react';
@@ -21,9 +22,10 @@ const LVFilterBottomSheet = forwardRef<
   BottomSheetModal,
   LVFilterBottomSheetProps
 >((props, ref) => {
+  useLanguageVersion();
   const {
-    title = '상세조회',
-    subTitle = '리스트에 대한 조회입니다',
+    title = trMsg('MOBILE_000531', '상세조회'),
+    subTitle = trMsg('MOBILE_000524', '리스트에 대한 조회입니다'),
     onSearch,
     fromDate,
     setFromDate,
@@ -50,7 +52,7 @@ const LVFilterBottomSheet = forwardRef<
 
         <View style={styles.body}>
           <View style={LVStyles.row}>
-            <Text>기간</Text>
+            <Text>{trMsg('MOBILE_000221', '기간')}</Text>
             <LVDateTimePicker
               date={fromDate}
               setDate={setFromDate}
@@ -66,7 +68,7 @@ const LVFilterBottomSheet = forwardRef<
         </View>
 
         <LVButton
-          title='조회'
+          title={trMsg('MOBILE_000631', '조회')}
           onPress={onSearch}
           buttonStyle={{ flex: 1, marginHorizontal: 20 }}
         />

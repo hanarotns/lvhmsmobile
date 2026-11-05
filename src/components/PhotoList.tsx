@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import { BackIcon } from '@/src/components/Icons';
 import LVLoadingIndicator from '@/src/components/LVLoadingIndicator';
 import {
@@ -15,6 +16,7 @@ import PhotoAttach from './PhotoAttach';
  * 배송완료 사진 등록
  */
 const PhotoList = (props) => {
+  useLanguageVersion();
   const navigation = useNavigation();
   const route = useRoute();
   const isFocused = useIsFocused();
@@ -51,7 +53,7 @@ const PhotoList = (props) => {
       <TopNavigation
         accessoryLeft={() => <BackIcon navigation={navigation} />}
         alignment='center'
-        title={'이미지'}
+        title={trMsg('MOBILE_000122', '이미지')}
       />
 
       <PhotoAttach

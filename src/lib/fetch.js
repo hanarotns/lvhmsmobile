@@ -1,3 +1,4 @@
+import { trMsg } from '@/src/i18n';
 import env from '@/src/lib/env';
 import Util from '@/src/lib/util';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -74,7 +75,7 @@ const request = async (code, method, config, toastYN) => {
   }
 };
 
-const getInit = async () => {
+const getInit = async ({ title = trMsg('MOBILE_000547', '알림'), confirm } = {}) => {
   fetchURL = await AsyncStorage.getItem('url');
   const result = await request('G1E000000SVC', 'getInitNewPortal', {
     body: JSON.stringify({
@@ -83,14 +84,14 @@ const getInit = async () => {
   });
   if (result) {
     if (result.TYPE === -1) {
-      Alert.alert('알림', result.MSG);
+      Alert.alert(title, result.MSG, confirm ? [{ text: confirm }] : undefined);
     }
     return result.data;
   }
   return null;
 };
 
-const preCheckSignIn = async () => {
+const preCheckSignIn = async (alertText) => {
   // let result = true;
   // if (Platform.OS === 'android') {
   //   result = await Util.permissionChkFunc();
@@ -101,7 +102,7 @@ const preCheckSignIn = async () => {
   // }
   const passed = await Util.checkIsToken();
   console.log('@@ passed', passed);
-  const sessionData = await getInit();
+  const sessionData = await getInit(alertText);
   // console.log('@@ sessionData', sessionData);
 
   if (passed && sessionData) {
@@ -110,7 +111,7 @@ const preCheckSignIn = async () => {
   return null;
 };
 
-const tokenHttp = async () => {
+const tokenHttp = async ({ title = trMsg('MOBILE_000127', '인터넷 연결 확인'), confirm = trMsg('MOBILE_000549', '확인') } = {}) => {
   fetchURL = await AsyncStorage.getItem('url');
   try {
     let localcookie = null;
@@ -142,14 +143,19 @@ const tokenHttp = async () => {
     return responseJson;
   } catch (error) {
     // Util.toastMsg(JSON.stringify(err))
-    Alert.alert('인터넷 연결 확인', `${error}`, [{ text: '확인' }], {
+    Alert.alert(title, `${error}`, [{ text: confirm }], {
       cancelable: false,
     });
     return false;
   }
 };
 
-const loginHttp = async (csrf, id, password) => {
+const loginHttp = async (
+  csrf,
+  id,
+  password,
+  { title = trMsg('MOBILE_000127', '인터넷 연결 확인'), confirm = trMsg('MOBILE_000549', '확인') } = {},
+) => {
   fetchURL = await AsyncStorage.getItem('url');
   // ! * ' ( ) ; : @ & = + $ , / ? # [ ]
   // GET 방식으로 파라미터 전달시 &와 + 기호는 전달되지 않는다.
@@ -212,9 +218,9 @@ const loginHttp = async (csrf, id, password) => {
     return responseJson;
   } catch (error) {
     Alert.alert(
-      '인터넷 연결 확인',
+      title,
       `Network request failed${error}`,
-      [{ text: '확인' }],
+      [{ text: confirm }],
       {
         cancelable: false,
       },

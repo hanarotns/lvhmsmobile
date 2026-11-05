@@ -1,3 +1,6 @@
+import { applyPortalInitialization } from '@/src/i18n/portalSession';
+import type { Language } from '@/src/i18n/core';
+import { useSignInLanguage } from '@/src/i18n/signInLanguage';
 import React, { useEffect, useState } from 'react';
 import {
   Alert,
@@ -22,6 +25,7 @@ import {
   LVLoadingIndicator,
   LVModal,
   LVRadioButton,
+  LVSelectBox,
   LVStyles,
   SafeAreaView,
   ShowPasswordIcon,
@@ -31,6 +35,7 @@ import {
 } from '@/src/components';
 import { Util } from '@/src/lib';
 import env from '@/src/lib/env';
+import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import * as Application from 'expo-application';
 import Constants from 'expo-constants';
@@ -40,10 +45,15 @@ import * as Action from './Action';
 const envConfig = env();
 const fetchURL = envConfig.fetchURL;
 const fetchQaURL = envConfig.fetchQaURL;
+const signInLanguageOptions: { DT_CODE: Language; LOC_VALUE: string }[] = [
+  { DT_CODE: 'KO', LOC_VALUE: '한국어' },
+  { DT_CODE: 'EN', LOC_VALUE: 'English' },
+];
 
 const SignIn = ({ navigation }) => {
   const movingScreen = useNavigation();
   const [loading, setLoading] = useState(true);
+  const { language, changeLanguage, trMsg } = useSignInLanguage();
 
   const loginInfo = useLoginStore((state) => state.loginInfo);
   const setLoginInfo = useLoginStore((state) => state.setLoginInfo);
@@ -89,11 +99,11 @@ const SignIn = ({ navigation }) => {
   const signIn = async () => {
     // 비즈니스 체크로직
     if (!loginInfo.loginId) {
-      Util.toastMsg('아이디를 입력해주세요.', 'info');
+      Util.toastMsg(trMsg('MOBILE_000351', '아이디를 입력해주세요.'), 'info');
       return;
     }
     if (!loginInfo.loginPwd) {
-      Util.toastMsg('비밀번호를 입력해주세요.', 'info');
+      Util.toastMsg(trMsg('MOBILE_000299', '비밀번호를 입력해주세요.'), 'info');
       return;
     }
 
@@ -104,12 +114,20 @@ const SignIn = ({ navigation }) => {
     });
     if (result?.CNT >= 1) {
       setLoading(false);
-      return Alert.alert('알림', '승인 대기중인 계정입니다.');
+      return Alert.alert(
+        trMsg('MOBILE_000547', '알림'),
+        trMsg('MOBILE_000338', '승인 대기중인 계정입니다.'),
+        [{ text: trMsg('MOBILE_000549', '확인') }],
+      );
     }
-    Action.signIn(loginInfo).then((data) => {
+    Action.signIn(loginInfo, {
+      invalidCredentials: trMsg('MOBILE_000534', '아이디와 비밀번호를 확인해주세요.'),
+      networkTitle: trMsg('MOBILE_000127', '인터넷 연결 확인'),
+      confirm: trMsg('MOBILE_000549', '확인'),
+      notice: trMsg('MOBILE_000547', '알림'),
+    }).then((data) => {
       if (data) {
-        setSessionInfo(data.session);
-        setMenuInfo(data.hMenu);
+        applyPortalInitialization(data);
 
         // 로그인 id, pwd 지우기
         if (!loginInfo?.isRememberLogin) {
@@ -145,7 +163,23 @@ const SignIn = ({ navigation }) => {
   ) : (
     <>
       <SafeAreaView style={styles.safeAreaView}>
-        <View style={styles.header}></View>
+        <View style={styles.header}>
+          <LVSelectBox
+            data={signInLanguageOptions}
+            value={language}
+            onChange={changeLanguage}
+            style={styles.languageSelect}
+            accessoryLeft={() => (
+              <Ionicons
+                name='globe-outline'
+                size={16}
+                color='#65758B'
+                style={{ marginRight: 6 }}
+                accessible={false}
+              />
+            )}
+          />
+        </View>
         <KeyboardAwareScrollView
           contentContainerStyle={{
             flexGrow: 1,
@@ -176,7 +210,7 @@ const SignIn = ({ navigation }) => {
           </TouchableOpacity>
           <View style={styles.container}>
             <TextField
-              placeholder='아이디'
+              placeholder={trMsg('MOBILE_000043', '아이디')}
               placeholderTextColor='#999FA8'
               style={styles.textFieldSt}
               autoCapitalize={'none'}
@@ -184,7 +218,7 @@ const SignIn = ({ navigation }) => {
               value={loginInfo.loginId}
             />
             <TextField
-              placeholder='비밀번호'
+              placeholder={trMsg('MOBILE_000094', '비밀번호')}
               placeholderTextColor='#999FA8'
               style={styles.textFieldSt}
               autoCapitalize={'none'}
@@ -201,7 +235,7 @@ const SignIn = ({ navigation }) => {
             />
             <View style={styles.subContainer}>
               <LVCheckBox
-                label='간편로그인'
+                label={trMsg('MOBILE_000189', '간편로그인')}
                 value={loginInfo.isRememberLogin}
                 onChange={(value) => onChangeValue(value, 'isRememberLogin')}
               />
@@ -212,13 +246,13 @@ const SignIn = ({ navigation }) => {
               /> */}
             </View>
             <LVButton
-              title={'로그인'}
+              title={trMsg('MOBILE_000089', '로그인')}
               onPress={signIn}
               buttonStyle={{ backgroundColor: '#27A7FF' }}
             />
             <View style={{ ...LVStyles.row }}>
               <LVButton
-                title={'회원가입'}
+                title={trMsg('MOBILE_000060', '회원가입')}
                 onPress={() => {
                   movingScreen.navigate('SGN010101');
                 }}
@@ -229,7 +263,7 @@ const SignIn = ({ navigation }) => {
                 }}
               />
               <LVButton
-                title={'비밀번호 찾기'}
+                title={trMsg('MOBILE_000036', '비밀번호 찾기')}
                 onPress={() => {
                   movingScreen.navigate('SGN030101');
                 }}
@@ -249,20 +283,31 @@ const SignIn = ({ navigation }) => {
               }}
             >
               <TouchableOpacity onPress={onConfirm}>
-                <Text>이용약관/개인정보 확인</Text>
+                <Text>{trMsg('MOBILE_000399', '이용약관/개인정보 확인')}</Text>
               </TouchableOpacity>
             </View>
           </View>
         </KeyboardAwareScrollView>
-        {visibleTerms && Terms({ onConfirm })}
+        {visibleTerms &&
+          Terms({
+            onConfirm,
+            english: language === 'EN',
+            title: trMsg('MOBILE_000355', '약관동의'),
+            useTitle: trMsg('MOBILE_000123', '이용약관'),
+            privacyTitle: trMsg('MOBILE_000079', '개인정보이용'),
+            locationTitle: trMsg('MOBILE_000120', '위치기반서비스이용 동의'),
+            confirmLabel: trMsg('MOBILE_000549', '확인'),
+          })}
       </SafeAreaView>
       {visibleServerChange && (
         <LVModal
-          title={'서버 변경'}
+          title={trMsg('MOBILE_000318', '서버 변경')}
+          buttonText={trMsg('MOBILE_000568', '저장')}
           titleIcon={icon.ico_warning}
           contents={
             <ServerChangeModal
               value={url}
+              productionTitle={trMsg('MOBILE_000388', '운영')}
               onChange={(e) => {
                 setUrl(e);
               }}
@@ -278,11 +323,11 @@ const SignIn = ({ navigation }) => {
 export default SignIn;
 
 const ServerChangeModal = (props: any) => {
-  const { value, onChange } = props;
+  const { value, onChange, productionTitle } = props;
   return (
     <View>
       <LVRadioButton
-        title='운영'
+        title={productionTitle}
         gubun={value === fetchURL}
         onPress={() => {
           onChange(fetchURL);
@@ -387,8 +432,11 @@ const styles = StyleSheet.create({
   },
   header: {
     ...LVStyles.row,
-    height: 30,
+    minHeight: 40,
     justifyContent: 'flex-end',
     paddingHorizontal: 24,
+  },
+  languageSelect: {
+    width: 144,
   },
 });

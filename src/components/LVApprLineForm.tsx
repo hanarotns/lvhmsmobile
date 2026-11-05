@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import React, { useEffect, useRef, useState } from 'react';
 import { Image, Modal, StyleSheet, TouchableOpacity, View } from 'react-native';
 
@@ -25,6 +26,7 @@ import {
 import 'dayjs/locale/ko';
 
 const LVApprLineForm = (props: any) => {
+  useLanguageVersion();
   const { approvalLine, setApprovalLine, isButtonDisabled, rqType } = props;
 
   const isFocused = useIsFocused();
@@ -122,10 +124,10 @@ const LVApprLineForm = (props: any) => {
         </View>
       ) : (
         <View style={[LVStyles.row, { width: '100%' }]}>
-          <Text>등록된 결재선이 없습니다.</Text>
+          <Text>{trMsg('MOBILE_000249', '등록된 결재선이 없습니다.')}</Text>
           {!isButtonDisabled && (
             <LVButton
-              title={'결재선 등록'}
+              title={trMsg('MOBILE_000193', '결재선 등록')}
               onPress={() => {
                 movingScreen.navigate('PAL010201');
               }}
@@ -145,8 +147,8 @@ const LVApprLineForm = (props: any) => {
         >
           <View style={LVStyles.overlay}>
             <LVModal
-              title={'내 결재선을 선택하세요!'}
-              buttonText={'선택'}
+              title={trMsg('MOBILE_000235', '내 결재선을 선택하세요!')}
+              buttonText={trMsg('MOBILE_000552', '선택')}
               contents={
                 <LVApprList
                   ref={approvalLineRef}
@@ -160,7 +162,7 @@ const LVApprLineForm = (props: any) => {
                 const { selectedAppr } =
                   approvalLineRef.current.getSelectedValues();
                 if (Util.isEmpty(selectedAppr)) {
-                  Util.toastMsg('선택된 결재선이 없습니다.', 'info');
+                  Util.toastMsg(trMsg('MOBILE_000320', '선택된 결재선이 없습니다.'), 'info');
                   return;
                 }
                 // 2. approvalLine에 추가 (상신자 정보는 하드코딩)

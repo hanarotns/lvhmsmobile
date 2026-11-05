@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import React, { useEffect, useRef, useState } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 
@@ -36,6 +37,7 @@ import * as Action from './Action';
 dayjs.locale('ko');
 
 const ETC010401 = () => {
+  useLanguageVersion();
   const isFocused = useIsFocused();
   const movingScreen = useNavigation();
   const loginInfo = useLoginStore((state) => state.loginInfo);
@@ -176,11 +178,11 @@ const ETC010401 = () => {
       >
         <View style={styles.header}>
           <Text style={styles.headerText}>
-            {empInfo?.EMP_NAME_LC}님 증명서 현황입니다.
+            {empInfo?.EMP_NAME_LC}{trMsg('MOBILE_000241', '님 증명서 현황입니다.')}
           </Text>
           <LayoutOfStats stats={stats} />
           <LVButton
-            title='증명서 신청하기'
+            title={trMsg('MOBILE_000139', '증명서 신청하기')}
             onPress={() => {
               movingScreen.navigate('ETC010402', stats);
             }}
@@ -235,27 +237,28 @@ const ETC010401 = () => {
 export default ETC010401;
 
 const LayoutOfStats = (props: any) => {
+  useLanguageVersion();
   const { stats } = props;
   return (
     <View style={{ marginTop: 16 }}>
       <View style={{ ...LVStyles.row, gap: 8 }}>
         <LVCard
           category='stat'
-          label={'전체 건수'}
+          label={trMsg('MOBILE_000427', '전체 건수')}
           value={stats?.TOTAL_CNT || 0}
           cardStyle={{ backgroundColor: '#F3F7FB' }}
           valueStyle={{ color: '#6A727B' }}
         />
         <LVCard
           category='stat'
-          label={'신청 건수'}
+          label={trMsg('MOBILE_000344', '신청 건수')}
           value={stats?.REQ_CNT || 0}
           cardStyle={{ backgroundColor: '#FFF8ED' }}
           valueStyle={{ color: '#F59E0B' }}
         />
         <LVCard
           category='stat'
-          label={'완료 건수'}
+          label={trMsg('MOBILE_000378', '완료 건수')}
           value={stats?.CONFIRM_CNT || 0}
           cardStyle={{ backgroundColor: '#F1FCF4' }}
           valueStyle={{ color: '#22A55A' }}
@@ -313,21 +316,21 @@ const DocuPreviewContent = (props: any) => {
 
 const allFilter = {
   HQCODE: 'ALL',
-  HQNAME: '전체',
+  get HQNAME() { return trMsg('MOBILE_000560', '전체'); },
 };
 
 const restFilter = [
   {
     HQCODE: 'PE',
-    HQNAME: '재직증명서',
+    get HQNAME() { return trMsg('MOBILE_000423', '재직증명서'); },
   },
   {
     HQCODE: 'WR',
-    HQNAME: '원천(작년)',
+    get HQNAME() { return trMsg('MOBILE_000390', '원천(작년)'); },
   },
   {
     HQCODE: 'WC',
-    HQNAME: '원천(올해)',
+    get HQNAME() { return trMsg('MOBILE_000389', '원천(올해)'); },
   },
 ];
 

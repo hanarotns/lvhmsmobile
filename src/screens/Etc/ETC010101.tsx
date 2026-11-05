@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import React, { useEffect, useState } from 'react';
 import { Alert, StyleSheet, TouchableOpacity, View } from 'react-native';
 
@@ -23,6 +24,7 @@ import {
 } from 'react-native-safe-area-context';
 
 const ETC010101 = () => {
+  useLanguageVersion();
   const isFocused = useIsFocused();
   const movingScreen = useNavigation();
   const loginInfo = useLoginStore((state) => state.loginInfo);
@@ -52,7 +54,7 @@ const ETC010101 = () => {
       if (result) {
         setSessionInfo(null);
         setEmpInfo(null);
-        Util.toastMsg('정상적으로 로그아웃 되었습니다.');
+        Util.toastMsg(trMsg('MOBILE_000134', '정상적으로 로그아웃 되었습니다.'));
       }
     });
   };
@@ -91,7 +93,7 @@ const ETC010101 = () => {
               style={styles.menuButton}
             >
               <Icon name='view-grid-outline' color='#373747' />
-              <Text style={styles.menuText}>비밀번호 변경</Text>
+              <Text style={styles.menuText}>{trMsg('MOBILE_000035', '비밀번호 변경')}</Text>
             </TouchableOpacity>
             <Divider />
             <TouchableOpacity
@@ -102,13 +104,13 @@ const ETC010101 = () => {
                 if (isCheckMenuPermi) {
                   movingScreen.navigate('ETC010401');
                 } else {
-                  Alert.alert('알림', '서비스 준비중입니다.');
+                  Alert.alert(trMsg('MOBILE_000547', '알림'), trMsg('MOBILE_000014', '서비스 준비중입니다.'), [{ text: trMsg('MOBILE_000549', '확인') }]);
                 }
               }}
               style={styles.menuButton}
             >
               <Icon name='view-grid-outline' color='#373747' />
-              <Text style={styles.menuText}>증명서 신청</Text>
+              <Text style={styles.menuText}>{trMsg('MOBILE_000438', '증명서 신청')}</Text>
             </TouchableOpacity>
             <Divider />
             <TouchableOpacity
@@ -127,12 +129,12 @@ const ETC010101 = () => {
                   movingScreen.navigate('LEA020101');
                   return;
                 }
-                Alert.alert('알림', '서비스 준비중입니다.');
+                Alert.alert(trMsg('MOBILE_000547', '알림'), trMsg('MOBILE_000014', '서비스 준비중입니다.'), [{ text: trMsg('MOBILE_000549', '확인') }]);
               }}
               style={styles.menuButton}
             >
               <Icon name='view-grid-outline' color='#373747' />
-              <Text style={styles.menuText}>연차촉진제</Text>
+              <Text style={styles.menuText}>{trMsg('MOBILE_000370', '연차촉진제')}</Text>
             </TouchableOpacity>
             <Divider />
             <TouchableOpacity
@@ -140,7 +142,7 @@ const ETC010101 = () => {
               style={styles.menuButton}
             >
               <Icon name='view-grid-outline' color='#373747' />
-              <Text style={styles.menuText}>결재선 설정</Text>
+              <Text style={styles.menuText}>{trMsg('MOBILE_000195', '결재선 설정')}</Text>
             </TouchableOpacity>
             <Divider />
             <TouchableOpacity
@@ -151,20 +153,20 @@ const ETC010101 = () => {
                 if (isCheckMenuPermi) {
                   movingScreen.navigate('ETC010501');
                 } else {
-                  Alert.alert('알림', '서비스 준비중입니다.');
+                  Alert.alert(trMsg('MOBILE_000547', '알림'), trMsg('MOBILE_000014', '서비스 준비중입니다.'), [{ text: trMsg('MOBILE_000549', '확인') }]);
                 }
               }}
               style={styles.menuButton}
             >
               <Icon name='view-grid-outline' color='#373747' />
-              <Text style={styles.menuText}>입사기록카드</Text>
+              <Text style={styles.menuText}>{trMsg('MOBILE_000130', '입사기록카드')}</Text>
             </TouchableOpacity>
             <Divider />
           </View>
           <View style={styles.floatingButton}>
             <TouchableOpacity onPress={logout} style={styles.menuButton}>
               <Icon name='power-standby' color='#373747' />
-              <Text style={styles.menuText}>로그아웃</Text>
+              <Text style={styles.menuText}>{trMsg('MOBILE_000253', '로그아웃')}</Text>
             </TouchableOpacity>
           </View>
         </View>

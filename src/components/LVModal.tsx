@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import React from 'react';
 import {
   Image,
@@ -15,6 +16,7 @@ import { ScrollView } from 'react-native-gesture-handler';
 import LVStyles from './LVStyles';
 
 const LVModal = (props: any) => {
+  useLanguageVersion();
   const {
     category,
     titleIcon,
@@ -64,7 +66,7 @@ const LVModal = (props: any) => {
         </ScrollView>
         {isUseSaveButton && (
           <LVButton
-            title={buttonText || '저장'}
+            title={buttonText || trMsg('MOBILE_000568', '저장')}
             onPress={() => {
               Keyboard.dismiss();
               onOk(true);

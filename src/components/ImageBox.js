@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import React from 'react';
 import {
   Dimensions,
@@ -23,6 +24,7 @@ const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
  */
 
 const ImageBox = (props) => {
+  useLanguageVersion();
   const loginInfo = useLoginStore((state) => state.loginInfo);
   const setLoginInfo = useLoginStore((state) => state.setLoginInfo);
   const sessionInfo = useSessionStore((state) => state.sessionInfo);
@@ -53,7 +55,7 @@ const ImageBox = (props) => {
       // 'https://wins.htns.com//api/file/getDownload/HTNS/TX/1564535402298',
       sourceURL,
     );
-    Util.toastMsg('Download 폴더로 저장합니다.');
+    Util.toastMsg(trMsg('MOBILE_000499', 'Download 폴더로 저장합니다.'));
   };
 
   // const rotateLeftView = () => {

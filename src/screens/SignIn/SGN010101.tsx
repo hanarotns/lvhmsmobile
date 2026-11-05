@@ -1,3 +1,4 @@
+import { useSignInLanguage } from '@/src/i18n/signInLanguage';
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 
@@ -20,6 +21,7 @@ import { useIsFocused, useNavigation } from '@react-navigation/native';
 import 'dayjs/locale/ko';
 
 const SGN010101 = () => {
+  const { language, trMsg } = useSignInLanguage();
   const isFocused = useIsFocused();
   const movingScreen = useNavigation();
   const loginInfo = useLoginStore((state) => state.loginInfo);
@@ -60,7 +62,7 @@ const SGN010101 = () => {
           <View>
             {[
               {
-                label: '[필수] 이용약관',
+                label: trMsg('MOBILE_000165', '[필수] 이용약관'),
                 checked: isCheck1,
                 setChecked: setIsCheck1,
                 category: 'UT',
@@ -75,7 +77,7 @@ const SGN010101 = () => {
               //   category: 'LT',
               // },
               {
-                label: '[필수] 개인정보 수집 및 이용',
+                label: trMsg('MOBILE_000164', '[필수] 개인정보 수집 및 이용'),
                 checked: isCheck4,
                 setChecked: setIsCheck4,
                 category: 'PT',
@@ -90,7 +92,7 @@ const SGN010101 = () => {
                 <LVCheckBox value={e?.checked} onChange={e?.setChecked} />
                 <View style={{ width: 8 }} />
                 <Text
-                  style={{ fontSize: 20, color: '#373747', fontWeight: '500' }}
+                  style={{ fontSize: 20, color: '#373747', fontWeight: '500', flexShrink: 1 }}
                 >
                   {e?.label}
                 </Text>
@@ -100,7 +102,7 @@ const SGN010101 = () => {
         </KeyboardAwareScrollView>
         <View style={LVStyles.bottomButtonView}>
           <LVButton
-            title={'다음'}
+            title={trMsg('MOBILE_000245', '다음')}
             onPress={() => {
               if (isCheck1 && isCheck4) {
                 movingScreen.navigate('SGN010201', {
@@ -109,7 +111,7 @@ const SGN010101 = () => {
                   PT: isCheck4,
                 });
               } else {
-                Util.toastMsg('필수 약관에 동의하세요.', 'info');
+                Util.toastMsg(trMsg('MOBILE_000471', '필수 약관에 동의하세요.'), 'info');
               }
             }}
             buttonStyle={{
@@ -121,7 +123,19 @@ const SGN010101 = () => {
       </View>
       {visibleTerms && (
         <View style={styles.modalTermView}>
-          <TermsOfPiece category={category} onConfirm={onConfirm} />
+          <TermsOfPiece
+            category={category}
+            onConfirm={onConfirm}
+            english={language === 'EN'}
+            title={
+              category === 'UT'
+                ? trMsg('MOBILE_000123', '이용약관')
+                : category === 'PT'
+                  ? trMsg('MOBILE_000079', '개인정보이용')
+                  : trMsg('MOBILE_000120', '위치기반서비스이용 동의')
+            }
+            confirmLabel={trMsg('MOBILE_000549', '확인')}
+          />
         </View>
       )}
       {loading && <LVLoadingIndicator />}

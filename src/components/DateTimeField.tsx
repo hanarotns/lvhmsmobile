@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion, getLanguage, getDateLocale } from '@/src/i18n';
 import { Layout, Text, useNavigation } from '@/src/components';
 import { Util } from '@/src/lib';
 import React, { useState } from 'react';
@@ -6,7 +7,7 @@ import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
 import * as icon from '@/src/assets/images';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { format } from 'date-fns';
-import ko from 'date-fns/esm/locale/ko/index.js';
+import { enUS, ko } from 'date-fns/locale';
 
 const now = new Date();
 
@@ -19,6 +20,8 @@ const time = {
 };
 
 const DateTimeField = (props) => {
+  useLanguageVersion();
+  const dateLocale = getLanguage() === 'EN' ? enUS : ko;
   const navigation = useNavigation();
   // dateTime Picker
   const [date, setDate] = useState(
@@ -75,7 +78,7 @@ const DateTimeField = (props) => {
         console.log('beforeTimeValue', selectedDate);
         props.onChangeValue(
           'time',
-          format(new Date(selectedDate), 'HHmm', { locale: ko }),
+          format(new Date(selectedDate), 'HHmm', { locale: dateLocale }),
         );
 
         if (!Util.isEmpty(showPreData) && showPreData === 'Y') {
@@ -108,17 +111,17 @@ const DateTimeField = (props) => {
 
     if (!Util.isEmpty(sDateInfo)) {
       formatStartDate = sDateInfo;
-      formatStartDate = `${formatStartDate.slice(
+      formatStartDate = trMsg('MOBILE_000513', '{value1}년 {value2}월 {value3}일', { value1: formatStartDate.slice(
         0,
         4,
-      )}년 ${formatStartDate.slice(4, 6)}월 ${formatStartDate.slice(6, 8)}일`;
+      ), value2: formatStartDate.slice(4, 6), value3: formatStartDate.slice(6, 8) });
     }
     if (!Util.isEmpty(eDateInfo)) {
       formatEndDate = eDateInfo;
-      formatEndDate = `${formatEndDate.slice(0, 4)}년 ${formatEndDate.slice(
+      formatEndDate = trMsg('MOBILE_000513', '{value1}년 {value2}월 {value3}일', { value1: formatEndDate.slice(0, 4), value2: formatEndDate.slice(
         4,
         6,
-      )}월 ${formatEndDate.slice(6, 8)}일`;
+      ), value3: formatEndDate.slice(6, 8) });
     }
 
     if (showPreData === 'Y') {
@@ -138,7 +141,7 @@ const DateTimeField = (props) => {
         // );
         return (
           <Text style={styles.buttonTextStyle}>
-            {format(new Date(date), 'PPP', { locale: ko })}{' '}
+            {format(new Date(date), 'PPP', { locale: dateLocale })}{' '}
           </Text>
         );
       } else if (preData === 'exEnd') {
@@ -147,7 +150,7 @@ const DateTimeField = (props) => {
         // );
         return (
           <Text style={styles.buttonTextStyle}>
-            {format(new Date(date), 'PPP', { locale: ko })}{' '}
+            {format(new Date(date), 'PPP', { locale: dateLocale })}{' '}
           </Text>
         );
       }
@@ -158,7 +161,7 @@ const DateTimeField = (props) => {
     ) {
       return (
         <Text style={styles.buttonTextStyle}>
-          {format(new Date(date), 'PPP', { locale: ko })}{' '}
+          {format(new Date(date), 'PPP', { locale: dateLocale })}{' '}
         </Text>
       );
     } else {
@@ -172,7 +175,7 @@ const DateTimeField = (props) => {
         >
           <Image source={icon.ico_calendar02} style={[LVStyles.iconS]} />
           <Text style={styles.buttonTextStyle}>
-            {format(new Date(date), 'P', { locale: ko })}{' '}
+            {format(new Date(date), 'P', { locale: dateLocale })}{' '}
           </Text>
         </View>
       );
@@ -221,21 +224,21 @@ const DateTimeField = (props) => {
         // return (
         //   <Text style={styles.buttonTextStyle}>{formatStartTime}</Text>
         // );
-        return <Text>{format(new Date(date), 'p', { locale: ko })}</Text>;
+        return <Text>{format(new Date(date), 'p', { locale: dateLocale })}</Text>;
       } else if (preData === 'exEnd') {
         // return (
         //   <Text style={styles.buttonTextStyle}>{formatEndTime}</Text>
         // );
-        return <Text>{format(new Date(date), 'p', { locale: ko })}</Text>;
+        return <Text>{format(new Date(date), 'p', { locale: dateLocale })}</Text>;
       }
     } else if (
       showPreData === 'P' &&
       !Util.isEmpty(changeDataType) &&
       changeDataType === 'Time'
     ) {
-      return <Text>{format(new Date(date), 'p', { locale: ko })}</Text>;
+      return <Text>{format(new Date(date), 'p', { locale: dateLocale })}</Text>;
     } else {
-      return <Text>{format(new Date(date), 'p', { locale: ko })}</Text>;
+      return <Text>{format(new Date(date), 'p', { locale: dateLocale })}</Text>;
     }
   };
 
@@ -251,6 +254,7 @@ const DateTimeField = (props) => {
       {show && (
         <DateTimePicker
           testID='dateTimePicker'
+          locale={getDateLocale()}
           value={date}
           mode={mode}
           is24Hour

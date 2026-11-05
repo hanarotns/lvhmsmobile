@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import React, { useEffect, useState } from 'react';
 import { Alert, StyleSheet, TouchableOpacity, View } from 'react-native';
 
@@ -25,6 +26,7 @@ import 'dayjs/locale/ko';
 import * as Action from './Action';
 
 const SecondAuthScreen = (props) => {
+  useLanguageVersion();
   const { setIsSecondAuthScreen } = props;
 
   const isFocused = useIsFocused();
@@ -68,7 +70,7 @@ const SecondAuthScreen = (props) => {
         USER_CP: '',
       });
     } catch (e) {
-      Alert.alert('알림', '사용자 정보를 불러오는 중 오류가 발생했습니다.');
+      Alert.alert(trMsg('MOBILE_000547', '알림'), trMsg('MOBILE_000306', '사용자 정보를 불러오는 중 오류가 발생했습니다.'), [{ text: trMsg('MOBILE_000549', '확인') }]);
     } finally {
       setLoading(false);
     }
@@ -81,10 +83,10 @@ const SecondAuthScreen = (props) => {
     };
     const res = await Action.saveUserCp(payload);
     if (res.TYPE === 1) {
-      Alert.alert('알림', '정상정으로 저장되었습니다.');
+      Alert.alert(trMsg('MOBILE_000547', '알림'), trMsg('MOBILE_000432', '정상정으로 저장되었습니다.'), [{ text: trMsg('MOBILE_000549', '확인') }]);
       setIsModal(false);
     } else {
-      Alert.alert('알림', res.MSG);
+      Alert.alert(trMsg('MOBILE_000547', '알림'), res.MSG, [{ text: trMsg('MOBILE_000549', '확인') }]);
     }
   };
 
@@ -94,13 +96,13 @@ const SecondAuthScreen = (props) => {
       const phone = sessionInfo?.USER_CP || phoneNo;
       const onlyNumber = phone.replace(/\D/g, '');
       if (Util.isEmpty(userInfo?.USER_CP)) {
-        Alert.alert('알림', '휴대폰 번호를 입력하세요.');
+        Alert.alert(trMsg('MOBILE_000547', '알림'), trMsg('MOBILE_000024', '휴대폰 번호를 입력하세요.'), [{ text: trMsg('MOBILE_000549', '확인') }]);
         return;
       }
       if (onlyNumber !== userInfo?.USER_CP) {
         Alert.alert(
-          '알림',
-          '계정에 등록된 휴대폰번호와 상이합니다.\n관리자에게 문의하세요.',
+          trMsg('MOBILE_000547', '알림'),
+          trMsg('MOBILE_000204', '계정에 등록된 휴대폰번호와 상이합니다.\n관리자에게 문의하세요.'), [{ text: trMsg('MOBILE_000549', '확인') }],
         );
         return;
       }
@@ -122,11 +124,11 @@ const SecondAuthScreen = (props) => {
         setIsSmsSent(true);
         setSendDateTime(dayjs().format('YYYY-MM-DD HH:mm:ss'));
         setAuthNo('');
-        Alert.alert('알림', '인증번호를 발송했습니다.');
+        Alert.alert(trMsg('MOBILE_000547', '알림'), trMsg('MOBILE_000408', '인증번호를 발송했습니다.'), [{ text: trMsg('MOBILE_000549', '확인') }]);
       }
     } catch (e) {
       console.log('@@ sendAuthNo error', e);
-      Alert.alert('알림', '인증번호 발송 중 오류가 발생했습니다.');
+      Alert.alert(trMsg('MOBILE_000547', '알림'), trMsg('MOBILE_000017', '인증번호 발송 중 오류가 발생했습니다.'), [{ text: trMsg('MOBILE_000549', '확인') }]);
     } finally {
       setSending(false);
     }
@@ -134,12 +136,12 @@ const SecondAuthScreen = (props) => {
 
   const onPressConfirmAuthNo = async () => {
     if (!authNo) {
-      Alert.alert('알림', '인증번호를 입력해주세요.');
+      Alert.alert(trMsg('MOBILE_000547', '알림'), trMsg('MOBILE_000410', '인증번호를 입력해주세요.'), [{ text: trMsg('MOBILE_000549', '확인') }]);
       return;
     }
 
     if (authNo.length < 6) {
-      Alert.alert('알림', '인증번호 6자리를 입력해주세요.');
+      Alert.alert(trMsg('MOBILE_000547', '알림'), trMsg('MOBILE_000402', '인증번호 6자리를 입력해주세요.'), [{ text: trMsg('MOBILE_000549', '확인') }]);
       return;
     }
 
@@ -163,19 +165,19 @@ const SecondAuthScreen = (props) => {
         };
         const res = await Action.saveMobileId(payload2);
         if (res.TYPE === 1) {
-          Util.toastMsg('인증번호가 확인되었습니다.', 'success');
+          Util.toastMsg(trMsg('MOBILE_000019', '인증번호가 확인되었습니다.'), 'success');
           setIsSecondAuthScreen(false);
         } else {
           Alert.alert(
-            '알림',
-            '인증번호 확인과정에서 문제가 발생하였습니다.\n관리자에게 문의하세요.',
+            trMsg('MOBILE_000547', '알림'),
+            trMsg('MOBILE_000405', '인증번호 확인과정에서 문제가 발생하였습니다.\n관리자에게 문의하세요.'), [{ text: trMsg('MOBILE_000549', '확인') }],
           );
         }
       } else {
-        Alert.alert('알림', '인증번호가 올바르지 않습니다.');
+        Alert.alert(trMsg('MOBILE_000547', '알림'), trMsg('MOBILE_000406', '인증번호가 올바르지 않습니다.'), [{ text: trMsg('MOBILE_000549', '확인') }]);
       }
     } catch (e) {
-      Alert.alert('알림', '인증번호 확인 중 오류가 발생하였습니다.');
+      Alert.alert(trMsg('MOBILE_000547', '알림'), trMsg('MOBILE_000403', '인증번호 확인 중 오류가 발생하였습니다.'), [{ text: trMsg('MOBILE_000549', '확인') }]);
     } finally {
       setConfirming(false);
     }
@@ -205,13 +207,13 @@ const SecondAuthScreen = (props) => {
             <View style={{ alignItems: 'flex-end' }}>
               <LVHeaderInfo />
             </View>
-            <Text style={styles.title}>2차 인증</Text>
+            <Text style={styles.title}>{trMsg('MOBILE_000186', '2차 인증')}</Text>
             <Text style={styles.desc}>
-              {`로그인 보호를 위해\n등록된 휴대폰 번호로 본인 확인을 진행합니다.`}
+              {trMsg('MOBILE_000254', `로그인 보호를 위해\n등록된 휴대폰 번호로 본인 확인을 진행합니다.`)}
             </Text>
             <View style={styles.infoBox}>
               <View style={styles.labelRow}>
-                <Text style={styles.label}>휴대폰 번호</Text>
+                <Text style={styles.label}>{trMsg('MOBILE_000064', '휴대폰 번호')}</Text>
               </View>
               <View style={[LVStyles.row, styles.inlineRow]}>
                 <TextField
@@ -230,7 +232,7 @@ const SecondAuthScreen = (props) => {
                   }}
                 />
                 <LVButton
-                  title={sending ? '발송 중...' : '인증요청'}
+                  title={sending ? trMsg('MOBILE_000271', '발송 중...') : trMsg('MOBILE_000020', '인증요청')}
                   onPress={onPressSendAuthNo}
                   buttonStyle={styles.button}
                   textStyle={{
@@ -244,18 +246,18 @@ const SecondAuthScreen = (props) => {
               <>
                 <View style={styles.guideBox}>
                   <Text style={styles.guideTitle}>
-                    인증번호가 발송되었습니다.
+                    {trMsg('MOBILE_000018', '인증번호가 발송되었습니다.')}
                   </Text>
                   <Text style={styles.guideText}>
-                    문자로 받은 인증번호 6자리를 입력해주세요.
+                    {trMsg('MOBILE_000260', '문자로 받은 인증번호 6자리를 입력해주세요.')}
                   </Text>
                   <Text style={styles.sendTimeText}>
-                    발송시간 : {sendDateTime}
+                    {trMsg('MOBILE_000272', '발송시간 :')} {sendDateTime}
                   </Text>
 
                   <Input
                     value={authNo}
-                    placeholder='인증번호 6자리 입력'
+                    placeholder={trMsg('MOBILE_000016', '인증번호 6자리 입력')}
                     keyboardType='number-pad'
                     maxLength={6}
                     onChangeText={(text) => {
@@ -266,7 +268,7 @@ const SecondAuthScreen = (props) => {
                   />
                 </View>
                 <LVButton
-                  title={confirming ? '확인 중...' : '인증 확인'}
+                  title={confirming ? trMsg('MOBILE_000477', '확인 중...') : trMsg('MOBILE_000401', '인증 확인')}
                   onPress={onPressConfirmAuthNo}
                   buttonStyle={styles.mainButton}
                 />
@@ -276,18 +278,18 @@ const SecondAuthScreen = (props) => {
         </KeyboardAwareScrollView>
         <View style={styles.floatingButton}>
           <TouchableOpacity onPress={logout} style={styles.menuButton}>
-            <Text style={styles.menuText}>취소</Text>
+            <Text style={styles.menuText}>{trMsg('MOBILE_000564', '취소')}</Text>
           </TouchableOpacity>
         </View>
       </View>
       {isModal && (
         <LVModal
-          title={'알림'}
+          title={trMsg('MOBILE_000547', '알림')}
           isCancelDisabled={true}
           isUseSaveButton={false}
           contents={
             <View style={{ gap: 16 }}>
-              <Text style={styles.modalText}>휴대전화번호를 등록하세요.</Text>
+              <Text style={styles.modalText}>{trMsg('MOBILE_000493', '휴대전화번호를 등록하세요.')}</Text>
               <TextField
                 keyboardType='numeric'
                 placeholder='ex. 01012345678'
@@ -299,10 +301,10 @@ const SecondAuthScreen = (props) => {
                   setPhoneNo(value);
                 }}
               />
-              <LVButton title='등록' onPress={handleSavePhoneNo} />
+              <LVButton title={trMsg('MOBILE_000574', '등록')} onPress={handleSavePhoneNo} />
               <View style={styles.modalCancelButton}>
                 <TouchableOpacity onPress={logout} style={styles.menuButton}>
-                  <Text style={styles.menuText}>취소</Text>
+                  <Text style={styles.menuText}>{trMsg('MOBILE_000564', '취소')}</Text>
                 </TouchableOpacity>
               </View>
             </View>

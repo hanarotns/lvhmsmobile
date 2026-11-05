@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
 
@@ -33,6 +34,7 @@ type RootStackParamList = {
 type DetailScreenRouteProp = RouteProp<RootStackParamList, 'DetailScreen'>;
 
 const OVT010301 = ({ navigation }) => {
+  useLanguageVersion();
   const movingScreen = useNavigation();
   const route = useRoute<DetailScreenRouteProp>();
   const loginInfo = useLoginStore((state) => state.loginInfo);
@@ -54,13 +56,17 @@ const OVT010301 = ({ navigation }) => {
 
   const [isVisibleModal, setIsVisibleModal] = useState(false);
 
+  const detailTitle = route?.params?.RQ_TYPE_NAME
+    ? trMsg('MOBILE_000027', '{value1} 상세', { value1: route?.params?.RQ_TYPE_NAME })
+    : '';
+
   useLayoutEffect(() => {
-    if (route?.params?.RQ_TYPE_NAME) {
+    if (detailTitle) {
       navigation.setOptions({
-        title: route?.params?.RQ_TYPE_NAME + ' 상세',
+        title: detailTitle,
       });
     }
-  }, [navigation]);
+  }, [navigation, detailTitle]);
 
   useEffect(() => {
     mount();
@@ -123,7 +129,7 @@ const OVT010301 = ({ navigation }) => {
    */
   const checkLogic = async () => {
     if (Util.isEmpty(refusalReason)) {
-      Util.toastMsg('반려사유를 입력하세요.', 'info');
+      Util.toastMsg(trMsg('MOBILE_000012', '반려사유를 입력하세요.'), 'info');
       return false;
     }
     return true;
@@ -344,7 +350,7 @@ const OVT010301 = ({ navigation }) => {
         >
           <View style={styles.container}>
             <LVFormOfContents
-              title={'신청자정보'}
+              title={trMsg('MOBILE_000562', '신청자정보')}
               children={
                 <>
                   {!Util.isEmpty(dt) && (
@@ -361,7 +367,7 @@ const OVT010301 = ({ navigation }) => {
               }
             />
             <LVFormOfContents
-              title={'예정번호'}
+              title={trMsg('MOBILE_000115', '예정번호')}
               children={
                 <View style={[LVStyles.row, { flex: 1 }]}>
                   <Text style={{ fontWeight: '500' }}>{dt?.JOB_NO}</Text>
@@ -374,7 +380,7 @@ const OVT010301 = ({ navigation }) => {
               }
             />
             <LVFormOfContents
-              title={'예정시간'}
+              title={trMsg('MOBILE_000583', '예정시간')}
               children={
                 <Text style={styles.dateTimeText}>
                   {Util.convertDateTime(
@@ -389,7 +395,7 @@ const OVT010301 = ({ navigation }) => {
             />
             {!Util.isEmpty(dt?.CONFIRM_JOB_NO) && (
               <LVFormOfContents
-                title={'확정번호'}
+                title={trMsg('MOBILE_000480', '확정번호')}
                 children={
                   <View style={[LVStyles.row, { flex: 1 }]}>
                     <Text style={{ fontWeight: '500' }}>
@@ -406,7 +412,7 @@ const OVT010301 = ({ navigation }) => {
             )}
             {!Util.isEmpty(dt?.CONFIRM_JOB_NO) && (
               <LVFormOfContents
-                title={'확정시간'}
+                title={trMsg('MOBILE_000481', '확정시간')}
                 children={
                   <View>
                     <View style={styles.dateTimevIew}>
@@ -424,12 +430,12 @@ const OVT010301 = ({ navigation }) => {
                     </View>
                     <View style={styles.totalTimeView}>
                       <Text style={styles.totalTimeText}>
-                        {dt?.NC_HOUR ? `총 ${dt?.NC_HOUR} 시간` : `-`}
+                        {dt?.NC_HOUR ? trMsg('MOBILE_000001', '총 {value1} 시간', { value1: dt?.NC_HOUR }) : `-`}
                       </Text>
                       {!Util.isEmpty(dt?.NC_CHANGE_REASON) && (
                         <View style={LVStyles.row}>
                           <View style={styles.changeReasonView}>
-                            <Text style={styles.changeResonText}>수정됨</Text>
+                            <Text style={styles.changeResonText}>{trMsg('MOBILE_000334', '수정됨')}</Text>
                           </View>
                           <View style={{ width: 8 }} />
                           <Text>{dt?.NC_CHANGE_REASON}</Text>
@@ -441,7 +447,7 @@ const OVT010301 = ({ navigation }) => {
               />
             )}
             <LVFormOfContents
-              title={'종류'}
+              title={trMsg('MOBILE_000009', '종류')}
               children={
                 <LVChip
                   category='type'
@@ -452,31 +458,31 @@ const OVT010301 = ({ navigation }) => {
               }
             />
             <LVFormOfContents
-              title={'주누적'}
+              title={trMsg('MOBILE_000052', '주누적')}
               children={
                 <Text style={{ fontWeight: '700' }}>
                   {dt?.NC_WEEK_HOUR
-                    ? `총 ${dt?.NC_WEEK_HOUR || 0} 시간`
-                    : `총 ${accumulatedHours?.NC_WEEK_HOUR || 0} 시간`}
+                    ? trMsg('MOBILE_000001', '총 {value1} 시간', { value1: dt?.NC_WEEK_HOUR || 0 })
+                    : trMsg('MOBILE_000001', '총 {value1} 시간', { value1: accumulatedHours?.NC_WEEK_HOUR || 0 })}
                 </Text>
               }
             />
             <LVFormOfContents
-              title={'월누적'}
+              title={trMsg('MOBILE_000046', '월누적')}
               children={
                 <Text style={{ fontWeight: '700' }}>
                   {dt?.NC_MONTH_HOUR
-                    ? `총 ${dt?.NC_MONTH_HOUR || 0} 시간`
-                    : `총 ${accumulatedHours?.NC_MONTH_HOUR || 0} 시간`}
+                    ? trMsg('MOBILE_000001', '총 {value1} 시간', { value1: dt?.NC_MONTH_HOUR || 0 })
+                    : trMsg('MOBILE_000001', '총 {value1} 시간', { value1: accumulatedHours?.NC_MONTH_HOUR || 0 })}
                 </Text>
               }
             />
             <LVFormOfContents
-              title={'내용'}
+              title={trMsg('MOBILE_000556', '내용')}
               children={<Text style={{ fontWeight: '700' }}>{dt?.REASON}</Text>}
             />
             <LVFormOfContents
-              title={'결재선'}
+              title={trMsg('MOBILE_000550', '결재선')}
               children={
                 <View style={LVStyles.row}>
                   {!Util.isEmpty(dt?.APPR_LINE_DISP) ? (
@@ -505,7 +511,7 @@ const OVT010301 = ({ navigation }) => {
                 ? dt?.CONFIRM_P_STATUS === 'S'
                 : dt?.AP_STATUS === 'S') && (
                 <LVButton
-                  title={'회수'}
+                  title={trMsg('MOBILE_000555', '회수')}
                   onPress={handleRecall}
                   buttonStyle={LVStyles.whiteBgButton}
                   textStyle={LVStyles.whiteBgButtonText}
@@ -515,7 +521,7 @@ const OVT010301 = ({ navigation }) => {
                 ? dt?.CONFIRM_P_STATUS === 'W'
                 : dt?.AP_STATUS === 'W') && (
                 <LVButton
-                  title={'삭제'}
+                  title={trMsg('MOBILE_000557', '삭제')}
                   onPress={handleDelete}
                   buttonStyle={LVStyles.grayBgButton}
                 />
@@ -524,7 +530,7 @@ const OVT010301 = ({ navigation }) => {
                 ? dt?.CONFIRM_P_STATUS === 'W'
                 : dt?.AP_STATUS === 'W') && (
                 <LVButton
-                  title={'상신'}
+                  title={trMsg('MOBILE_000558', '상신')}
                   onPress={handleReApprove}
                   buttonStyle={LVStyles.defaultButton}
                 />
@@ -535,17 +541,17 @@ const OVT010301 = ({ navigation }) => {
           <View style={LVStyles.bottomButtonView}>
             {Util.isEmpty(dt?.CONFIRM_JOB_NO) && dt?.AP_STATUS === 'A' && (
               <LVButton
-                title={'예정취소'}
+                title={trMsg('MOBILE_000374', '예정취소')}
                 onPress={() => {
                   Alert.alert(
-                    '주의',
-                    `연장예정 취소 후, 해당일자는 재신청 불가합니다.\n취소하시겠습니까?`,
+                    trMsg('MOBILE_000138', '주의'),
+                    trMsg('MOBILE_000362', `연장예정 취소 후, 해당일자는 재신청 불가합니다.\n취소하시겠습니까?`),
                     [
                       {
-                        text: '아니오',
+                        text: trMsg('MOBILE_000005', '아니오'),
                       },
                       {
-                        text: '예',
+                        text: trMsg('MOBILE_000006', '예'),
                         onPress: () => {
                           handleCancelSchedule();
                         },
@@ -567,7 +573,7 @@ const OVT010301 = ({ navigation }) => {
             <View style={LVStyles.bottomButtonView}>
               {dt?.LAST_ID === empInfo?.EMP_ID && (
                 <LVButton
-                  title={'회수'}
+                  title={trMsg('MOBILE_000555', '회수')}
                   onPress={handleRecallForApprover}
                   buttonStyle={LVStyles.whiteBgButton}
                   textStyle={LVStyles.whiteBgButtonText}
@@ -575,7 +581,7 @@ const OVT010301 = ({ navigation }) => {
               )}
               {dt?.NEXT_ID === empInfo?.EMP_ID && (
                 <LVButton
-                  title={'반려'}
+                  title={trMsg('MOBILE_000551', '반려')}
                   onPress={() => {
                     setIsVisibleModal(true);
                   }}
@@ -584,7 +590,7 @@ const OVT010301 = ({ navigation }) => {
               )}
               {dt?.NEXT_ID === empInfo?.EMP_ID && (
                 <LVButton
-                  title={'결재'}
+                  title={trMsg('MOBILE_000561', '결재')}
                   onPress={handleApproveForApprover}
                   buttonStyle={LVStyles.defaultButton}
                 />
@@ -594,7 +600,7 @@ const OVT010301 = ({ navigation }) => {
       </View>
       {isVisibleModal && (
         <LVModal
-          title={'반려'}
+          title={trMsg('MOBILE_000551', '반려')}
           contents={
             <ContentsOfRefusal
               refusalReason={refusalReason}
@@ -613,11 +619,12 @@ const OVT010301 = ({ navigation }) => {
 export default OVT010301;
 
 const ContentsOfRefusal = (props: any) => {
+  useLanguageVersion();
   const { refusalReason, setRefusalReason } = props;
   return (
     <View>
       <Input
-        placeholder='반려내용을 입력하세요'
+        placeholder={trMsg('MOBILE_000011', '반려내용을 입력하세요')}
         value={refusalReason}
         onChangeText={(p) => {
           setRefusalReason(p);

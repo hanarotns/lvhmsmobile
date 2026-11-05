@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import React, { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -22,6 +23,7 @@ import {
 import 'dayjs/locale/ko';
 
 const ACC010101 = () => {
+  useLanguageVersion();
   const isFocused = useIsFocused();
   const movingScreen = useNavigation();
   const loginInfo = useLoginStore((state) => state.loginInfo);
@@ -40,7 +42,7 @@ const ACC010101 = () => {
     };
     const result1 = await ETCAction.checkPw(payload1);
     if (result1.TYPE !== 1) {
-      Util.toastMsg('비밀번호가 일치하지 않습니다.', 'error');
+      Util.toastMsg(trMsg('MOBILE_000037', '비밀번호가 일치하지 않습니다.'), 'error');
       return;
     } else {
       movingScreen.dispatch(StackActions.replace('ACC010201'));
@@ -51,11 +53,11 @@ const ACC010101 = () => {
     <View style={styles.basicView}>
       <ScrollView>
         <Text style={styles.hdText}>
-          {`급여리스트 확인을 위한 \n${empInfo?.EMP_NAME_LC}님의 비밀번호를 인증하세요`}
+          {trMsg('MOBILE_000219', '급여리스트 확인을 위한 \n{value1}님의 비밀번호를 인증하세요', { value1: empInfo?.EMP_NAME_LC })}
         </Text>
         <View style={{ height: 16 }} />
         <TextField
-          placeholder='비밀번호를 입력하세요'
+          placeholder={trMsg('MOBILE_000298', '비밀번호를 입력하세요')}
           placeholderTextColor='#999FA8'
           style={styles.textFieldSt}
           autoCapitalize={'none'}
@@ -70,7 +72,7 @@ const ACC010101 = () => {
           }
           value={password}
         />
-        <LVButton title={'확인'} onPress={checkPw} />
+        <LVButton title={trMsg('MOBILE_000549', '확인')} onPress={checkPw} />
       </ScrollView>
     </View>
   );

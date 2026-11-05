@@ -1,3 +1,4 @@
+import { trMsg } from '@/src/i18n';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Platform } from 'react-native';
 import type { Device } from 'react-native-ble-plx';
@@ -148,13 +149,13 @@ export function useBeaconScanner(beaconUuids: string[] = []) {
    */
   const startIosRanging = useCallback(() => {
     if (!ExpoBeacon || !ExpoBeacon.isRangingAvailable()) {
-      failScan('이 기기는 비콘 감지를 지원하지 않습니다.');
+      failScan(trMsg('MOBILE_000536', '이 기기는 비콘 감지를 지원하지 않습니다.'));
       return;
     }
 
     const uuids = uuidKeyRef.current.split(',').filter(Boolean);
     if (!uuids.length) {
-      failScan('스캔할 비콘 UUID가 등록되지 않았습니다.');
+      failScan(trMsg('MOBILE_000533', '스캔할 비콘 UUID가 등록되지 않았습니다.'));
       return;
     }
 

@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import React, { useEffect, useRef, useState } from 'react';
 import { Alert, StyleSheet, TouchableOpacity, View } from 'react-native';
 
@@ -35,6 +36,7 @@ import { SlidersHorizontal } from 'lucide-react-native';
 import * as Action from './Action';
 
 const LEA020101 = () => {
+  useLanguageVersion();
   const isFocused = useIsFocused();
   const movingScreen = useNavigation();
   const loginInfo = useLoginStore((state) => state.loginInfo);
@@ -144,9 +146,9 @@ const LEA020101 = () => {
       setFilteredList(res2);
     } else {
       Alert.alert(
-        '기초데이터 미설정',
-        '연차부여일이 미설정되었습니다.\n인사팀에 문의하세요.',
-        [{ text: '확인' }],
+        trMsg('MOBILE_000030', '기초데이터 미설정'),
+        trMsg('MOBILE_000113', '연차부여일이 미설정되었습니다.\n인사팀에 문의하세요.'),
+        [{ text: trMsg('MOBILE_000549', '확인') }],
       );
     }
     setLoading(false);
@@ -185,7 +187,7 @@ const LEA020101 = () => {
       >
         <View style={LVStyles.header}>
           <Text style={LVStyles.headerText}>
-            {empInfo?.EMP_NAME_LC}님 연차예정 현황입니다.
+            {empInfo?.EMP_NAME_LC}{trMsg('MOBILE_000240', '님 연차예정 현황입니다.')}
           </Text>
           <LVMovingDateOfArrow
             selectedDate={selectedDate}
@@ -203,7 +205,7 @@ const LEA020101 = () => {
             }}
           />
           <LVButton
-            title='연차사용예정 신청하기'
+            title={trMsg('MOBILE_000114', '연차사용예정 신청하기')}
             onPress={() => {
               movingScreen.navigate('LEA020201', stats);
             }}
@@ -253,34 +255,35 @@ const LEA020101 = () => {
 export default LEA020101;
 
 const LayoutOfStats = (props: any) => {
+  useLanguageVersion();
   const { stats } = props;
   return (
     <View style={{ marginTop: 16 }}>
       <View style={{ ...LVStyles.row, gap: 8 }}>
         <LVCard
           category='stat'
-          label={'적용 일수'}
+          label={trMsg('MOBILE_000051', '적용 일수')}
           value={stats?.VC_QTY}
           cardStyle={{ backgroundColor: '#F7F8FB' }}
           valueStyle={{ color: '#6A727B' }}
         />
         <LVCard
           category='stat'
-          label={'사용 일수'}
+          label={trMsg('MOBILE_000099', '사용 일수')}
           value={stats?.VC_QTY - stats?.REM_VC_QTY || 0}
           cardStyle={{ backgroundColor: '#EFFBFB' }}
           valueStyle={{ color: '#39CCCC' }}
         />
         <LVCard
           category='stat'
-          label={'잔여 일수'}
+          label={trMsg('MOBILE_000132', '잔여 일수')}
           value={stats?.REM_VC_QTY || 0}
           cardStyle={{ backgroundColor: '#EEF8FF' }}
           valueStyle={{ color: '#27A7FF' }}
         />
         <LVCard
           category='stat'
-          label={'신청 일수'}
+          label={trMsg('MOBILE_000109', '신청 일수')}
           value={stats?.PERIOD || 0}
           cardStyle={{ backgroundColor: '#F4F6F8' }}
           valueStyle={{ color: '#939DAA' }}
@@ -291,6 +294,7 @@ const LayoutOfStats = (props: any) => {
 };
 
 const DocuPreviewContent = (props: any) => {
+  useLanguageVersion();
   const { elem } = props;
   return (
     <>
@@ -310,13 +314,13 @@ const DocuPreviewContent = (props: any) => {
           <View style={{ width: 8 }} />
           <Text numberOfLines={1} style={styles.mainText}>
             {Util.convertDateTime(elem?.VA_START)} (
-            {dayjs(elem?.VA_START).format('ddd')}) {'연차예정 '}
+            {dayjs(elem?.VA_START).format('ddd')}) {trMsg('MOBILE_000369', '연차예정 ')}
           </Text>
           <View style={{ ...LVStyles.row, gap: 8 }}>
             <Text style={styles.labelText}></Text>
           </View>
           <Text numberOfLines={1} style={styles.mainText}>
-            {elem?.CNT > 1 ? `외 ${elem?.CNT - 1} 건` : ``}
+            {elem?.CNT > 1 ? trMsg('MOBILE_000380', '외 {value1} 건', { value1: elem?.CNT - 1 }) : ``}
           </Text>
         </View>
         <Text
@@ -331,7 +335,7 @@ const DocuPreviewContent = (props: any) => {
               : LVColors.primary,
           }}
         >
-          {elem?.PERIOD} 일
+          {elem?.PERIOD} {trMsg('MOBILE_000008', '일')}
         </Text>
       </View>
     </>

@@ -1,3 +1,4 @@
+import { getLanguage, trMsg, useLanguageVersion } from '@/src/i18n';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
@@ -41,6 +42,7 @@ import { Fetch, Util } from '@/src/lib';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { Input } from '@ui-kitten/components';
 import dayjs from 'dayjs';
+import 'dayjs/locale/en';
 import 'dayjs/locale/ko';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
 import * as IntentLauncher from 'expo-intent-launcher';
@@ -55,6 +57,7 @@ import SecondAuthScreen from './SecondAuthScreen';
 dayjs.extend(customParseFormat);
 
 const MYH010101 = ({ navigation }) => {
+  useLanguageVersion();
   const TopNavigationActionEx = withPreventDoubleClick(TopNavigationAction); // @@ 필요성 확인!
   const isFocused = useIsFocused();
   const movingScreen = useNavigation();
@@ -118,7 +121,8 @@ const MYH010101 = ({ navigation }) => {
         COMPANY_CODE: empInfo?.COMPANY_CODE,
       });
       const list = Array.isArray(result) ? result : result?.data;
-      if (!Array.isArray(list)) throw new Error('비콘 목록 응답 형식 오류');
+      if (!Array.isArray(list))
+        throw new Error(trMsg('MOBILE_000528', '비콘 목록 응답 형식 오류'));
       setBeaconList(list);
       setBeaconUuids([
         ...new Set(
@@ -237,12 +241,14 @@ const MYH010101 = ({ navigation }) => {
       ? 'GPS'
       : 'NONE';
   const trackerLocationName = registeredBeacon
-    ? String(registeredBeacon.BEACON_NAME ?? '비콘 감지')
+    ? String(
+        registeredBeacon.BEACON_NAME ?? trMsg('MOBILE_000527', '비콘 감지'),
+      )
     : nearestOffice?.ET_STATUS === 'Y'
       ? String(nearestOffice?.ET_AREA_NAME ?? '')
       : typeof address === 'string' && address
         ? address
-        : '근무지에서 벗어나 있어요.';
+        : trMsg('MOBILE_000523', '근무지에서 벗어나 있어요.');
 
   const refreshTracker = () => {
     beginTrackerLoading();
@@ -546,11 +552,11 @@ const MYH010101 = ({ navigation }) => {
     if (!serviceEnabled) {
       if (Platform.OS === 'android') {
         Alert.alert(
-          '위치 서비스',
-          '기기의 위치 서비스를 켜주세요.',
+          trMsg('MOBILE_000119', '위치 서비스'),
+          trMsg('MOBILE_000222', '기기의 위치 서비스를 켜주세요.'),
           [
             {
-              text: '설정으로 이동',
+              text: trMsg('MOBILE_000040', '설정으로 이동'),
               onPress: async () => {
                 // Android 위치 서비스 설정 화면
                 await IntentLauncher.startActivityAsync(
@@ -563,11 +569,14 @@ const MYH010101 = ({ navigation }) => {
         );
       } else {
         Alert.alert(
-          '위치 서비스',
-          '기기의 위치 서비스를 켜주세요.\n\n설정 > 개인정보 보호 및 보안 > 위치 서비스에서 위치 서비스를 켜주세요.',
+          trMsg('MOBILE_000119', '위치 서비스'),
+          trMsg(
+            'MOBILE_000223',
+            '기기의 위치 서비스를 켜주세요.\n\n설정 > 개인정보 보호 및 보안 > 위치 서비스에서 위치 서비스를 켜주세요.',
+          ),
           [
             {
-              text: '설정으로 이동',
+              text: trMsg('MOBILE_000040', '설정으로 이동'),
               onPress: async () => {
                 // iOS 앱 설정 화면
                 await Linking.openSettings();
@@ -592,13 +601,19 @@ const MYH010101 = ({ navigation }) => {
 
     if (permission.status !== 'granted') {
       Alert.alert(
-        '위치 권한',
+        trMsg('MOBILE_000391', '위치 권한'),
         Platform.OS === 'ios'
-          ? '출퇴근 기능을 사용하려면 위치 권한이 필요합니다.\n\n설정 > 앱 > 위치에서 권한을 허용해주세요.'
-          : '출퇴근 기능을 사용하려면 위치 권한이 필요합니다.',
+          ? trMsg(
+              'MOBILE_000463',
+              '출퇴근 기능을 사용하려면 위치 권한이 필요합니다.\n\n설정 > 앱 > 위치에서 권한을 허용해주세요.',
+            )
+          : trMsg(
+              'MOBILE_000462',
+              '출퇴근 기능을 사용하려면 위치 권한이 필요합니다.',
+            ),
         [
           {
-            text: '설정으로 이동',
+            text: trMsg('MOBILE_000040', '설정으로 이동'),
             onPress: () => {
               Linking.openSettings();
             },
@@ -667,7 +682,13 @@ const MYH010101 = ({ navigation }) => {
       (!registeredBeacon && !beaconScanReady) ||
       Util.isEmpty(attendanceOffice)
     ) {
-      Alert.alert('알림', `위치 재설정 중입니다.\n잠시후 다시시도해주세요`);
+      Alert.alert(
+        trMsg('MOBILE_000547', '알림'),
+        trMsg(
+          'MOBILE_000392',
+          '위치 재설정 중입니다.\n잠시후 다시시도해주세요',
+        ), [{ text: trMsg('MOBILE_000549', '확인') }],
+      );
       return;
     }
 
@@ -706,13 +727,17 @@ const MYH010101 = ({ navigation }) => {
     if (result.TYPE === 1) {
       let checkTypeNm = '';
       if (checkType === 'S') {
-        checkTypeNm = '출근';
+        checkTypeNm = trMsg('MOBILE_000649', '출근');
       } else if (checkType === 'E') {
-        checkTypeNm = '퇴근';
+        checkTypeNm = trMsg('MOBILE_000650', '퇴근');
       } else if (checkType === 'O') {
-        checkTypeNm = '외근';
+        checkTypeNm = trMsg('MOBILE_000653', '외근');
       }
-      Util.toastMsg(`${checkTypeNm} 기록되었습니다!`);
+      Util.toastMsg(
+        trMsg('MOBILE_000167', '{value1} 기록되었습니다!', {
+          value1: checkTypeNm,
+        }),
+      );
     }
     await getInfoM();
   };
@@ -724,7 +749,10 @@ const MYH010101 = ({ navigation }) => {
     if (checkType === 'O') {
       if (attendanceOffice?.ET_STATUS === 'Y') {
         if (!(offsiteInfo?.WAT_AREA_NAME && offsiteInfo?.OOO_REASON)) {
-          Util.toastMsg('입력란을 모두 작성하세요.', 'info');
+          Util.toastMsg(
+            trMsg('MOBILE_000129', '입력란을 모두 작성하세요.'),
+            'info',
+          );
           return false;
         }
       } else {
@@ -735,7 +763,10 @@ const MYH010101 = ({ navigation }) => {
             offsiteInfo?.OOO_REASON
           )
         ) {
-          Util.toastMsg('입력란을 모두 작성하세요.', 'info');
+          Util.toastMsg(
+            trMsg('MOBILE_000129', '입력란을 모두 작성하세요.'),
+            'info',
+          );
           return false;
         }
       }
@@ -830,9 +861,13 @@ const MYH010101 = ({ navigation }) => {
   const logout = async () => {
     Fetch.logout().then((result) => {
       if (result) {
+        const message = trMsg(
+          'MOBILE_000134',
+          '정상적으로 로그아웃 되었습니다.',
+        );
         setSessionInfo(null);
         setEmpInfo(null);
-        Util.toastMsg('정상적으로 로그아웃 되었습니다.');
+        Util.toastMsg(message);
       }
     });
   };
@@ -846,8 +881,8 @@ const MYH010101 = ({ navigation }) => {
   };
 
   const LayoutOfGreeting = (profileType?: string) => {
-    const now = dayjs(new Date()).locale('ko');
-    const nowOfKo = now.format('MM월 DD일 ddd요일');
+    const now = dayjs(new Date()).locale(getLanguage() === 'EN' ? 'en' : 'ko');
+    const nowOfKo = now.format(trMsg('MOBILE_000546', 'MM월 DD일 ddd요일'));
     return (
       <View>
         <View style={LVStyles.row}>
@@ -858,12 +893,16 @@ const MYH010101 = ({ navigation }) => {
                 <Text style={styles.vendorName}>{empInfo?.VENDOR_NAME}</Text>
               )}
               <Text style={styles.greetingText}>
-                {`${empInfo?.EMP_NAME_LC}님\n안녕하세요.`}
+                {trMsg('MOBILE_000073', '{value1}님\n안녕하세요.', {
+                  value1: empInfo?.EMP_NAME_LC,
+                })}
               </Text>
             </View>
           ) : (
             <Text style={styles.greetingText}>
-              {`${empInfo?.EMP_NAME_LC}님\n안녕하세요.`}
+              {trMsg('MOBILE_000073', '{value1}님\n안녕하세요.', {
+                value1: empInfo?.EMP_NAME_LC,
+              })}
             </Text>
           )}
           {profileType === 'sec' ? (
@@ -878,7 +917,9 @@ const MYH010101 = ({ navigation }) => {
           )}
         </View>
         <View style={{ height: 12 }} />
-        <Text style={styles.greetingSubText}>오늘은 {nowOfKo}</Text>
+        <Text style={styles.greetingSubText}>
+          {trMsg('MOBILE_000376', '오늘은')} {nowOfKo}
+        </Text>
         <View style={{ height: 12 }} />
       </View>
     );
@@ -903,13 +944,16 @@ const MYH010101 = ({ navigation }) => {
           <Text style={styles.trackerRightText}>
             {todayInfo?.WORK_CODE
               ? todayInfo?.ON_TIME
-                ? `정규출퇴근 ${Util.convertDateTime(
-                    '',
-                    todayInfo?.ON_TIME,
-                  )}~${Util.convertDateTime('', todayInfo?.OFF_TIME)}`
-                : `휴일`
+                ? trMsg('MOBILE_000430', '정규출퇴근 {value1}~{value2}', {
+                    value1: Util.convertDateTime('', todayInfo?.ON_TIME),
+                    value2: Util.convertDateTime('', todayInfo?.OFF_TIME),
+                  })
+                : trMsg('MOBILE_000645', '휴일')
               : // : `${todayInfo?.CHECK_NAME}` // @@ API 변경사항 있음. (백단 완료 후 재적용)
-                `정규출퇴근이 지정되지 않았습니다.\n인사팀에 문의하세요.`}
+                trMsg(
+                  'MOBILE_000431',
+                  '정규출퇴근이 지정되지 않았습니다.\n인사팀에 문의하세요.',
+                )}
           </Text>
         </View>
         <View style={{ height: 24 }} />
@@ -922,7 +966,7 @@ const MYH010101 = ({ navigation }) => {
       <View style={LVStyles.row}>
         <View style={styles.cardArea}>
           <Card
-            title={'휴가'}
+            title={trMsg('MOBILE_000490', '휴가')}
             img={icon.img_annualleave}
             imgStyle={{ width: 30, height: 86 }}
             onPress={() => movingScreen.navigate('LEA010101')}
@@ -930,7 +974,7 @@ const MYH010101 = ({ navigation }) => {
           />
           <View style={{ height: 12 }} />
           <Card
-            title={'시간외'}
+            title={trMsg('MOBILE_000612', '시간외')}
             img={icon.img_overtime}
             imgStyle={{ width: 29, height: 40 }}
             onPress={() => movingScreen.navigate('OVT010101')}
@@ -938,7 +982,7 @@ const MYH010101 = ({ navigation }) => {
           />
           <View style={{ height: 12 }} />
           <Card
-            title={'결재'}
+            title={trMsg('MOBILE_000561', '결재')}
             cardStyle={{
               minHeight: 191, // @@ 화면에 맞게 flex하게 늘어나는 방법 찾기
               backgroundColor: '#E5EBF3',
@@ -953,13 +997,13 @@ const MYH010101 = ({ navigation }) => {
         <View style={styles.cardArea}>
           <Card
             touchable={false}
-            title={'캘린더'}
+            title={trMsg('MOBILE_000053', '캘린더')}
             onClick={() => movingScreen.navigate('WLO010101')}
             cardStyle={{ minHeight: 272, backgroundColor: '#AADDFF' }}
             moreView={icon.ico_arrow_right}
           >
             <LVButton
-              title={'출근하기'}
+              title={trMsg('MOBILE_000459', '출근하기')}
               img={icon.ico_on}
               subtitle={todayInfo?.START_DATETIME?.substr(11) || '-'}
               buttonStyle={{ backgroundColor: '#EEF8FF', marginTop: 0 }}
@@ -969,7 +1013,7 @@ const MYH010101 = ({ navigation }) => {
               onPress={() => setCheckType('S')}
             />
             <LVButton
-              title={'퇴근하기'}
+              title={trMsg('MOBILE_000467', '퇴근하기')}
               img={icon.ico_off}
               subtitle={todayInfo?.END_DATETIME?.substr(11) || '-'}
               textStyle={styles.endBtnText}
@@ -978,7 +1022,7 @@ const MYH010101 = ({ navigation }) => {
               onPress={() => setCheckType('E')}
             />
             <LVButton
-              title={'외근등록'}
+              title={trMsg('MOBILE_000117', '외근등록')}
               img={icon.ico_out}
               subtitle={
                 `${todayInfo?.OFFSITE_AREA_NAME?.length > 9 ? `${todayInfo?.OFFSITE_AREA_NAME?.slice(0, 9)}...` : todayInfo?.OFFSITE_AREA_NAME}` ||
@@ -993,7 +1037,7 @@ const MYH010101 = ({ navigation }) => {
           </Card>
           <View style={{ height: 12 }} />
           <Card
-            title={'급여'}
+            title={trMsg('MOBILE_000596', '급여')}
             cardStyle={{ minHeight: 110, flex: 1 }}
             img={icon.img_pay}
             imgStyle={{ width: 68, height: 40 }}
@@ -1004,7 +1048,10 @@ const MYH010101 = ({ navigation }) => {
               if (isCheckMenuPermi) {
                 movingScreen.navigate('ACC010101');
               } else {
-                Alert.alert('알림', '서비스 준비중입니다.');
+                Alert.alert(
+                  trMsg('MOBILE_000547', '알림'),
+                  trMsg('MOBILE_000014', '서비스 준비중입니다.'), [{ text: trMsg('MOBILE_000549', '확인') }],
+                );
               }
             }}
             touchable
@@ -1185,7 +1232,8 @@ const MYH010101 = ({ navigation }) => {
                     ['S', 'E'].includes(checkType) &&
                     attendanceOffice?.ET_STATUS === 'N' && (
                       <LVModal
-                        title={'알림'}
+                        buttonText={trMsg('MOBILE_000568', '저장')}
+                        title={trMsg('MOBILE_000547', '알림')}
                         titleIcon={icon.ico_warning}
                         contents={<ContentsOfNotInside checkType={checkType} />}
                         onVisible={handleCloseModal}
@@ -1196,7 +1244,8 @@ const MYH010101 = ({ navigation }) => {
                     ((checkType === 'S' && todayInfo?.START_DATETIME) ||
                       (checkType === 'E' && todayInfo?.END_DATETIME)) && (
                       <LVModal
-                        title={'알림'}
+                        buttonText={trMsg('MOBILE_000568', '저장')}
+                        title={trMsg('MOBILE_000547', '알림')}
                         titleIcon={icon.ico_warning}
                         contents={
                           <ContentsOfDuplicatedRecord checkType={checkType} />
@@ -1207,7 +1256,8 @@ const MYH010101 = ({ navigation }) => {
                     )}
                   {isVisible30mModal && (
                     <LVModal
-                      title={'알림'}
+                      buttonText={trMsg('MOBILE_000568', '저장')}
+                      title={trMsg('MOBILE_000547', '알림')}
                       titleIcon={icon.ico_warning}
                       contents={
                         <ContentsOfNotIn30m
@@ -1221,7 +1271,8 @@ const MYH010101 = ({ navigation }) => {
                   )}
                   {isVisibleModal && checkType === 'O' && (
                     <LVModal
-                      title={'외근등록'}
+                      buttonText={trMsg('MOBILE_000568', '저장')}
+                      title={trMsg('MOBILE_000117', '외근등록')}
                       titleIcon={icon.ico_out}
                       contents={
                         <ContentsOfOffsite
@@ -1247,12 +1298,13 @@ const MYH010101 = ({ navigation }) => {
 export default MYH010101;
 
 const ContentsOfOffsite = (props: any) => {
+  useLanguageVersion();
   const { attendanceOffice, offsiteInfo, setOffsiteInfo } = props;
   return (
     <View>
       {Util.isEmpty(offsiteInfo?.WAT_AREA_NAME) ? (
         <Input
-          placeholder='외근 지역을 입력하세요.'
+          placeholder={trMsg('MOBILE_000383', '외근 지역을 입력하세요.')}
           value={offsiteInfo?.WAT_AREA_NAME}
           onChangeText={(p) => {
             setOffsiteInfo({
@@ -1269,7 +1321,7 @@ const ContentsOfOffsite = (props: any) => {
       )}
       {attendanceOffice?.ET_STATUS !== 'Y' && (
         <Input
-          placeholder='외근 업체명을 입력하세요.'
+          placeholder={trMsg('MOBILE_000382', '외근 업체명을 입력하세요.')}
           value={offsiteInfo?.OOO_COMPANY}
           onChangeText={(p) => {
             setOffsiteInfo({
@@ -1283,7 +1335,7 @@ const ContentsOfOffsite = (props: any) => {
         />
       )}
       <Input
-        placeholder='외근 내용을 입력하세요.'
+        placeholder={trMsg('MOBILE_000381', '외근 내용을 입력하세요.')}
         value={offsiteInfo?.OOO_REASON}
         onChangeText={(p) => {
           setOffsiteInfo({
@@ -1301,65 +1353,81 @@ const ContentsOfOffsite = (props: any) => {
 };
 
 const ContentsOfNotInside = (props: any) => {
+  useLanguageVersion();
   const { checkType } = props;
   return (
     <View style={styles.modalEntire}>
-      <Text style={styles.modalText}>근무지 반경에서 벗어나 있어요</Text>
+      <Text style={styles.modalText}>
+        {trMsg('MOBILE_000217', '근무지 반경에서 벗어나 있어요')}
+      </Text>
       <View style={{ height: 8 }} />
-      <Text style={styles.modalText}>저장하시겠어요?</Text>
+      <Text style={styles.modalText}>
+        {trMsg('MOBILE_000050', '저장하시겠어요?')}
+      </Text>
       <View style={{ height: 24 }} />
       <Text style={styles.modalImportantText}>
-        ※ 반경 외 기록은 유효하지 않습니다
+        {trMsg('MOBILE_000173', '※ 반경 외 기록은 유효하지 않습니다')}
       </Text>
     </View>
   );
 };
 
 const ContentsOfDuplicatedRecord = (props: any) => {
+  useLanguageVersion();
   const { checkType } = props;
   let checkTypeName = '';
   if (checkType === 'S') {
-    checkTypeName = '출근';
+    checkTypeName = trMsg('MOBILE_000649', '출근');
   }
   if (checkType === 'E') {
-    checkTypeName = '퇴근';
+    checkTypeName = trMsg('MOBILE_000650', '퇴근');
   }
 
   return (
     <View style={styles.modalEntire}>
       <Text style={styles.modalText}>
-        이전에 저장된 {checkTypeName}기록이 있어요
+        {trMsg('MOBILE_000400', '이전에 저장된')} {checkTypeName}
+        {trMsg('MOBILE_000224', '기록이 있어요')}
       </Text>
       <View style={{ height: 8 }} />
-      <Text style={styles.modalText}>저장하시겠어요?</Text>
+      <Text style={styles.modalText}>
+        {trMsg('MOBILE_000050', '저장하시겠어요?')}
+      </Text>
     </View>
   );
 };
 
 const ContentsOfNotIn30m = (props: any) => {
+  useLanguageVersion();
   const { checkType, todayInfo } = props;
   let checkTypeName = '';
   let dateTime = '';
   if (checkType === 'S') {
-    checkTypeName = '출근';
+    checkTypeName = trMsg('MOBILE_000649', '출근');
     dateTime = Util.convertDateTime('', todayInfo?.ON_TIME);
   }
   if (checkType === 'E') {
-    checkTypeName = '퇴근';
+    checkTypeName = trMsg('MOBILE_000650', '퇴근');
     dateTime = Util.convertDateTime('', todayInfo?.OFF_TIME);
   }
 
   return (
     <View style={styles.modalEntire}>
       <Text style={styles.modalText}>
-        정규 {checkTypeName}시간과{`\n`}30분 이상 차이가 있어요.
+        {trMsg('MOBILE_000429', '정규')} {checkTypeName}
+        {trMsg('MOBILE_000340', '시간과')}
+        {`\n`}
+        {trMsg('MOBILE_000188', '30분 이상 차이가 있어요.')}
       </Text>
       <View style={{ height: 8 }} />
       <Text style={{ ...styles.modalText, color: 'gray' }}>
-        * 정규 {checkTypeName}시간: {dateTime}
+        {trMsg('MOBILE_000172', '* 정규')} {checkTypeName}
+        {trMsg('MOBILE_000339', '시간:')} {dateTime}
       </Text>
       <View style={{ height: 8 }} />
-      <Text style={styles.modalText}>저장하시겠어요?</Text>
+      <Text style={styles.modalText}>
+        {trMsg('MOBILE_000050', '저장하시겠어요?')}
+      </Text>
     </View>
   );
 };

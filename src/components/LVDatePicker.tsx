@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion, getDateLocale } from '@/src/i18n';
 import Text from '@/src/components/CustomText';
 import Icon from '@/src/components/Icon';
 import LVButton from '@/src/components/LVButton';
@@ -13,6 +14,7 @@ import {
 } from 'react-native';
 
 const LVDatePicker: React.FC = (props) => {
+  useLanguageVersion();
   const { date, setDate } = props;
 
   const [mode, setMode] = useState<'date' | 'time'>();
@@ -66,7 +68,7 @@ const LVDatePicker: React.FC = (props) => {
           <View style={styles.modalBox}>
             {mode && (
               <DateTimePicker
-                locale='ko-KR'
+                locale={getDateLocale()}
                 value={date}
                 mode={mode}
                 is24Hour={true}
@@ -78,7 +80,7 @@ const LVDatePicker: React.FC = (props) => {
             {/* iOS는 picker 자체가 닫히지 않으니 닫기 버튼 필요 */}
             {Platform.OS === 'ios' && (
               <LVButton
-                title='확인'
+                title={trMsg('MOBILE_000549', '확인')}
                 onPress={closeModal}
                 buttonStyle={{ backgroundColor: 'transparent' }}
                 textStyle={{

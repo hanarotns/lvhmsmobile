@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import React, { useEffect, useRef, useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
 
@@ -34,6 +35,7 @@ import 'dayjs/locale/ko';
 import * as Action from './Action';
 
 const LEA030101 = () => {
+  useLanguageVersion();
   const isFocused = useIsFocused();
   const movingScreen = useNavigation();
   const loginInfo = useLoginStore((state) => state.loginInfo);
@@ -119,9 +121,9 @@ const LEA030101 = () => {
       setList(res2);
     } else {
       Alert.alert(
-        '기초데이터 미설정',
-        '연차부여일이 미설정되었습니다.\n인사팀에 문의하세요.',
-        [{ text: '확인' }],
+        trMsg('MOBILE_000030', '기초데이터 미설정'),
+        trMsg('MOBILE_000113', '연차부여일이 미설정되었습니다.\n인사팀에 문의하세요.'),
+        [{ text: trMsg('MOBILE_000549', '확인') }],
       );
     }
     setLoading(false);
@@ -145,7 +147,7 @@ const LEA030101 = () => {
       >
         <View style={LVStyles.header}>
           <Text style={LVStyles.headerText}>
-            {`${empInfo?.EMP_NAME_LC}님 \n연차사용계획 현황입니다.`}
+            {trMsg('MOBILE_000169', '{value1}님 \n연차사용계획 현황입니다.', { value1: empInfo?.EMP_NAME_LC })}
           </Text>
           <LVMovingDateOfArrow
             selectedDate={selectedDate}
@@ -165,7 +167,7 @@ const LEA030101 = () => {
             }}
           />
           <LVButton
-            title='연차사용계획 신청하기'
+            title={trMsg('MOBILE_000365', '연차사용계획 신청하기')}
             onPress={() => {
               movingScreen.navigate('LEA020201', stats);
             }}
@@ -196,6 +198,7 @@ const LEA030101 = () => {
 export default LEA030101;
 
 const LayoutOfStats = (props: any) => {
+  useLanguageVersion();
   const { stats } = props;
   return (
     <View style={{ marginTop: 16 }}>
@@ -205,7 +208,7 @@ const LayoutOfStats = (props: any) => {
           label={
             <View>
               <View style={LVStyles.row}>
-                <Text>적용 일수</Text>
+                <Text>{trMsg('MOBILE_000051', '적용 일수')}</Text>
               </View>
               <Text></Text>
             </View>
@@ -219,10 +222,10 @@ const LayoutOfStats = (props: any) => {
           label={
             <View>
               <View style={LVStyles.row}>
-                <Text>1차촉진</Text>
+                <Text>{trMsg('MOBILE_000184', '1차촉진')}</Text>
                 {!!stats?.CONT_AL_CNT && (
                   <LVTooltip
-                    content={`※ 촉진일수=법정연차(${stats?.STAT_AL_CNT}일)+약정연차(${stats?.CONT_AL_CNT}일)`}
+                    content={trMsg('MOBILE_000178', '※ 촉진일수=법정연차({value1}일)+약정연차({value2}일)', { value1: stats?.STAT_AL_CNT, value2: stats?.CONT_AL_CNT })}
                     placement='top'
                   >
                     <Ionicons
@@ -233,7 +236,7 @@ const LayoutOfStats = (props: any) => {
                   </LVTooltip>
                 )}
               </View>
-              <Text>(촉진/신청)</Text>
+              <Text>{trMsg('MOBILE_000068', '(촉진/신청)')}</Text>
             </View>
           }
           value={
@@ -250,9 +253,9 @@ const LayoutOfStats = (props: any) => {
           label={
             <View>
               <View style={LVStyles.row}>
-                <Text>2차촉진</Text>
+                <Text>{trMsg('MOBILE_000187', '2차촉진')}</Text>
               </View>
-              <Text>(촉진/신청)</Text>
+              <Text>{trMsg('MOBILE_000068', '(촉진/신청)')}</Text>
             </View>
           }
           value={'-'}

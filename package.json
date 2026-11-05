@@ -8,7 +8,9 @@
     "android": "expo run:android",
     "ios": "expo run:ios",
     "web": "expo start --web",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "test:i18n": "node --test scripts/i18n.test.cjs",
+    "i18n:registration": "node scripts/build-i18n-registration.cjs"
   },
   "dependencies": {
     "@eva-design/eva": "^2.2.0",

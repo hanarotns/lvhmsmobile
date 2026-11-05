@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 
@@ -35,6 +36,7 @@ type RootStackParamList = {
 type DetailScreenRouteProp = RouteProp<RootStackParamList, 'DetailScreen'>;
 
 const ETC010402 = () => {
+  useLanguageVersion();
   const movingScreen = useNavigation();
   const route = useRoute<DetailScreenRouteProp>();
 
@@ -88,19 +90,19 @@ const ETC010402 = () => {
    */
   const checkLogic = async () => {
     if (Util.isEmpty(approvalLine)) {
-      Util.toastMsg('결재선을 선택하세요', 'info');
+      Util.toastMsg(trMsg('MOBILE_000002', '결재선을 선택하세요'), 'info');
       return false;
     }
     if (Util.isEmpty(selectedType)) {
-      Util.toastMsg('종류를 선택하세요', 'info');
+      Util.toastMsg(trMsg('MOBILE_000010', '종류를 선택하세요'), 'info');
       return false;
     }
     if (Util.isEmpty(certiInfo?.PE_USE)) {
-      Util.toastMsg('용도를 입력하세요', 'info');
+      Util.toastMsg(trMsg('MOBILE_000386', '용도를 입력하세요'), 'info');
       return false;
     }
     if (Util.isEmpty(certiInfo?.SUBMIT_PLACE)) {
-      Util.toastMsg('제출처를 입력하세요', 'info');
+      Util.toastMsg(trMsg('MOBILE_000433', '제출처를 입력하세요'), 'info');
       return false;
     }
     return true;
@@ -153,7 +155,7 @@ const ETC010402 = () => {
         >
           <View style={styles.container}>
             <LVFormOfContents
-              title={'신청자정보'}
+              title={trMsg('MOBILE_000562', '신청자정보')}
               children={
                 <View>
                   <Text>
@@ -164,12 +166,12 @@ const ETC010402 = () => {
               }
             />
             <LVFormOfContents
-              title={'주소'}
+              title={trMsg('MOBILE_000590', '주소')}
               children={
                 <View style={styles.addressRow}>
                   <Text style={styles.addressText}>{config?.EMP_ADDR}</Text>
                   <LVTooltip
-                    content='※ 주소는 인사정보를 가져와 자동입력됩니다. 정보가 다를 경우 인사팀에 요청하시어 정정하시기 바랍니다.'
+                    content={trMsg('MOBILE_000176', '※ 주소는 인사정보를 가져와 자동입력됩니다. 정보가 다를 경우 인사팀에 요청하시어 정정하시기 바랍니다.')}
                     placement='top'
                   >
                     <Ionicons
@@ -182,7 +184,7 @@ const ETC010402 = () => {
               }
             />
             <LVFormOfContents
-              title={'결재선'}
+              title={trMsg('MOBILE_000550', '결재선')}
               children={
                 <LVApprLineForm
                   rqType='CT'
@@ -193,7 +195,7 @@ const ETC010402 = () => {
               }
             />
             <LVFormOfContents
-              title={'종류'}
+              title={trMsg('MOBILE_000009', '종류')}
               children={
                 <View style={styles.typeListView}>
                   {certiTypeList?.map((e: any) => (
@@ -221,18 +223,18 @@ const ETC010402 = () => {
             />
             {!!(selectedType?.HQCODE === 'PE') && (
               <LVFormOfContents
-                title={'개인정보 표시 여부'}
+                title={trMsg('MOBILE_000078', '개인정보 표시 여부')}
                 children={
                   <View style={[LVStyles.row, styles.genderRow]}>
                     <LVRadioButton
-                      title='표시'
+                      title={trMsg('MOBILE_000148', '표시')}
                       gubun={certiInfo?.INFO_OPEN_YN === 'Y'}
                       onPress={() =>
                         setCertiInfo({ ...certiInfo, INFO_OPEN_YN: 'Y' })
                       }
                     />
                     <LVRadioButton
-                      title='미표시'
+                      title={trMsg('MOBILE_000091', '미표시')}
                       gubun={certiInfo?.INFO_OPEN_YN === 'N'}
                       onPress={() =>
                         setCertiInfo({ ...certiInfo, INFO_OPEN_YN: 'N' })
@@ -244,10 +246,10 @@ const ETC010402 = () => {
             )}
 
             <LVFormOfContents
-              title={'용도'}
+              title={trMsg('MOBILE_000584', '용도')}
               children={
                 <Input
-                  placeholder='용도를 입력하세요.'
+                  placeholder={trMsg('MOBILE_000387', '용도를 입력하세요.')}
                   placeholderTextColor='#939DAA'
                   value={certiInfo?.PE_USE}
                   onChangeText={(value) => {
@@ -259,10 +261,10 @@ const ETC010402 = () => {
               }
             />
             <LVFormOfContents
-              title={'제출처'}
+              title={trMsg('MOBILE_000136', '제출처')}
               children={
                 <Input
-                  placeholder='제출처를 입력하세요.'
+                  placeholder={trMsg('MOBILE_000434', '제출처를 입력하세요.')}
                   placeholderTextColor='#939DAA'
                   value={certiInfo?.SUBMIT_PLACE}
                   onChangeText={(value) => {
@@ -277,7 +279,7 @@ const ETC010402 = () => {
         <View style={LVStyles.bottomButtonView}>
           {/* 최초 상신 */}
           <LVButton
-            title={'신청하기'}
+            title={trMsg('MOBILE_000004', '신청하기')}
             onPress={handleSubmit}
             buttonStyle={LVStyles.defaultButton}
           />

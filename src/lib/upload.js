@@ -1,3 +1,4 @@
+import { trMsg } from '@/src/i18n';
 /* *
  * Import Common
  * */
@@ -84,7 +85,7 @@ const upload = async ({
   if (fileSize > 5242880) {
     // 5mb : 5242880b, 4mb : 4194304, 3mb : 3145728b
     const alertMsg =
-      '파일사이즈가 허용 범위를 초과하였습니다.\nThe file size exceeds the allowable range.\n(Less than 5MB available!)';
+      trMsg('MOBILE_000518', '파일사이즈가 허용 범위를 초과하였습니다.\nThe file size exceeds the allowable range.\n(Less than 5MB available!)');
     Util.toastMsg(alertMsg);
     Util.msgBox({
       title: 'Alert',

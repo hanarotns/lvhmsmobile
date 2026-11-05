@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import { Fetch, env } from '@/src/lib';
 import { IndexPath, Select, SelectItem } from '@ui-kitten/components';
 import React, { useCallback, useState } from 'react';
@@ -9,6 +10,7 @@ const envConfig = env();
  * @returns
  */
 const SelectBox = (props) => {
+  useLanguageVersion();
   let {
     value,
     editable,
@@ -104,7 +106,7 @@ const SelectBox = (props) => {
         setTimer(envConfig.SHORT_TIME);
       }}
       value={getValue(selectedIndex, data, value)}
-      placeholder={placeholder || '선택하세요.'}
+      placeholder={placeholder || trMsg('MOBILE_000015', '선택하세요.')}
       selectedIndex={selectedIndex.row > -1 ? selectedIndex : null}
       disabled={disabled}
       onSelect={(index) => {

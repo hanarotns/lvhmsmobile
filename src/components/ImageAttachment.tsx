@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import { Util } from '@/src/lib';
 import * as ImagePicker from 'expo-image-picker';
 import React from 'react';
@@ -30,6 +31,7 @@ export default function ImageAttachment({
   maxCount = 5,
   setFileList,
 }: Props) {
+  useLanguageVersion();
   const onPressPhotoAdd = async () => {
     const result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ['images'],
@@ -51,7 +53,7 @@ export default function ImageAttachment({
     }
 
     if ((pickedFile.fileSize ?? 0) > 5242880) {
-      Util.toastMsg('파일 크기는 5MB 이하여야 합니다.', 'error');
+      Util.toastMsg(trMsg('MOBILE_000022', '파일 크기는 5MB 이하여야 합니다.'), 'error');
       return;
     }
 
@@ -77,7 +79,7 @@ export default function ImageAttachment({
 
   return (
     <View style={styles.container}>
-      <LVButton title='가져오기' onPress={onPressPhotoAdd} />
+      <LVButton title={trMsg('MOBILE_000029', '가져오기')} onPress={onPressPhotoAdd} />
 
       {images.length > 0 && (
         <ScrollView horizontal showsHorizontalScrollIndicator={false}>

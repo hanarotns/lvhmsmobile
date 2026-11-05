@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import React, { useEffect, useRef, useState } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 
@@ -35,6 +36,7 @@ import { SlidersHorizontal } from 'lucide-react-native';
 import * as Action from './Action';
 
 const OVT010101 = () => {
+  useLanguageVersion();
   const isFocused = useIsFocused();
   const movingScreen = useNavigation();
   const loginInfo = useLoginStore((state) => state.loginInfo);
@@ -182,21 +184,21 @@ const OVT010101 = () => {
       >
         <View style={LVStyles.header}>
           <Text style={LVStyles.headerText}>
-            {empInfo?.EMP_NAME_LC}님 시간외 현황입니다.
+            {empInfo?.EMP_NAME_LC}{trMsg('MOBILE_000239', '님 시간외 현황입니다.')}
           </Text>
           <LVMovingDateOfArrow
             selectedDate={selectedDate}
             setSelectedDate={setSelectedDate}
             gap='month'
             content={
-              `${selectedDate.format('YYYY')}년 ${selectedDate.format(
+              trMsg('MOBILE_000072', '{value1}년 {value2}월', { value1: selectedDate.format('YYYY'), value2: selectedDate.format(
                 'MM',
-              )}월` || '-'
+              ) }) || '-'
             }
           />
           <LayoutOfStats stats={stats} />
           <LVButton
-            title='시간외 예정 신청하기'
+            title={trMsg('MOBILE_000041', '시간외 예정 신청하기')}
             onPress={() => {
               movingScreen.navigate('OVT010201');
             }}
@@ -228,7 +230,7 @@ const OVT010101 = () => {
                           movingScreen.navigate('OVT010202', e);
                         } else {
                           Util.toastMsg(
-                            '예정 결재가 완료되어야 신청가능합니다.',
+                            trMsg('MOBILE_000373', '예정 결재가 완료되어야 신청가능합니다.'),
                             'info',
                           );
                         }
@@ -267,23 +269,25 @@ const OVT010101 = () => {
 export default OVT010101;
 
 const LayoutOfStats = (props: any) => {
+  useLanguageVersion();
   const { stats } = props;
   return (
     <View style={{ marginTop: 16, gap: 8 }}>
       <View style={styles.card}>
-        <Text style={styles.cardText}>{`총 연장 `}</Text>
+        <Text style={styles.cardText}>{trMsg('MOBILE_000458', `총 연장 `)}</Text>
         <Text style={styles.cardValueText}>
           {!Util.isEmpty(stats?.TOTAL_HOURS)
             ? Math.floor(stats?.TOTAL_HOURS)
             : `0`}
         </Text>
-        <Text style={styles.cardText}>시간</Text>
+        <Text style={styles.cardText}>{trMsg('MOBILE_000554', '시간')}</Text>
       </View>
     </View>
   );
 };
 
 const DocuPreviewContent = (props: any) => {
+  useLanguageVersion();
   const { elem, onConfReq } = props;
 
   const jobNo = elem?.JOB_NO;
@@ -332,7 +336,7 @@ const DocuPreviewContent = (props: any) => {
         {/* @@ 예/확정 APPR_STATUS 따로 받는 방식으로 수정 */}
         <LVChip
           category='apprStatus'
-          title={`예정 ${elem?.AP_STATUS_NAME}`}
+          title={trMsg('MOBILE_000372', '예정 {value1}', { value1: elem?.AP_STATUS_NAME })}
           code={elem?.AP_STATUS}
         />
         <Text style={[styles.dateTimeText, { color: planColor }]}>
@@ -343,7 +347,7 @@ const DocuPreviewContent = (props: any) => {
         <View style={{ ...LVStyles.row, justifyContent: 'flex-start' }}>
           <LVChip
             category='apprStatus'
-            title={`확정 ${elem?.CONFIRM_P_STATUS_NAME}`}
+            title={trMsg('MOBILE_000479', '확정 {value1}', { value1: elem?.CONFIRM_P_STATUS_NAME })}
             code={elem?.CONFIRM_P_STATUS}
           />
           <Text style={[styles.dateTimeText, { color: confirmColor }]}>
@@ -352,7 +356,7 @@ const DocuPreviewContent = (props: any) => {
         </View>
       ) : (
         <LVButton
-          title='확정신청'
+          title={trMsg('MOBILE_000483', '확정신청')}
           onPress={onConfReq}
           buttonStyle={styles.confReqButton}
           textStyle={styles.confReqButtonText}
@@ -364,17 +368,17 @@ const DocuPreviewContent = (props: any) => {
 
 const allFilter = {
   HQCODE: 'ALL',
-  HQNAME: '전체',
+  get HQNAME() { return trMsg('MOBILE_000560', '전체'); },
 };
 
 let restFilter = [
   {
     HQCODE: 'ND',
-    HQNAME: '예정',
+    get HQNAME() { return trMsg('MOBILE_000582', '예정'); },
   },
   {
     HQCODE: 'NC',
-    HQNAME: '확정',
+    get HQNAME() { return trMsg('MOBILE_000642', '확정'); },
   },
 ];
 const styles = StyleSheet.create({

@@ -1,3 +1,4 @@
+import { useSignInLanguage } from '@/src/i18n/signInLanguage';
 import React, { useEffect, useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
 
@@ -35,6 +36,7 @@ const phoneRegex = /^01[0-9]\d{7,8}$/;
 const pwRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,16}$/;
 
 const SGN030101 = ({ navigation }) => {
+  const { trMsg } = useSignInLanguage();
   const isFocused = useIsFocused();
   const loginInfo = useLoginStore((state) => state.loginInfo);
   const setLoginInfo = useLoginStore((state) => state.setLoginInfo);
@@ -83,9 +85,9 @@ const SGN030101 = ({ navigation }) => {
     if (/\d/.test(value)) score += 1;
     if (/[^A-Za-z0-9]/.test(value)) score += 1;
 
-    if (score <= 2) return '약함';
-    if (score <= 4) return '보통';
-    return '강함';
+    if (score <= 2) return trMsg('MOBILE_000111', '약함');
+    if (score <= 4) return trMsg('MOBILE_000093', '보통');
+    return trMsg('MOBILE_000074', '강함');
   };
 
   const validateField = (
@@ -98,22 +100,22 @@ const SGN030101 = ({ navigation }) => {
     switch (key) {
       case 'id':
         if (!value) {
-          return '아이디를 입력하세요.';
+          return trMsg('MOBILE_000350', '아이디를 입력하세요.');
         }
         return '';
 
       case 'name':
         if (!value.trim()) {
-          return '이름을 입력하세요.';
+          return trMsg('MOBILE_000121', '이름을 입력하세요.');
         }
         return '';
 
       case 'phoneNumber':
         if (!value) {
-          return '휴대폰 번호를 입력하세요.';
+          return trMsg('MOBILE_000024', '휴대폰 번호를 입력하세요.');
         }
         if (!phoneRegex.test(value)) {
-          return '휴대폰 번호 형식이 올바르지 않습니다.';
+          return trMsg('MOBILE_000065', '휴대폰 번호 형식이 올바르지 않습니다.');
         }
         return '';
 
@@ -122,10 +124,10 @@ const SGN030101 = ({ navigation }) => {
           return '';
         }
         if (!value) {
-          return '인증번호를 입력하세요.';
+          return trMsg('MOBILE_000126', '인증번호를 입력하세요.');
         }
         if (value.length !== 6) {
-          return '인증번호 6자리를 입력하세요.';
+          return trMsg('MOBILE_000125', '인증번호 6자리를 입력하세요.');
         }
         return '';
 
@@ -134,10 +136,13 @@ const SGN030101 = ({ navigation }) => {
           return '';
         }
         if (!value) {
-          return '새 비밀번호를 입력하세요.';
+          return trMsg('MOBILE_000315', '새 비밀번호를 입력하세요.');
         }
         if (!pwRegex.test(value)) {
-          return '대/소문자, 숫자, 특수문자를 포함한 8~16자여야 합니다.';
+          return trMsg(
+            'MOBILE_000031',
+            '대/소문자, 숫자, 특수문자를 포함한 8~16자여야 합니다.',
+          );
         }
         return '';
 
@@ -146,10 +151,10 @@ const SGN030101 = ({ navigation }) => {
           return '';
         }
         if (!value) {
-          return '새 비밀번호 확인을 입력하세요.';
+          return trMsg('MOBILE_000311', '새 비밀번호 확인을 입력하세요.');
         }
         if (value !== target.pw) {
-          return '새 비밀번호가 일치하지 않습니다.';
+          return trMsg('MOBILE_000312', '새 비밀번호가 일치하지 않습니다.');
         }
         return '';
 
@@ -243,14 +248,20 @@ const SGN030101 = ({ navigation }) => {
       };
       const result = await Action.sendSMSForCP(payload);
       if (result.TYPE === 1) {
-        Util.toastMsg('인증번호가 발송되었습니다.', 'info');
+        Util.toastMsg(trMsg('MOBILE_000018', '인증번호가 발송되었습니다.'), 'info');
         setIsPhoneAuthRequested(true);
       }
       if (result.TYPE === -1 && result.STATUS === 200) {
-        Alert.alert('알림', `${result.MSG}\n관리자에게 문의하세요.`);
+        Alert.alert(
+          trMsg('MOBILE_000547', '알림'),
+          trMsg('MOBILE_000070', '{value1}\n관리자에게 문의하세요.', {
+            value1: result.MSG,
+          }),
+          [{ text: trMsg('MOBILE_000549', '확인') }],
+        );
       }
     } catch (error) {
-      Util.toastMsg('인증번호 발송 중 오류가 발생했습니다.', 'error');
+      Util.toastMsg(trMsg('MOBILE_000017', '인증번호 발송 중 오류가 발생했습니다.'), 'error');
     }
     setIsPhoneAuthVerified(false);
   };
@@ -264,10 +275,10 @@ const SGN030101 = ({ navigation }) => {
     const result = await Action.checkAuthNumber(payload);
     if (result?.AUTH_YN === 'Y') {
       setIsPhoneAuthVerified(true);
-      Util.toastMsg('인증번호가 확인되었습니다.', 'success');
+      Util.toastMsg(trMsg('MOBILE_000019', '인증번호가 확인되었습니다.'), 'success');
     } else {
       setIsPhoneAuthVerified(false);
-      setPhoneAuthMessage('인증번호를 정확하게 다시 입력해 주세요.');
+      setPhoneAuthMessage(trMsg('MOBILE_000048', '인증번호를 정확하게 다시 입력해 주세요.'));
     }
   };
 
@@ -294,12 +305,12 @@ const SGN030101 = ({ navigation }) => {
     setErrors(nextErrors);
 
     if (!isPhoneAuthVerified) {
-      Util.toastMsg('휴대폰 인증을 완료해주세요.', 'error');
+      Util.toastMsg(trMsg('MOBILE_000154', '휴대폰 인증을 완료해주세요.'), 'error');
       return;
     }
 
     if (Object.values(nextErrors).some(Boolean)) {
-      Util.toastMsg('입력값을 다시 확인해주세요.', 'error');
+      Util.toastMsg(trMsg('MOBILE_000049', '입력값을 다시 확인해주세요.'), 'error');
       return;
     }
 
@@ -318,11 +329,11 @@ const SGN030101 = ({ navigation }) => {
 
       const res = await Action.resetPassword(payload);
       if (res.TYPE === 1) {
-        Util.toastMsg('비밀번호가 재설정되었습니다.', 'info');
+        Util.toastMsg(trMsg('MOBILE_000296', '비밀번호가 재설정되었습니다.'), 'info');
         navigation.goBack();
       }
     } catch (error) {
-      Util.toastMsg('비밀번호 재설정 중 오류가 발생했습니다.', 'error');
+      Util.toastMsg(trMsg('MOBILE_000294', '비밀번호 재설정 중 오류가 발생했습니다.'), 'error');
     } finally {
       setLoading(false);
     }
@@ -342,26 +353,28 @@ const SGN030101 = ({ navigation }) => {
     switch (key) {
       case 'phoneNumber':
         if (isPhoneAuthVerified) {
-          return { text: '휴대폰 인증 완료', type: 'success' };
+          return { text: trMsg('MOBILE_000066', '휴대폰 인증 완료'), type: 'success' };
         }
         if (memberInfo.phoneNumber && phoneRegex.test(memberInfo.phoneNumber)) {
-          return { text: '휴대폰 인증이 필요합니다.', type: 'error' };
+          return { text: trMsg('MOBILE_000067', '휴대폰 인증이 필요합니다.'), type: 'error' };
         }
         return { text: '', type: '' };
 
       case 'authCode':
         if (isPhoneAuthVerified) {
-          return { text: '확인되었습니다.', type: 'success' };
+          return { text: trMsg('MOBILE_000023', '확인되었습니다.'), type: 'success' };
         }
         if (memberInfo.authCode.length === 6) {
-          return { text: '확인 버튼을 눌러주세요.', type: 'success' };
+          return { text: trMsg('MOBILE_000149', '확인 버튼을 눌러주세요.'), type: 'success' };
         }
         return { text: '', type: '' };
 
       case 'pw':
         if (memberInfo.pw && pwRegex.test(memberInfo.pw)) {
           return {
-            text: `비밀번호 강도: ${getPwStrength(memberInfo.pw)}`,
+            text: trMsg('MOBILE_000095', '비밀번호 강도: {value1}', {
+              value1: getPwStrength(memberInfo.pw),
+            }),
             type: 'success',
           };
         }
@@ -369,7 +382,7 @@ const SGN030101 = ({ navigation }) => {
 
       case 'pwChk':
         if (memberInfo.pwChk && memberInfo.pw === memberInfo.pwChk) {
-          return { text: '새 비밀번호가 일치합니다.', type: 'success' };
+          return { text: trMsg('MOBILE_000313', '새 비밀번호가 일치합니다.'), type: 'success' };
         }
         return { text: '', type: '' };
 
@@ -426,15 +439,15 @@ const SGN030101 = ({ navigation }) => {
         >
           <View style={styles.container}>
             <View style={styles.titleBox}>
-              <Text style={styles.title}>비밀번호 찾기</Text>
+              <Text style={styles.title}>{trMsg('MOBILE_000036', '비밀번호 찾기')}</Text>
               <Text style={styles.subTitle}>
-                본인 확인 후 새 비밀번호를 설정해주세요.
+                {trMsg('MOBILE_000287', '본인 확인 후 새 비밀번호를 설정해주세요.')}
               </Text>
             </View>
 
             <View style={styles.sectionBox}>
               <View style={styles.labelRow}>
-                <Text style={styles.label}>아이디</Text>
+                <Text style={styles.label}>{trMsg('MOBILE_000043', '아이디')}</Text>
                 {renderLabelMessage('id')}
               </View>
               <TextField
@@ -448,7 +461,7 @@ const SGN030101 = ({ navigation }) => {
               />
 
               <View style={styles.labelRow}>
-                <Text style={styles.label}>이름</Text>
+                <Text style={styles.label}>{trMsg('MOBILE_000567', '이름')}</Text>
                 {renderLabelMessage('name')}
               </View>
               <TextField
@@ -464,7 +477,7 @@ const SGN030101 = ({ navigation }) => {
               />
 
               <View style={styles.labelRow}>
-                <Text style={styles.label}>휴대폰 번호</Text>
+                <Text style={styles.label}>{trMsg('MOBILE_000064', '휴대폰 번호')}</Text>
                 {renderLabelMessage('phoneNumber')}
               </View>
               <View style={[LVStyles.row, styles.inlineRow]}>
@@ -483,7 +496,11 @@ const SGN030101 = ({ navigation }) => {
                   value={memberInfo.phoneNumber}
                 />
                 <LVButton
-                  title={isPhoneAuthRequested ? '재전송' : '인증요청'}
+                  title={
+                    isPhoneAuthRequested
+                      ? trMsg('MOBILE_000572', '재전송')
+                      : trMsg('MOBILE_000020', '인증요청')
+                  }
                   disabled={!isPhoneFormatValid || isPhoneAuthVerified}
                   onPress={requestPhoneAuthCode}
                   buttonStyle={[
@@ -503,7 +520,7 @@ const SGN030101 = ({ navigation }) => {
               {isPhoneAuthRequested && !isPhoneAuthVerified && (
                 <>
                   <View style={styles.labelRow}>
-                    <Text style={styles.label}>인증번호</Text>
+                    <Text style={styles.label}>{trMsg('MOBILE_000586', '인증번호')}</Text>
                     {renderLabelMessage('authCode')}
                   </View>
 
@@ -511,7 +528,7 @@ const SGN030101 = ({ navigation }) => {
                     <View style={[LVStyles.row, styles.inlineRow]}>
                       <TextField
                         keyboardType='numeric'
-                        placeholder='인증번호 6자리 입력'
+                        placeholder={trMsg('MOBILE_000016', '인증번호 6자리 입력')}
                         maxLength={6}
                         placeholderTextColor='lightgray'
                         style={[styles.textFieldSt, styles.inlineInput]}
@@ -524,7 +541,7 @@ const SGN030101 = ({ navigation }) => {
                         value={memberInfo.authCode}
                       />
                       <LVButton
-                        title='확인'
+                        title={trMsg('MOBILE_000549', '확인')}
                         onPress={
                           memberInfo.authCode.length === 6
                             ? confirmPhoneAuthCode
@@ -557,11 +574,11 @@ const SGN030101 = ({ navigation }) => {
             {isPhoneAuthVerified && (
               <View style={styles.sectionBox}>
                 <View style={styles.labelRow}>
-                  <Text style={styles.label}>새 비밀번호</Text>
+                  <Text style={styles.label}>{trMsg('MOBILE_000100', '새 비밀번호')}</Text>
                   {renderLabelMessage('pw')}
                 </View>
                 <TextField
-                  placeholder='대소문자, 특수문자, 숫자 포함하여 8~16자'
+                  placeholder={trMsg('MOBILE_000003', '대소문자, 특수문자, 숫자 포함하여 8~16자')}
                   maxLength={16}
                   placeholderTextColor='lightgray'
                   style={styles.textFieldSt}
@@ -575,11 +592,11 @@ const SGN030101 = ({ navigation }) => {
                 />
 
                 <View style={styles.labelRow}>
-                  <Text style={styles.label}>새 비밀번호 확인</Text>
+                  <Text style={styles.label}>{trMsg('MOBILE_000101', '새 비밀번호 확인')}</Text>
                   {renderLabelMessage('pwChk')}
                 </View>
                 <TextField
-                  placeholder='새 비밀번호를 다시 입력하세요'
+                  placeholder={trMsg('MOBILE_000314', '새 비밀번호를 다시 입력하세요')}
                   maxLength={16}
                   placeholderTextColor='lightgray'
                   style={styles.textFieldSt}
@@ -593,8 +610,10 @@ const SGN030101 = ({ navigation }) => {
                 />
 
                 <Text style={styles.guideText}>
-                  비밀번호는 대문자, 소문자, 숫자, 특수문자를 포함한 8~16자로
-                  입력해주세요.
+                  {trMsg(
+                    'MOBILE_000297',
+                    '비밀번호는 대문자, 소문자, 숫자, 특수문자를 포함한 8~16자로 입력해주세요.',
+                  )}
                 </Text>
               </View>
             )}
@@ -603,7 +622,7 @@ const SGN030101 = ({ navigation }) => {
 
         <View style={[LVStyles.bottomButtonView]}>
           <LVButton
-            title='비밀번호 재설정'
+            title={trMsg('MOBILE_000293', '비밀번호 재설정')}
             disabled={!isResetEnabled}
             onPress={handleResetPassword}
             buttonStyle={styles.submitButton}
@@ -672,6 +691,7 @@ const styles = StyleSheet.create({
   label: {
     color: '#373747',
     fontSize: 16,
+    flexShrink: 1,
   },
   labelMessageText: {
     fontSize: 12,

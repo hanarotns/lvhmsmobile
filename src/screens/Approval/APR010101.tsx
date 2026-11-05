@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import React, { useEffect, useRef, useState } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 
@@ -37,6 +38,7 @@ dayjs.locale('ko');
 const PAGE_SIZE = 100;
 
 const APR010101 = () => {
+  useLanguageVersion();
   const isFocused = useIsFocused();
   const movingScreen = useNavigation();
   const loginInfo = useLoginStore((state) => state.loginInfo);
@@ -262,7 +264,7 @@ const APR010101 = () => {
       >
         <View style={LVStyles.header}>
           <Text style={LVStyles.headerText}>
-            {empInfo?.EMP_NAME_LC}님 결재 현황입니다.
+            {empInfo?.EMP_NAME_LC}{trMsg('MOBILE_000238', '님 결재 현황입니다.')}
           </Text>
           <LayoutOfStats
             stats={stats}
@@ -299,7 +301,7 @@ const APR010101 = () => {
               ))}
               {loadingMore && (
                 <View style={styles.loadingMoreView}>
-                  <Text style={styles.loadingMoreText}>불러오는 중...</Text>
+                  <Text style={styles.loadingMoreText}>{trMsg('MOBILE_000289', '불러오는 중...')}</Text>
                 </View>
               )}
             </View>
@@ -332,12 +334,13 @@ const APR010101 = () => {
 export default APR010101;
 
 const LayoutOfStats = (props: any) => {
+  useLanguageVersion();
   const { stats, toggleCard, selectedCards } = props;
   return (
     <View style={{ ...LVStyles.row, gap: 8 }}>
       <LVCard
         category='stat'
-        label={'완료 문서'}
+        label={trMsg('MOBILE_000379', '완료 문서')}
         onPress={() => toggleCard('complete')}
         value={stats?.COMPLETE_APPR_CNT}
         cardStyle={{
@@ -350,7 +353,7 @@ const LayoutOfStats = (props: any) => {
       />
       <LVCard
         category='stat'
-        label={'결재할 문서'}
+        label={trMsg('MOBILE_000201', '결재할 문서')}
         onPress={() => toggleCard('pending')}
         value={stats?.PENDING_APPR_CNT}
         cardStyle={{
@@ -363,7 +366,7 @@ const LayoutOfStats = (props: any) => {
       />
       <LVCard
         category='stat'
-        label={'진행 문서'}
+        label={trMsg('MOBILE_000452', '진행 문서')}
         onPress={() => toggleCard('progress')}
         value={stats?.PROGRESS_APPR_CNT}
         cardStyle={{
@@ -379,6 +382,7 @@ const LayoutOfStats = (props: any) => {
 };
 
 const DocuPreviewContent = (props: any) => {
+  useLanguageVersion();
   const { elem } = props;
   return (
     <>
@@ -412,8 +416,8 @@ const DocuPreviewContent = (props: any) => {
           <Text style={styles.flagText}>
             {elem?.VA_TYPE &&
               (['OD', 'OM', 'OA', 'VO', 'VOM', 'VOD'].includes(elem?.VA_TYPE)
-                ? '공가'
-                : '연차')}
+                ? trMsg('MOBILE_000548', '공가')
+                : trMsg('MOBILE_000646', '연차'))}
           </Text>
           <Text numberOfLines={1} ellipsizeMode='tail' style={styles.labelText}>
             {elem?.REASON}
@@ -435,7 +439,7 @@ const sortedArr = ['VA', 'ND', 'NC', 'VS', 'CT'];
 
 const allFilter = {
   HQCODE: 'ALL',
-  HQNAME: '전체',
+  get HQNAME() { return trMsg('MOBILE_000560', '전체'); },
 };
 
 const styles = StyleSheet.create({

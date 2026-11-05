@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import { LVButton, LVColors, LVStyles } from '@/src/components';
 import { Util } from '@/src/lib';
 import React from 'react';
@@ -11,7 +12,7 @@ function formatDate(value: string | number | null | undefined) {
   const month = Number(str.slice(4, 6));
   const day = Number(str.slice(6, 8));
 
-  return `${year}년 ${month}월 ${day}일`;
+  return trMsg('MOBILE_000513', '{value1}년 {value2}월 {value3}일', { value1: year, value2: month, value3: day });
 }
 
 function formatYearMonth(value: string | number | null | undefined) {
@@ -25,6 +26,7 @@ function formatYearMonth(value: string | number | null | undefined) {
 }
 
 const LaborNoticeScreen = ({ type, data = {}, onConfirm }) => {
+  useLanguageVersion();
   return (
     <View style={styles.container}>
       <View style={styles.subContainer}>
@@ -40,7 +42,7 @@ const LaborNoticeScreen = ({ type, data = {}, onConfirm }) => {
       </View>
       <View style={LVStyles.bottomButtonView}>
         <LVButton
-          title={'확인'}
+          title={trMsg('MOBILE_000549', '확인')}
           onPress={onConfirm}
           buttonStyle={LVStyles.defaultButton}
         />
@@ -53,19 +55,20 @@ const LaborNoticeScreen = ({ type, data = {}, onConfirm }) => {
  * 연차 촉진 1차 / 1차 재알림
  */
 const AnnualLeaveNotice = ({ data }) => {
+  useLanguageVersion();
   return (
     <View style={styles.noticeBox}>
-      <Text style={styles.title}>미사용 연차휴가 사용시기 지정 촉구서</Text>
+      <Text style={styles.title}>{trMsg('MOBILE_000264', '미사용 연차휴가 사용시기 지정 촉구서')}</Text>
       <Text style={styles.subTitle}>
-        (1차 사용촉진{data?.LABORREFUSAL_GUBUN === '1R' ? ` 재알림` : ''})
+        {trMsg('MOBILE_000159', '(1차 사용촉진')}{data?.LABORREFUSAL_GUBUN === '1R' ? trMsg('MOBILE_000157', ` 재알림`) : ''})
       </Text>
 
-      <Text style={styles.subTitle}>[ 관련 : 근로기준법 제 61조 ]</Text>
+      <Text style={styles.subTitle}>{trMsg('MOBILE_000069', '[ 관련 : 근로기준법 제 61조 ]')}</Text>
 
       <View style={styles.table}>
         <View style={styles.row}>
           <View style={{ width: '30%' }}>
-            <Cell label text='성명/사번' />
+            <Cell label text={trMsg('MOBILE_000323', '성명/사번')} />
           </View>
           <View style={{ width: '70%' }}>
             <Cell text={`${data?.EMP_NAME} / ${data?.EMP_ID}`} />
@@ -73,7 +76,7 @@ const AnnualLeaveNotice = ({ data }) => {
         </View>
         <View style={styles.row}>
           <View style={{ width: '30%' }}>
-            <Cell label text='소속/직위' />
+            <Cell label text={trMsg('MOBILE_000330', '소속/직위')} />
           </View>
           <View style={{ width: '70%' }}>
             <Cell text={`${data?.DEPT_NAME} / ${data?.POSITION_NAME}`} />
@@ -81,7 +84,7 @@ const AnnualLeaveNotice = ({ data }) => {
         </View>
         <View style={styles.row}>
           <View style={{ width: '30%' }}>
-            <Cell label text='입사일' />
+            <Cell label text={trMsg('MOBILE_000587', '입사일')} />
           </View>
           <View style={{ width: '70%' }}>
             <Cell text={Util.convertDateTime(data?.ENTER_DATE)} />
@@ -91,22 +94,22 @@ const AnnualLeaveNotice = ({ data }) => {
 
       <View style={styles.table}>
         <View style={styles.row}>
-          <Cell label text='구분' flex={0.2} />
+          <Cell label text={trMsg('MOBILE_000559', '구분')} flex={0.2} />
           <Cell
             label
-            text={`적용 일수\n(${formatYearMonth(data?.APPLY_S_DATE)} 기준)`}
+            text={trMsg('MOBILE_000426', '적용 일수\n({value1} 기준)', { value1: formatYearMonth(data?.APPLY_S_DATE) })}
             flex={1}
           />
           <Cell
             label
-            text={`사용연차\n(${formatYearMonth(data?.FIRST_S_DATE)} 기준)`}
+            text={trMsg('MOBILE_000304', '사용연차\n({value1} 기준)', { value1: formatYearMonth(data?.FIRST_S_DATE) })}
             flex={1}
           />
-          <Cell label text={'미사용연차\n(연차촉진 대상)'} flex={1} />
+          <Cell label text={trMsg('MOBILE_000266', '미사용연차\n(연차촉진 대상)')} flex={1} />
         </View>
 
         <View style={styles.row}>
-          <Cell text='수량' flex={0.2} />
+          <Cell text={trMsg('MOBILE_000609', '수량')} flex={0.2} />
           <Cell text={data?.VC_QTY} flex={1} />
           <Cell text={data?.USE_QTY} flex={1} />
           <Cell text={data?.REM_VC_QTY} flex={1} strongBorder />
@@ -116,37 +119,33 @@ const AnnualLeaveNotice = ({ data }) => {
       <View style={styles.paragraphBox}>
         <Text style={styles.boldText}>
           {formatDate(data?.FIRST_S_DATE)} ~{' '}
-          {formatDate(data?.PROMO_BASE_E_DATE)} 사용 가능한 연차 유급 휴가일수는{' '}
-          {data?.REM_VC_QTY}일 임을 알려드립니다.
+          {formatDate(data?.PROMO_BASE_E_DATE)} {trMsg('MOBILE_000302', '사용 가능한 연차 유급 휴가일수는')}{' '}
+          {data?.REM_VC_QTY}{trMsg('MOBILE_000128', '일 임을 알려드립니다.')}
         </Text>
 
         <Text style={styles.paragraph}>
-          근로기준법 제61조에 의거,{' '}
+          {trMsg('MOBILE_000214', '근로기준법 제61조에 의거,')}{' '}
           <Text style={styles.boldText}>
             {data?.LABORREFUSAL_GUBUN === '1R'
               ? formatDate(data?.FIRST_RE_E_DATE)
               : formatDate(data?.FIRST_E_DATE)}
           </Text>{' '}
-          까지 미사용 연차휴가의 사용계획을 본 App을 통해 등록하실 것을 촉구하는
-          바입니다.
+          {trMsg('MOBILE_000231', '까지 미사용 연차휴가의 사용계획을 본 App을 통해 등록하실 것을 촉구하는 바입니다.')}
         </Text>
 
         <Text style={styles.paragraph}>
-          동 기한 내에 <Text style={styles.boldText}>연차사용계획</Text> 등록이
-          안 되었을 경우 관련 법규에 의해 추후 회사가 임의 지정할 예정이며,
-          그럼에도 불구하고 사용하지 아니한 연차휴가는 향후 연차촉진대상이 됨을
-          알려드리오니 유념하시기 바랍니다.
+          {trMsg('MOBILE_000247', '동 기한 내에')} <Text style={styles.boldText}>{trMsg('MOBILE_000364', '연차사용계획')}</Text> {trMsg('MOBILE_000251', '등록이 안 되었을 경우 관련 법규에 의해 추후 회사가 임의 지정할 예정이며, 그럼에도 불구하고 사용하지 아니한 연차휴가는 향후 연차촉진대상이 됨을 알려드리오니 유념하시기 바랍니다.')}
         </Text>
         {!!data?.CONT_AL_CNT && (
           <Text style={{ color: LVColors.warning }}>
-            {`※ 적용일수는 법정 및 약정연차를 포함.`}
+            {trMsg('MOBILE_000175', `※ 적용일수는 법정 및 약정연차를 포함.`)}
           </Text>
         )}
       </View>
 
       <View style={styles.signBox}>
         <Text style={styles.signText}>{formatDate(data?.FIRST_S_DATE)}</Text>
-        <Text style={styles.signText}>{data?.COMPANY_NAME}(직인생략)</Text>
+        <Text style={styles.signText}>{data?.COMPANY_NAME}{trMsg('MOBILE_000026', '(직인생략)')}</Text>
       </View>
     </View>
   );
@@ -176,17 +175,18 @@ const Cell = (props) => {
  * 연차 촉진 2차
  */
 const AnnualLeaveNotice2 = ({ data }) => {
+  useLanguageVersion();
   return (
     <View style={styles.document}>
       <View style={styles.titleContainer}>
-        <Text style={styles.title}>미사용 연차휴가 사용시기 지정 통보서</Text>
+        <Text style={styles.title}>{trMsg('MOBILE_000265', '미사용 연차휴가 사용시기 지정 통보서')}</Text>
 
-        <Text style={styles.subTitle}>(2차 사용촉진)</Text>
+        <Text style={styles.subTitle}>{trMsg('MOBILE_000160', '(2차 사용촉진)')}</Text>
       </View>
 
       <View style={styles.employeeInfo}>
         <View style={styles.employeeRow}>
-          <Text style={styles.employeeLabel}>성명/사번:</Text>
+          <Text style={styles.employeeLabel}>{trMsg('MOBILE_000324', '성명/사번:')}</Text>
 
           <Text style={styles.employeeValue}>
             {data?.EMP_NAME} / {data?.EMP_ID}
@@ -194,7 +194,7 @@ const AnnualLeaveNotice2 = ({ data }) => {
         </View>
 
         <View style={styles.employeeRow}>
-          <Text style={styles.employeeLabel}>소속/직위:</Text>
+          <Text style={styles.employeeLabel}>{trMsg('MOBILE_000331', '소속/직위:')}</Text>
 
           <Text style={styles.employeeValue}>
             {data?.DEPT_NAME} / {data?.POSITION_NAME}
@@ -202,7 +202,7 @@ const AnnualLeaveNotice2 = ({ data }) => {
         </View>
 
         <View style={styles.employeeRow}>
-          <Text style={styles.employeeLabel}>입사일:</Text>
+          <Text style={styles.employeeLabel}>{trMsg('MOBILE_000415', '입사일:')}</Text>
 
           <Text style={styles.employeeValue}>
             {Util.convertDateTime(data?.ENTER_DATE)}
@@ -211,55 +211,51 @@ const AnnualLeaveNotice2 = ({ data }) => {
       </View>
 
       <Text style={styles.description}>
-        회사는 근로기준법 제61조에 따라 귀하의 미사용 연차유급휴가 사용을
-        촉진하기 위하여, 아래와 같이 연차유급휴가 사용시기를 지정하여
-        통보합니다.
+        {trMsg('MOBILE_000485', '회사는 근로기준법 제61조에 따라 귀하의 미사용 연차유급휴가 사용을 촉진하기 위하여, 아래와 같이 연차유급휴가 사용시기를 지정하여 통보합니다.')}
       </Text>
 
-      <SectionTitle number='1' title='대상 연차 내역' />
+      <SectionTitle number='1' title={trMsg('MOBILE_000246', '대상 연차 내역')} />
 
       <View style={styles.detailContainer}>
         <DetailRow
-          label='연차 발생 대상기간'
+          label={trMsg('MOBILE_000363', '연차 발생 대상기간')}
           value={`${Util.convertDateTime(data?.APPLY_S_DATE)} ~ ${Util.convertDateTime(data?.APPLY_E_DATE)}`}
         />
 
         <DetailRow
-          label='1차 촉구일'
+          label={trMsg('MOBILE_000183', '1차 촉구일')}
           value={Util.convertDateTime(data?.FIRST_S_DATE)}
         />
 
         <DetailRow
-          label='1차 촉구에 따른 사용계획 회신기한'
+          label={trMsg('MOBILE_000182', '1차 촉구에 따른 사용계획 회신기한')}
           value={Util.convertDateTime(data?.FIRST_E_DATE)}
         />
 
         <DetailRow
-          label='미사용 연차 일수'
-          value={`총 ${data?.REM_VC_QTY}일`}
+          label={trMsg('MOBILE_000261', '미사용 연차 일수')}
+          value={trMsg('MOBILE_000457', '총 {value1}일', { value1: data?.REM_VC_QTY })}
         />
       </View>
 
-      <SectionTitle number='2' title='사용시기 지정 내용' />
+      <SectionTitle number='2' title={trMsg('MOBILE_000303', '사용시기 지정 내용')} />
 
       <Text style={styles.description}>
-        귀하가 1차 연차사용 촉구를 받은 날부터 10일 이내에 미사용 연차휴가의
-        전부 또는 일부의 사용시기를 통보하지 아니하였으므로, 회사는 아래와 같이
-        미사용 연차휴가의 사용시기를 지정하여 통보합니다.
+        {trMsg('MOBILE_000212', '귀하가 1차 연차사용 촉구를 받은 날부터 10일 이내에 미사용 연차휴가의 전부 또는 일부의 사용시기를 통보하지 아니하였으므로, 회사는 아래와 같이 미사용 연차휴가의 사용시기를 지정하여 통보합니다.')}
       </Text>
 
       <View style={styles.table}>
         <View style={[styles.tableRow, styles.tableHeader]}>
           <View style={[styles.tableCell, styles.sequenceCell]}>
-            <Text style={styles.tableHeaderText}>연번</Text>
+            <Text style={styles.tableHeaderText}>{trMsg('MOBILE_000359', '연번')}</Text>
           </View>
 
           <View style={[styles.tableCell, styles.dateCell]}>
-            <Text style={styles.tableHeaderText}>지정 휴가일</Text>
+            <Text style={styles.tableHeaderText}>{trMsg('MOBILE_000450', '지정 휴가일')}</Text>
           </View>
 
           <View style={[styles.tableCell, styles.daysCell]}>
-            <Text style={styles.tableHeaderText}>일수</Text>
+            <Text style={styles.tableHeaderText}>{trMsg('MOBILE_000620', '일수')}</Text>
           </View>
         </View>
 
@@ -276,31 +272,29 @@ const AnnualLeaveNotice2 = ({ data }) => {
             </View>
 
             <View style={[styles.tableCell, styles.daysCell]}>
-              <Text style={styles.tableText}>{schedule.VC_QTY}일</Text>
+              <Text style={styles.tableText}>{trMsg('MOBILE_000171', '{value1}일', { value1: schedule.VC_QTY })}</Text>
             </View>
           </View>
         ))}
       </View>
 
       <View style={styles.totalContainer}>
-        <Text style={styles.totalText}>합계: {data?.REM_VC_QTY}일</Text>
+        <Text style={styles.totalText}>{trMsg('MOBILE_000473', '합계:')} {data?.REM_VC_QTY}{trMsg('MOBILE_000008', '일')}</Text>
       </View>
       {!!data?.CONT_AL_CNT && (
         <Text style={{ color: LVColors.warning }}>
-          {`※ 해당연차는 법정 및 약정연차를 포함.`}
+          {trMsg('MOBILE_000179', `※ 해당연차는 법정 및 약정연차를 포함.`)}
         </Text>
       )}
 
       <View style={styles.noticeContainer}>
         <Text style={styles.noticeText}>
-          ※ 지정된 사용일에는 실제로 휴가를 사용하시기 바랍니다. 업무상 사정
-          등으로 지정일 변경이 필요한 경우에는 회사 규정에 따라 사전에 변경을
-          신청해 주십시오.
+          {trMsg('MOBILE_000177', '※ 지정된 사용일에는 실제로 휴가를 사용하시기 바랍니다. 업무상 사정 등으로 지정일 변경이 필요한 경우에는 회사 규정에 따라 사전에 변경을 신청해 주십시오.')}
         </Text>
       </View>
       <View style={styles.signBox}>
         <Text style={styles.signText}>{formatDate(data?.SECOND_S_DATE)}</Text>
-        <Text style={styles.signText}>{data?.COMPANY_NAME}(직인생략)</Text>
+        <Text style={styles.signText}>{data?.COMPANY_NAME}{trMsg('MOBILE_000026', '(직인생략)')}</Text>
       </View>
     </View>
   );

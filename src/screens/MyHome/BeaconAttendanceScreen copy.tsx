@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, StyleSheet, View } from 'react-native';
 
@@ -30,13 +31,13 @@ const TONE_BY_STATUS: Record<BeaconScanStatus, Tone> = {
 };
 
 const STATUS_TITLE: Record<BeaconScanStatus, string> = {
-  idle: '비콘을 찾는 중이에요',
-  'requesting-permission': '비콘을 찾는 중이에요',
-  scanning: '비콘을 찾는 중이에요',
-  detected: '출입 게이트가 감지됐어요',
-  'permission-denied': '블루투스 권한이 필요해요',
-  'bluetooth-off': '블루투스가 꺼져 있어요',
-  error: '비콘 스캔에 문제가 발생했어요',
+  get idle() { return trMsg('MOBILE_000514', '비콘을 찾는 중이에요'); },
+  get 'requesting-permission'() { return trMsg('MOBILE_000514', '비콘을 찾는 중이에요'); },
+  get scanning() { return trMsg('MOBILE_000514', '비콘을 찾는 중이에요'); },
+  get detected() { return trMsg('MOBILE_000539', '출입 게이트가 감지됐어요'); },
+  get 'permission-denied'() { return trMsg('MOBILE_000525', '블루투스 권한이 필요해요'); },
+  get 'bluetooth-off'() { return trMsg('MOBILE_000526', '블루투스가 꺼져 있어요'); },
+  get error() { return trMsg('MOBILE_000529', '비콘 스캔에 문제가 발생했어요'); },
 };
 
 const TONE_COLOR: Record<Tone, { ring: string; fill: string; icon: string }> = {
@@ -70,6 +71,7 @@ const RING_INNER = 116;
 const LAST_RECORD_COLOR = '#16B364';
 
 const BeaconAttendanceScreen = ({ empInfo }: BeaconAttendanceScreenProps) => {
+  useLanguageVersion();
   const isFocused = useIsFocused();
   const { status, startScan, stopScan } = useBeaconScanner();
   const [currentTime, setCurrentTime] = useState(dayjs());
@@ -101,7 +103,7 @@ const BeaconAttendanceScreen = ({ empInfo }: BeaconAttendanceScreenProps) => {
       <View style={styles.card}>
         <View style={styles.cardTitle}>
           <Text style={{ fontSize: 20, fontWeight: '700', color: '#FFF' }}>
-            전자 출입증
+            {trMsg('MOBILE_000133', '전자 출입증')}
           </Text>
         </View>
 
@@ -143,7 +145,7 @@ const BeaconAttendanceScreen = ({ empInfo }: BeaconAttendanceScreenProps) => {
         {/* 출입하기: 이번 차수는 순수 시각 상태만 표시하고 실제 출입 기록 동작은 없다. */}
         <LVButton
           disabled={!isDetected}
-          title={'출입하기'}
+          title={trMsg('MOBILE_000146', '출입하기')}
           onPress={() => {}}
           buttonStyle={{ width: '85%' }}
         />
@@ -157,8 +159,8 @@ const BeaconAttendanceScreen = ({ empInfo }: BeaconAttendanceScreenProps) => {
 
         <View style={styles.lastRecordContent}>
           <View style={styles.lastRecordInfo}>
-            <Text style={styles.lastRecordLabel}>최근 출입</Text>
-            <Text style={styles.lastRecordCenter}>{`통물1센터`}</Text>
+            <Text style={styles.lastRecordLabel}>{trMsg('MOBILE_000144', '최근 출입')}</Text>
+            <Text style={styles.lastRecordCenter}>{trMsg('MOBILE_000464', `통물1센터`)}</Text>
           </View>
           <View style={styles.lastRecordInfo}>
             <Text style={styles.lastRecordDate}>{`2026-09-01 12:34:56`}</Text>

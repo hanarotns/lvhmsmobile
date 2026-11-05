@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import React, { useEffect, useState } from 'react';
 import {
   Image,
@@ -27,21 +28,22 @@ import { IndexPath, Select, SelectItem } from '@ui-kitten/components';
 import * as Action from './Action';
 
 const WRK010101 = () => {
+  useLanguageVersion();
   const isFocused = useIsFocused();
   const movingScreen = useNavigation();
 
   const [loading, setLoading] = useState(true);
 
   const [statusList, setStatusList] = useState([
-    { code: 'ALL', name: '전체' },
-    { code: 'R', name: '대기' },
-    { code: 'Y', name: '승인' },
-    { code: 'N', name: '반려' },
+    { code: 'ALL', name: trMsg('MOBILE_000560', '전체') },
+    { code: 'R', name: trMsg('MOBILE_000597', '대기') },
+    { code: 'Y', name: trMsg('MOBILE_000611', '승인') },
+    { code: 'N', name: trMsg('MOBILE_000551', '반려') },
   ]);
   const [selectedStatusIndex, setSelectedStatusIndex] = useState(
     new IndexPath(0),
   );
-  const [selectedStatus, setSelectedStatus] = useState('전체');
+  const [selectedStatus, setSelectedStatus] = useState(trMsg('MOBILE_000560', '전체'));
   const [isSearched, setIsSearched] = useState(false);
   const [applyList, setApplyList] = useState([]);
 
@@ -98,9 +100,9 @@ const WRK010101 = () => {
   const renderDesc = () => {
     return (
       <View style={styles.headerCard}>
-        <Text style={styles.headerTitle}>근무현황</Text>
+        <Text style={styles.headerTitle}>{trMsg('MOBILE_000084', '근무현황')}</Text>
         <Text style={styles.headerDesc}>
-          근무 중인 사업장과 지원 상태를 확인할 수 있습니다.
+          {trMsg('MOBILE_000215', '근무 중인 사업장과 지원 상태를 확인할 수 있습니다.')}
         </Text>
         {renderConditionRow()}
       </View>
@@ -112,7 +114,7 @@ const WRK010101 = () => {
       <View style={styles.conditionWrap}>
         <View style={styles.conditionRow}>
           <View style={styles.inlineFieldRow}>
-            <Text style={styles.inlineLabel}>상태</Text>
+            <Text style={styles.inlineLabel}>{trMsg('MOBILE_000608', '상태')}</Text>
 
             <View style={styles.selectWrap}>
               <Select
@@ -120,7 +122,7 @@ const WRK010101 = () => {
                 value={selectedStatus}
                 onSelect={onSelectStatus}
                 style={styles.select}
-                placeholder='상태 선택'
+                placeholder={trMsg('MOBILE_000310', '상태 선택')}
               >
                 {statusList.map((item) => (
                   <SelectItem key={item.code} title={item.name} />
@@ -155,13 +157,13 @@ const WRK010101 = () => {
         </View>
         <View style={styles.infoRow}>
           <View style={styles.infoCol}>
-            <Text style={styles.infoLabel}>근무희망일</Text>
+            <Text style={styles.infoLabel}>{trMsg('MOBILE_000085', '근무희망일')}</Text>
             <Text style={styles.infoValueText}>
               {Util.convertDateTime(p?.PREF_START_DATE)}
             </Text>
           </View>
           <View style={styles.infoCol}>
-            <Text style={styles.infoLabel}>근무시작가능일</Text>
+            <Text style={styles.infoLabel}>{trMsg('MOBILE_000083', '근무시작가능일')}</Text>
             <Text style={styles.infoValueText}>
               {Util.convertDateTime(p?.AVAILABLE_START_DATE)}
             </Text>
@@ -169,7 +171,7 @@ const WRK010101 = () => {
         </View>
         <View style={styles.infoRow}>
           <View style={styles.infoCol}>
-            <Text style={styles.infoLabel}>메모</Text>
+            <Text style={styles.infoLabel}>{trMsg('MOBILE_000257', '메모')}</Text>
             <Text style={styles.infoValueText}>{p?.MEMO}</Text>
           </View>
         </View>
@@ -177,14 +179,14 @@ const WRK010101 = () => {
           style={{ flex: 1, flexDirection: 'row', justifyContent: 'flex-end' }}
         >
           <LVButton
-            title='수정하기'
+            title={trMsg('MOBILE_000335', '수정하기')}
             onPress={onPressEdit}
             buttonStyle={styles.button}
             textStyle={{ color: '#27A7FF' }}
           />
           <View style={{ width: 12 }} />
           <LVButton
-            title='삭제하기'
+            title={trMsg('MOBILE_000309', '삭제하기')}
             onPress={onPressDelete}
             buttonStyle={[styles.button, { borderColor: 'gray' }]}
             textStyle={{ color: 'gray' }}
@@ -204,7 +206,7 @@ const WRK010101 = () => {
           {renderHeader()}
           <View style={{ height: 20 }} />
           {renderDesc()}
-          <Text style={styles.blockTitle}>지원내역</Text>
+          <Text style={styles.blockTitle}>{trMsg('MOBILE_000448', '지원내역')}</Text>
           {isSearched && !Util.isEmpty(applyList) ? (
             <View style={{ flex: 1 }}>
               {applyList?.map((e, i) => renderApplyForm(e, i))}
@@ -217,7 +219,7 @@ const WRK010101 = () => {
         </ScrollView>
         <View style={LVStyles.bottomButtonView}>
           <LVButton
-            title='입사지원으로 이동'
+            title={trMsg('MOBILE_000417', '입사지원으로 이동')}
             onPress={onPressApply}
             buttonStyle={styles.fullApplyButton}
             textStyle={styles.fullApplyButtonText}

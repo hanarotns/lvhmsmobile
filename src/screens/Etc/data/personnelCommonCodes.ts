@@ -1,3 +1,4 @@
+import { trMsg } from '@/src/i18n';
 import * as COMAction from '../../Common/Action';
 import type { Option } from './personnelFields';
 
@@ -23,8 +24,8 @@ export const personnelCommonCodes = {
   yesNo: {
     source: 'static',
     options: [
-      { HQCODE: 'Y', HQNAME: '예' },
-      { HQCODE: 'N', HQNAME: '아니오' },
+      { HQCODE: 'Y', get HQNAME() { return trMsg('MOBILE_000006', '예'); } },
+      { HQCODE: 'N', get HQNAME() { return trMsg('MOBILE_000005', '아니오'); } },
     ],
   },
   military: {
@@ -40,8 +41,8 @@ export const personnelCommonCodes = {
   graduateType: {
     source: 'static',
     options: [
-      { HQCODE: 'Y', HQNAME: '예' },
-      { HQCODE: 'N', HQNAME: '아니오' },
+      { HQCODE: 'Y', get HQNAME() { return trMsg('MOBILE_000006', '예'); } },
+      { HQCODE: 'N', get HQNAME() { return trMsg('MOBILE_000005', '아니오'); } },
     ],
   },
   certificateGroup: {
@@ -87,7 +88,7 @@ export async function loadPersonnelCommonCode(
 ): Promise<Option[]> {
   const config: CommonCodeConfig | null = personnelCommonCodes[key];
   if (!config) {
-    throw new Error('현재 선택 목록을 사용할 수 없습니다.');
+    throw new Error(trMsg('MOBILE_000519', '현재 선택 목록을 사용할 수 없습니다.'));
   }
   if (config.source === 'static') return config.options;
   const result = await COMAction.getCode('code', config.codeId, config.params);
@@ -100,7 +101,7 @@ export async function loadPersonnelCommonCode(
         typeof item.HQNAME === 'string',
     )
   ) {
-    throw new Error('목록을 불러오지 못했습니다. 다시 시도해주세요.');
+    throw new Error(trMsg('MOBILE_000516', '목록을 불러오지 못했습니다. 다시 시도해주세요.'));
   }
   return result;
 }

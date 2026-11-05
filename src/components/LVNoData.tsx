@@ -1,10 +1,12 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import * as icon from '@/src/assets/images';
 import Text from '@/src/components/CustomText';
 import React from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 
 const LVNoData = (props: any) => {
-  const { data, mainColor, style, reqApproval } = props;
+  useLanguageVersion();
+  const { data, mainColor, style, reqApproval, message = trMsg('MOBILE_000598', '데이터가 없습니다.') } = props;
   return (
     <View
       style={{
@@ -23,7 +25,7 @@ const LVNoData = (props: any) => {
           color: '#6A727B',
         }}
       >
-        데이터가 없습니다.
+        {message}
       </Text>
     </View>
   );

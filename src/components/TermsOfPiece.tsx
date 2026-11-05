@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import Text from '@/src/components/CustomText';
 import { Divider } from '@ui-kitten/components';
 import React from 'react';
@@ -5,7 +6,15 @@ import { TouchableOpacity, View } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import termContent from './termContent';
 
-const TermsPiece = ({ category, onConfirm }) => {
+const TermsPiece = ({
+  category,
+  onConfirm,
+  english = false,
+  title = '',
+  confirmLabel = trMsg('MOBILE_000549', '확인'),
+}) => {
+  useLanguageVersion();
+  const engMode = english ? 'Y' : 'N';
   return (
     <View
       style={{
@@ -41,15 +50,15 @@ const TermsPiece = ({ category, onConfirm }) => {
               fontWeight: '800',
             }}
           >
-            {category === 'UT' && <Text>이용약관</Text>}
-            {category === 'PT' && <Text>개인정보이용</Text>}
-            {category === 'LT' && <Text>위치기반서비스이용 동의</Text>}
+            {category === 'UT' && <Text>{title || trMsg('MOBILE_000123', '이용약관')}</Text>}
+            {category === 'PT' && <Text>{title || trMsg('MOBILE_000079', '개인정보이용')}</Text>}
+            {category === 'LT' && <Text>{title || trMsg('MOBILE_000120', '위치기반서비스이용 동의')}</Text>}
           </Text>
 
           <Divider style={{ backgroundColor: 'gray' }} />
-          {category === 'UT' && <Text>{termContent('UT', 'N')}</Text>}
-          {category === 'PT' && <Text>{termContent('PT', 'N')}</Text>}
-          {category === 'LT' && <Text>{termContent('LT', 'N')}</Text>}
+          {category === 'UT' && <Text>{termContent('UT', engMode)}</Text>}
+          {category === 'PT' && <Text>{termContent('PT', engMode)}</Text>}
+          {category === 'LT' && <Text>{termContent('LT', engMode)}</Text>}
         </ScrollView>
         <TouchableOpacity
           style={{
@@ -71,7 +80,7 @@ const TermsPiece = ({ category, onConfirm }) => {
               fontWeight: '700',
             }}
           >
-            확인
+            {confirmLabel}
           </Text>
         </TouchableOpacity>
       </View>

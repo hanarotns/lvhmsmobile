@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import React, { useEffect, useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
 
@@ -27,6 +28,7 @@ type TouchedFields = Partial<Record<keyof MemberInfo, boolean>>;
 const phoneRegex = /^01[0-9]\d{7,8}$/;
 
 const AuthScreen = (props) => {
+  useLanguageVersion();
   const { setUserCp } = props;
 
   const isFocused = useIsFocused();
@@ -69,10 +71,10 @@ const AuthScreen = (props) => {
     switch (key) {
       case 'phoneNumber':
         if (!value) {
-          return '휴대폰 번호를 입력하세요.';
+          return trMsg('MOBILE_000024', '휴대폰 번호를 입력하세요.');
         }
         if (!phoneRegex.test(value)) {
-          return '휴대폰 번호 형식이 올바르지 않습니다.';
+          return trMsg('MOBILE_000065', '휴대폰 번호 형식이 올바르지 않습니다.');
         }
         return '';
 
@@ -81,10 +83,10 @@ const AuthScreen = (props) => {
           return '';
         }
         if (!value) {
-          return '인증번호를 입력하세요.';
+          return trMsg('MOBILE_000126', '인증번호를 입력하세요.');
         }
         if (value.length !== 6) {
-          return '인증번호 6자리를 입력하세요.';
+          return trMsg('MOBILE_000125', '인증번호 6자리를 입력하세요.');
         }
         return '';
 
@@ -163,14 +165,14 @@ const AuthScreen = (props) => {
       };
       const result = await MYHAction.sendSMSForCP(payload);
       if (result.TYPE === 1) {
-        Util.toastMsg('인증번호가 발송되었습니다.', 'info');
+        Util.toastMsg(trMsg('MOBILE_000018', '인증번호가 발송되었습니다.'), 'info');
         setIsPhoneAuthRequested(true);
       }
       if (result.TYPE === -1 && result.STATUS === 200) {
-        Alert.alert('알림', `${result.MSG}\n관리자에게 문의하세요.`);
+        Alert.alert(trMsg('MOBILE_000547', '알림'), trMsg('MOBILE_000070', '{value1}\n관리자에게 문의하세요.', { value1: result.MSG }), [{ text: trMsg('MOBILE_000549', '확인') }]);
       }
     } catch (error) {
-      Util.toastMsg('인증번호 발송 중 오류가 발생했습니다.', 'error');
+      Util.toastMsg(trMsg('MOBILE_000017', '인증번호 발송 중 오류가 발생했습니다.'), 'error');
     }
     setIsPhoneAuthVerified(false);
   };
@@ -184,10 +186,10 @@ const AuthScreen = (props) => {
     if (result?.AUTH_YN === 'Y') {
       setUserCp(memberInfo?.phoneNumber);
       setIsPhoneAuthVerified(true);
-      Util.toastMsg('인증번호가 확인되었습니다.', 'success');
+      Util.toastMsg(trMsg('MOBILE_000019', '인증번호가 확인되었습니다.'), 'success');
     } else {
       setIsPhoneAuthVerified(false);
-      setPhoneAuthMessage('인증번호를 정확하게 다시 입력해 주세요.');
+      setPhoneAuthMessage(trMsg('MOBILE_000048', '인증번호를 정확하게 다시 입력해 주세요.'));
     }
   };
 
@@ -205,19 +207,19 @@ const AuthScreen = (props) => {
     switch (key) {
       case 'phoneNumber':
         if (isPhoneAuthVerified) {
-          return { text: '휴대폰 인증 완료', type: 'success' };
+          return { text: trMsg('MOBILE_000066', '휴대폰 인증 완료'), type: 'success' };
         }
         if (memberInfo.phoneNumber && phoneRegex.test(memberInfo.phoneNumber)) {
-          return { text: '휴대폰 인증이 필요합니다.', type: 'error' };
+          return { text: trMsg('MOBILE_000067', '휴대폰 인증이 필요합니다.'), type: 'error' };
         }
         return { text: '', type: '' };
 
       case 'authCode':
         if (isPhoneAuthVerified) {
-          return { text: '확인되었습니다.', type: 'success' };
+          return { text: trMsg('MOBILE_000023', '확인되었습니다.'), type: 'success' };
         }
         if (memberInfo.authCode.length === 6) {
-          return { text: '확인 버튼을 눌러주세요.', type: 'success' };
+          return { text: trMsg('MOBILE_000149', '확인 버튼을 눌러주세요.'), type: 'success' };
         }
         return { text: '', type: '' };
 
@@ -251,12 +253,12 @@ const AuthScreen = (props) => {
     <View>
       <View style={{ flex: 1 }}>
         <Text style={styles.subTitle}>
-          휴대폰번호 변경을 위한 인증절차가 필요합니다.
+          {trMsg('MOBILE_000497', '휴대폰번호 변경을 위한 인증절차가 필요합니다.')}
         </Text>
         <View style={styles.container}>
           <View style={styles.sectionBox}>
             <View style={styles.labelRow}>
-              <Text style={styles.label}>휴대폰 번호</Text>
+              <Text style={styles.label}>{trMsg('MOBILE_000064', '휴대폰 번호')}</Text>
               {renderLabelMessage('phoneNumber')}
             </View>
             <View style={[LVStyles.row, styles.inlineRow]}>
@@ -275,7 +277,7 @@ const AuthScreen = (props) => {
                 value={memberInfo.phoneNumber}
               />
               <LVButton
-                title={isPhoneAuthRequested ? '재전송' : '인증요청'}
+                title={isPhoneAuthRequested ? trMsg('MOBILE_000572', '재전송') : trMsg('MOBILE_000020', '인증요청')}
                 disabled={!isPhoneFormatValid || isPhoneAuthVerified}
                 onPress={requestPhoneAuthCode}
                 buttonStyle={[
@@ -295,7 +297,7 @@ const AuthScreen = (props) => {
             {isPhoneAuthRequested && !isPhoneAuthVerified && (
               <>
                 <View style={styles.labelRow}>
-                  <Text style={styles.label}>인증번호</Text>
+                  <Text style={styles.label}>{trMsg('MOBILE_000586', '인증번호')}</Text>
                   {renderLabelMessage('authCode')}
                 </View>
 
@@ -303,7 +305,7 @@ const AuthScreen = (props) => {
                   <View style={[LVStyles.row, styles.inlineRow]}>
                     <TextField
                       keyboardType='numeric'
-                      placeholder='인증번호 6자리 입력'
+                      placeholder={trMsg('MOBILE_000016', '인증번호 6자리 입력')}
                       maxLength={6}
                       placeholderTextColor='lightgray'
                       style={[styles.textFieldSt, styles.inlineInput]}
@@ -316,7 +318,7 @@ const AuthScreen = (props) => {
                       value={memberInfo.authCode}
                     />
                     <LVButton
-                      title='확인'
+                      title={trMsg('MOBILE_000549', '확인')}
                       onPress={
                         memberInfo.authCode.length === 6
                           ? confirmPhoneAuthCode

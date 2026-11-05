@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import * as icon from '@/src/assets/images';
 import Text from '@/src/components/CustomText';
 import { Divider } from '@ui-kitten/components';
@@ -41,7 +42,17 @@ const CheckNText = ({ label, checked }) => {
   );
 };
 
-const Terms = ({ onConfirm }) => {
+const Terms = ({
+  onConfirm,
+  english = false,
+  title = trMsg('MOBILE_000355', '약관동의'),
+  useTitle = trMsg('MOBILE_000123', '이용약관'),
+  privacyTitle = trMsg('MOBILE_000079', '개인정보이용'),
+  locationTitle = trMsg('MOBILE_000120', '위치기반서비스이용 동의'),
+  confirmLabel = trMsg('MOBILE_000549', '확인'),
+}) => {
+  useLanguageVersion();
+  const engMode = english ? 'Y' : 'N';
   return (
     <View
       style={{
@@ -62,7 +73,7 @@ const Terms = ({ onConfirm }) => {
           alignSelf: 'flex-start',
         }}
       >
-        약관동의
+        {title}
       </Text>
       <View style={{ height: 16 }} />
       <View
@@ -87,30 +98,30 @@ const Terms = ({ onConfirm }) => {
               fontWeight: '800',
             }}
           >
-            이용약관
+            {useTitle}
           </Text>
           <Divider style={{ backgroundColor: 'gray' }} />
-          <Text>{termContent('UT', 'N')}</Text>
+          <Text>{termContent('UT', engMode)}</Text>
           <Text
             style={{
               fontSize: 20,
               fontWeight: '800',
             }}
           >
-            개인정보이용
+            {privacyTitle}
           </Text>
           <Divider style={{ backgroundColor: 'gray' }} />
-          <Text>{termContent('PT', 'N')}</Text>
+          <Text>{termContent('PT', engMode)}</Text>
           <Text
             style={{
               fontSize: 20,
               fontWeight: '800',
             }}
           >
-            위치기반서비스이용 동의
+            {locationTitle}
           </Text>
           <Divider style={{ backgroundColor: 'gray' }} />
-          <Text>{termContent('LT', 'N')}</Text>
+          <Text>{termContent('LT', engMode)}</Text>
         </ScrollView>
         {/* 나중에 마저 구현 */}
         {/* <View
@@ -152,7 +163,7 @@ const Terms = ({ onConfirm }) => {
               fontWeight: '700',
             }}
           >
-            확인
+            {confirmLabel}
           </Text>
         </TouchableOpacity>
       </View>

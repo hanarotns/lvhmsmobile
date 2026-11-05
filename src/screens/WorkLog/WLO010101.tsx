@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import { getLanguage, trMsg, useLanguageVersion } from '@/src/i18n';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 
 import { useEmpStore } from '@/src/stores/empStore';
@@ -17,14 +18,18 @@ import {
 } from '@/src/components';
 import { Util } from '@/src/lib';
 import { calendarTheme } from '@/src/theme/calendarTheme';
-import { useIsFocused } from '@react-navigation/native';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
 import dayjs from 'dayjs';
 import 'dayjs/locale/ko';
-import { Calendar } from 'react-native-calendars';
+import Calendar from '@/src/components/LVCalendar';
 import * as Action from './Action';
 dayjs.locale('ko');
 
 const WLO010101 = () => {
+  useLanguageVersion();
+  const navigation = useNavigation();
+  const title = trMsg('MOBILE_000053', '캘린더');
+  const dateLocale = getLanguage() === 'EN' ? 'en' : 'ko';
   const isFocused = useIsFocused();
   const loginInfo = useLoginStore((state) => state.loginInfo);
   const setLoginInfo = useLoginStore((state) => state.setLoginInfo);
@@ -42,6 +47,10 @@ const WLO010101 = () => {
   const [calList, setCalList] = useState([]);
   const [list, setList] = useState([]);
   const [filteredList, setFilteredList] = useState([]);
+
+  useLayoutEffect(() => {
+    navigation.setOptions({ title });
+  }, [navigation, title]);
 
   useEffect(() => {
     mount();
@@ -198,7 +207,7 @@ const WLO010101 = () => {
               disableTouchEvent: true,
             },
           }}
-          monthFormat='yyyy년 M월'
+          monthFormat={trMsg('MOBILE_000025', 'yyyy년 M월')}
           renderArrow={(direction: any) => (
             <Icon
               name={direction === 'left' ? 'chevron-left' : 'chevron-right'}
@@ -294,7 +303,7 @@ const WLO010101 = () => {
               }}
             >
               {selectedInfo.date.substring(5)} (
-              {dayjs(selectedInfo.date).format('ddd')}){' '}
+              {dayjs(selectedInfo.date).locale(dateLocale).format('ddd')}){' '}
               {selectedInfo?.HOLIDAY_NAME}
             </Text>
           </View>
@@ -316,11 +325,15 @@ const WLO010101 = () => {
               ))}
             </View>
           )}
-          {Util.isEmpty(filteredList) && <LVNoData />}
+          {Util.isEmpty(filteredList) && (
+            <LVNoData message={trMsg('MOBILE_000598', '데이터가 없습니다.')} />
+          )}
         </ScrollView>
       </View>
       <TouchableOpacity style={styles.todayButton} onPress={movingToday}>
-        <Text style={{ color: '#FFF' }}>오늘</Text>
+        <Text style={{ color: '#FFF' }}>
+          {trMsg('MOBILE_000617', '오늘')}
+        </Text>
       </TouchableOpacity>
       {loading && <LVLoadingIndicator />}
     </SafeAreaView>
@@ -355,16 +368,20 @@ const Form = (props: any) => {
   const nextDayCheckout = isNextDayCheckout(elem);
   const logDate = String(elem?.WA_LOG_DATETIME ?? '').slice(4, 8);
   const displayLogDate = `${logDate.slice(0, 2)}-${logDate.slice(2, 4)}`;
+  let workTypeName = elem?.WA_TYPE_NM || '-';
 
   let bg1 = LVColors.primary;
   let bg2 = '#F0F6FA';
   if (elem.WA_TYPE === 'S') {
+    workTypeName = trMsg('MOBILE_000649', workTypeName);
     bg1 = LVColors.primary;
     bg2 = '#F0F6FA';
   } else if (elem.WA_TYPE === 'E') {
+    workTypeName = trMsg('MOBILE_000650', workTypeName);
     bg1 = '#003282';
     bg2 = '#EBEFF5';
   } else if (elem.WA_TYPE === 'O') {
+    workTypeName = trMsg('MOBILE_000653', workTypeName);
     bg1 = '#26B6A4';
     bg2 = '#EEF9F8';
   } else {
@@ -384,7 +401,7 @@ const Form = (props: any) => {
           }}
         >
           <View style={{ width: '20%' }}>
-            <Text style={styles.label}>시간</Text>
+            <Text style={styles.label}>{trMsg('MOBILE_000554', '시간')}</Text>
             <View style={styles.cardValueArea}>
               {nextDayCheckout && (
                 <Text style={styles.logDateText}>{displayLogDate}</Text>
@@ -395,19 +412,23 @@ const Form = (props: any) => {
             </View>
           </View>
           <View style={{ width: '20%' }}>
-            <Text style={styles.label}>구분</Text>
+            <Text style={styles.label}>{trMsg('MOBILE_000559', '구분')}</Text>
             <View style={styles.cardValueArea}>
-              <Text style={styles.value}>{elem?.WA_TYPE_NM || '-'}</Text>
+              <Text style={styles.value}>{workTypeName}</Text>
             </View>
           </View>
           <View style={{ width: '20%' }}>
-            <Text style={styles.label}>반경여부</Text>
+            <Text style={styles.label}>
+              {trMsg('MOBILE_000269', '반경여부')}
+            </Text>
             <View style={styles.cardValueArea}>
               <Text style={styles.value}>{elem?.WAT_STATUS_NM || '-'}</Text>
             </View>
           </View>
           <View style={{ width: '40%' }}>
-            <Text style={styles.label}>지점명</Text>
+            <Text style={styles.label}>
+              {trMsg('MOBILE_000635', '지점명')}
+            </Text>
             <View style={styles.cardValueArea}>
               <Text style={styles.value} numberOfLines={1}>
                 {elem?.WAT_STATUS === 'Y' ? elem?.WAT_AREA_NAME : '-'}
@@ -426,17 +447,17 @@ const Form = (props: any) => {
         >
           <View style={styles.offsiteCardLine1}>
             <View style={{ width: '20%' }}>
-              <Text style={styles.label}>시간</Text>
+              <Text style={styles.label}>{trMsg('MOBILE_000554', '시간')}</Text>
               <Text style={styles.value}>
                 {Util.convertDateTime('', elem?.WA_LOG_TIME).trim() || '-'}
               </Text>
             </View>
             <View style={{ width: '20%' }}>
-              <Text style={styles.label}>구분</Text>
-              <Text style={styles.value}>{elem?.WA_TYPE_NM || '-'}</Text>
+              <Text style={styles.label}>{trMsg('MOBILE_000559', '구분')}</Text>
+              <Text style={styles.value}>{workTypeName}</Text>
             </View>
             <View style={{ width: '60%' }}>
-              <Text style={styles.label}>지역</Text>
+              <Text style={styles.label}>{trMsg('MOBILE_000446', '지역')}</Text>
               <Text style={styles.value} numberOfLines={1}>
                 {elem?.WAT_AREA_NAME || '-'}
               </Text>
@@ -444,7 +465,9 @@ const Form = (props: any) => {
           </View>
           <View style={styles.offsiteCardLine2}>
             <View style={{ width: '100%' }}>
-              <Text style={styles.label}>업체명 / 내용</Text>
+              <Text style={styles.label}>
+                {trMsg('MOBILE_000357', '업체명 / 내용')}
+              </Text>
               <Text style={styles.value} numberOfLines={1}>
                 {elem?.OOO_REASON || '-'}
               </Text>
@@ -461,7 +484,7 @@ const Form = (props: any) => {
           }}
         >
           <View style={{ width: '20%' }}>
-            <Text style={styles.value}>{elem?.WA_TYPE_NM || '-'}</Text>
+            <Text style={styles.value}>{workTypeName}</Text>
           </View>
           <View style={{ width: '80%' }}>
             <Text style={styles.value}>{elem?.OOO_REASON || '-'}</Text>

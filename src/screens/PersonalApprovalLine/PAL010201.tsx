@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import React, {
   forwardRef,
   useEffect,
@@ -33,6 +34,7 @@ import * as COMAction from '../Common/Action'; // API통신 (공통)
 import * as Action from './Action';
 
 const PAL010201 = () => {
+  useLanguageVersion();
   const movingScreen = useNavigation();
   const loginInfo = useLoginStore((state) => state.loginInfo);
   const setLoginInfo = useLoginStore((state) => state.setLoginInfo);
@@ -72,11 +74,11 @@ const PAL010201 = () => {
    */
   const checkLogic = async () => {
     if (Util.isEmpty(approvalLine.AP_NAME)) {
-      Util.toastMsg('결재선 이름을 입력하세요', 'info');
+      Util.toastMsg(trMsg('MOBILE_000196', '결재선 이름을 입력하세요'), 'info');
       return false;
     }
     if (Util.isEmpty(approvalLineDt)) {
-      Util.toastMsg('결재자를 지정하세요', 'info');
+      Util.toastMsg(trMsg('MOBILE_000200', '결재자를 지정하세요'), 'info');
       return false;
     }
     return true;
@@ -149,7 +151,7 @@ const PAL010201 = () => {
       <View>
         <View style={[LVStyles.row]}>
           <Input
-            placeholder='이름으로 검색하세요.'
+            placeholder={trMsg('MOBILE_000396', '이름으로 검색하세요.')}
             placeholderTextColor='#939DAA'
             value={name}
             onChangeText={(value) => {
@@ -210,9 +212,9 @@ const PAL010201 = () => {
     <SafeAreaView edges={['bottom']} style={LVStyles.safeAreaView}>
       <View style={{ flex: 1 }}>
         <View style={{ padding: 16 }}>
-          <Text style={styles.approvalLineLabel}>결재선</Text>
+          <Text style={styles.approvalLineLabel}>{trMsg('MOBILE_000550', '결재선')}</Text>
           <Input
-            placeholder='결재선 이름을 입력하세요.'
+            placeholder={trMsg('MOBILE_000197', '결재선 이름을 입력하세요.')}
             placeholderTextColor='#939DAA'
             value={approvalLine.AP_NAME}
             onChangeText={(value) => {
@@ -234,7 +236,7 @@ const PAL010201 = () => {
           {/* Detail */}
           <View style={{ padding: 16 }}>
             <View style={[LVStyles.row, { paddingRight: 16 }]}>
-              <Text style={styles.approvalLineLabel}>결재자 지정</Text>
+              <Text style={styles.approvalLineLabel}>{trMsg('MOBILE_000198', '결재자 지정')}</Text>
               <TouchableOpacity
                 onPress={() => {
                   setIsVisibleApprovalModal(true);
@@ -257,7 +259,7 @@ const PAL010201 = () => {
         </ScrollView>
         <View style={LVStyles.bottomButtonView}>
           <LVButton
-            title={'저장'}
+            title={trMsg('MOBILE_000568', '저장')}
             onPress={handleSave}
             buttonStyle={LVStyles.defaultButton}
           />
@@ -265,8 +267,8 @@ const PAL010201 = () => {
       </View>
       {isVisibleApprovalModal && (
         <LVModal
-          title={'결재자를 선택하세요'}
-          buttonText={'선택'}
+          title={trMsg('MOBILE_000199', '결재자를 선택하세요')}
+          buttonText={trMsg('MOBILE_000552', '선택')}
           contents={<ContentsOfApproval ref={approvalLineRef} />}
           onVisible={setIsVisibleApprovalModal}
           onOk={() => {
@@ -274,11 +276,11 @@ const PAL010201 = () => {
             const { selectedAppr } =
               approvalLineRef.current.getSelectedValues();
             if (selectedAppr?.EMP_ID === empInfo?.EMP_ID) {
-              Util.toastMsg('나를 결재자로 추가할 수 없습니다.', 'info');
+              Util.toastMsg(trMsg('MOBILE_000232', '나를 결재자로 추가할 수 없습니다.'), 'info');
               return;
             }
             if (Util.isEmpty(selectedAppr)) {
-              Util.toastMsg('선택된 결재자가 없습니다.', 'info');
+              Util.toastMsg(trMsg('MOBILE_000321', '선택된 결재자가 없습니다.'), 'info');
               return;
             }
             // 2. approvalLineDt에 추가

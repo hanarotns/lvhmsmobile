@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import { createStackNavigator } from '@react-navigation/stack';
 import React from 'react';
 
@@ -46,7 +47,9 @@ import PAL010301 from '../screens/PersonalApprovalLine/PAL010301';
 
 const Stack = createStackNavigator();
 
-export const HomeNavigator = (props) => (
+export const HomeNavigator = (props) => {
+  useLanguageVersion();
+  return (
   <Stack.Navigator
     screenOptions={{
       headerShown: true,
@@ -56,150 +59,151 @@ export const HomeNavigator = (props) => (
     <Stack.Screen
       name='Home'
       component={Home}
-      options={{ title: '마이홈', headerShown: false }}
+      options={{ title: trMsg('MOBILE_000256', '마이홈'), headerShown: false }}
     />
     <Stack.Screen
       name='WRK010101'
       component={WRK010101}
-      options={{ title: '근무현황', headerShown: false }}
+      options={{ title: trMsg('MOBILE_000084', '근무현황'), headerShown: false }}
     />
     <Stack.Screen
       name='WRK010201'
       component={WRK010201}
-      options={{ title: '입사지원' }}
+      options={{ title: trMsg('MOBILE_000416', '입사지원') }}
     />
     <Stack.Screen
       name='ETC010101'
       component={ETC010101}
-      options={{ title: '설정' }}
+      options={{ title: trMsg('MOBILE_000580', '설정') }}
     />
     <Stack.Screen
       name='ETC010201'
       component={ETC010201}
-      options={{ title: '마이 페이지' }}
+      options={{ title: trMsg('MOBILE_000090', '마이 페이지') }}
     />
     <Stack.Screen
       name='ETC010301'
       component={ETC010301}
-      options={{ title: '비밀번호 변경' }}
+      options={{ title: trMsg('MOBILE_000035', '비밀번호 변경') }}
     />
     <Stack.Screen
       name='ETC010401'
       component={ETC010401}
-      options={{ title: '증명서 현황' }}
+      options={{ title: trMsg('MOBILE_000439', '증명서 현황') }}
     />
     <Stack.Screen
       name='ETC010402'
       component={ETC010402}
-      options={{ title: '증명서 신청하기' }}
+      options={{ title: trMsg('MOBILE_000139', '증명서 신청하기') }}
     />
     <Stack.Screen
       name='ETC010403'
       component={ETC010403}
-      options={{ title: '증명서 현황 상세' }}
+      options={{ title: trMsg('MOBILE_000440', '증명서 현황 상세') }}
     />
     <Stack.Screen
       name='ETC010501'
       component={ETC010501}
-      options={{ title: '입사기록카드' }}
+      options={{ title: trMsg('MOBILE_000130', '입사기록카드') }}
     />
     <Stack.Screen
       name='WLO010101'
       component={WLO010101}
-      options={{ title: '캘린더' }}
+      options={{ title: trMsg('MOBILE_000053', '캘린더') }}
     />
     <Stack.Screen
       name='LEA010101'
       component={LEA010101}
-      options={{ title: '휴가 현황' }}
+      options={{ title: trMsg('MOBILE_000151', '휴가 현황') }}
     />
     <Stack.Screen
       name='LEA010201'
       component={LEA010201}
-      options={{ title: '휴가 신청하기' }}
+      options={{ title: trMsg('MOBILE_000061', '휴가 신청하기') }}
     />
     <Stack.Screen
       name='LEA010202'
       component={LEA010202}
-      options={{ title: '휴가 변경취소하기' }}
+      options={{ title: trMsg('MOBILE_000491', '휴가 변경취소하기') }}
     />
     <Stack.Screen
       name='LEA010301'
       component={LEA010301}
-      options={{ title: '휴가 현황 상세' }}
+      options={{ title: trMsg('MOBILE_000152', '휴가 현황 상세') }}
     />
     <Stack.Screen
       name='LEA020101'
       component={LEA020101}
-      options={{ title: '연차사용예정 현황' }}
+      options={{ title: trMsg('MOBILE_000367', '연차사용예정 현황') }}
     />
     <Stack.Screen
       name='LEA020201'
       component={LEA020201}
-      options={{ title: '연차사용예정 신청하기' }}
+      options={{ title: trMsg('MOBILE_000114', '연차사용예정 신청하기') }}
     />
     <Stack.Screen
       name='LEA020301'
       component={LEA020301}
-      options={{ title: '연차사용예정 현황 상세' }}
+      options={{ title: trMsg('MOBILE_000368', '연차사용예정 현황 상세') }}
     />
     <Stack.Screen
       name='LEA030101'
       component={LEA030101}
-      options={{ title: '연차사용계획 현황' }}
+      options={{ title: trMsg('MOBILE_000366', '연차사용계획 현황') }}
     />
     <Stack.Screen
       name='OVT010101'
       component={OVT010101}
-      options={{ title: '시간외 현황' }}
+      options={{ title: trMsg('MOBILE_000103', '시간외 현황') }}
     />
     <Stack.Screen
       name='OVT010201'
       component={OVT010201}
-      options={{ title: '시간외 예정 신청하기' }}
+      options={{ title: trMsg('MOBILE_000041', '시간외 예정 신청하기') }}
     />
     <Stack.Screen
       name='OVT010202'
       component={OVT010202}
-      options={{ title: '시간외 확정 신청하기' }}
+      options={{ title: trMsg('MOBILE_000105', '시간외 확정 신청하기') }}
     />
     <Stack.Screen
       name='OVT010301'
       component={OVT010301}
-      options={{ title: '시간외 현황 상세' }}
+      options={{ title: trMsg('MOBILE_000104', '시간외 현황 상세') }}
     />
     <Stack.Screen
       name='APR010101'
       component={APR010101}
-      options={{ title: '결재 현황' }}
+      options={{ title: trMsg('MOBILE_000080', '결재 현황') }}
     />
     <Stack.Screen
       name='ACC010101'
       component={ACC010101}
-      options={{ title: '급여 조회 인증' }}
+      options={{ title: trMsg('MOBILE_000087', '급여 조회 인증') }}
     />
     <Stack.Screen
       name='ACC010201'
       component={ACC010201}
-      options={{ title: '급여 조회' }}
+      options={{ title: trMsg('MOBILE_000086', '급여 조회') }}
     />
     <Stack.Screen
       name='PAL010101'
       component={PAL010101}
-      options={{ title: '개인별 결재선 관리' }}
+      options={{ title: trMsg('MOBILE_000075', '개인별 결재선 관리') }}
     />
     <Stack.Screen
       name='PAL010201'
       component={PAL010201}
-      options={{ title: '개인별 결재선 생성' }}
+      options={{ title: trMsg('MOBILE_000077', '개인별 결재선 생성') }}
     />
     <Stack.Screen
       name='PAL010301'
       component={PAL010301}
-      options={{ title: '개인별 결재선 상세' }}
+      options={{ title: trMsg('MOBILE_000076', '개인별 결재선 상세') }}
     />
     {/* <Stack.Screen name='Photo' component={ImageBox} />
     <Stack.Screen name='PhotoList' component={PhotoList} />
     <Stack.Screen name='ImageView' component={ImageView} /> */}
   </Stack.Navigator>
 );
+};

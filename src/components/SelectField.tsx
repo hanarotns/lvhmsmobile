@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import { Fetch } from '@/src/lib';
 import { useNavigation } from '@react-navigation/native';
 import {
@@ -10,6 +11,7 @@ import {
 import React from 'react';
 
 const SelectField = (props) => {
+  useLanguageVersion();
   const { groupCode, style, items } = props;
   const [data, setData] = React.useState([]);
   const [selectedIndex, setSelectedIndex] = React.useState(new IndexPath(-1));
@@ -67,7 +69,7 @@ const SelectField = (props) => {
         style,
       ]}
       value={getSelectedTitle(data, selectedIndex, props.value)}
-      placeholder={'선택하세요.'}
+      placeholder={trMsg('MOBILE_000015', '선택하세요.')}
       selectedIndex={selectedIndex.row > -1 ? selectedIndex : null}
       onSelect={(index) => {
         onCodeSelect(index, data, setSelectedIndex);
@@ -110,7 +112,7 @@ const SelectField = (props) => {
           marginTop: 0,
         }}
         value={getSelectedTitle(data, selectedIndex, props.value)}
-        placeholder={'선택하세요.'}
+        placeholder={trMsg('MOBILE_000015', '선택하세요.')}
         selectedIndex={selectedIndex.row > -1 ? selectedIndex : null}
         onSelect={(index) => {
           onCodeSelect(index, data, setSelectedIndex);

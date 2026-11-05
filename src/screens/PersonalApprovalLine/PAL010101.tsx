@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import React, {
   forwardRef,
   useEffect,
@@ -30,6 +31,7 @@ import 'dayjs/locale/ko';
 import * as Action from './Action';
 
 const PAL010101 = () => {
+  useLanguageVersion();
   const isFocused = useIsFocused();
   const movingScreen = useNavigation();
   const loginInfo = useLoginStore((state) => state.loginInfo);
@@ -207,8 +209,8 @@ const PAL010101 = () => {
         <LVModal
           onVisible={setIsVisibleDelete}
           titleIcon={icon.ico_warning}
-          title={'결재선 삭제'}
-          buttonText='삭제'
+          title={trMsg('MOBILE_000194', '결재선 삭제')}
+          buttonText={trMsg('MOBILE_000557', '삭제')}
           contents={<ContentsOfDelete />}
           onOk={handleDelete}
         />
@@ -220,9 +222,10 @@ const PAL010101 = () => {
 export default PAL010101;
 
 const ContentsOfDelete = (props: any) => {
+  useLanguageVersion();
   return (
     <View style={styles.modalView}>
-      <Text style={styles.modalText}>이 결재선을 정말 삭제하시겠어요?</Text>
+      <Text style={styles.modalText}>{trMsg('MOBILE_000395', '이 결재선을 정말 삭제하시겠어요?')}</Text>
     </View>
   );
 };

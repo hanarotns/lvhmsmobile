@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import Text from '@/src/components/CustomText';
 import LVChip from '@/src/components/LVChip';
 import LVStyles from '@/src/components/LVStyles';
@@ -6,6 +7,7 @@ import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 
 const LVFilter = (props: any) => {
+  useLanguageVersion();
   const { apprFilter, selectedApprType, setSelectedApprType, filteredList } =
     props;
   return (
@@ -38,7 +40,7 @@ const LVFilter = (props: any) => {
           </TouchableOpacity>
         ))}
       </ScrollView>
-      <Text style={styles.text}>{filteredList?.length} 건</Text>
+      <Text style={styles.text}>{filteredList?.length} {trMsg('MOBILE_000565', '건')}</Text>
     </View>
   );
 };

@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 /**
  * 사진 첨부 기능
  */
@@ -14,6 +15,7 @@ const envConfig = env();
 const fetchURL = envConfig.fetchURL;
 
 const PhotoButton = (props) => {
+  useLanguageVersion();
   const navigation = useNavigation();
   const { disabled, files, fileInfo, getFileCount, icon, title } = props;
   const isFocused = useIsFocused();
@@ -113,7 +115,7 @@ const PhotoButton = (props) => {
           fontSize: 16,
         }}
       >
-        {title ? title : '사진 등록'}
+        {title ? title : trMsg('MOBILE_000308', '사진 등록')}
       </Text>
     </TouchableOpacity>
   );

@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import React, { useEffect, useState } from 'react';
 import { Alert, StyleSheet, TouchableOpacity, View } from 'react-native';
 
@@ -35,6 +36,7 @@ type RootStackParamList = {
 type DetailScreenRouteProp = RouteProp<RootStackParamList, 'DetailScreen'>;
 
 const ETC010403 = () => {
+  useLanguageVersion();
   const movingScreen = useNavigation();
   const route = useRoute<DetailScreenRouteProp>();
 
@@ -109,7 +111,7 @@ const ETC010403 = () => {
    */
   const checkLogic = async () => {
     if (Util.isEmpty(refusalReason)) {
-      Util.toastMsg('반려사유를 입력하세요.', 'info');
+      Util.toastMsg(trMsg('MOBILE_000012', '반려사유를 입력하세요.'), 'info');
       return false;
     }
     return true;
@@ -120,8 +122,8 @@ const ETC010403 = () => {
     setIsVisibleAttachModal(true);
     if (dt?.PE_TYPE === 'PE') {
       Alert.alert(
-        '알림',
-        `재직증명서는 1회만 다운로드 가능하며,\n다운로드 후 재다운로드가 불가합니다`,
+        trMsg('MOBILE_000547', '알림'),
+        trMsg('MOBILE_000425', `재직증명서는 1회만 다운로드 가능하며,\n다운로드 후 재다운로드가 불가합니다`), [{ text: trMsg('MOBILE_000549', '확인') }],
       );
     }
   };
@@ -320,7 +322,7 @@ const ETC010403 = () => {
         >
           <View style={styles.container}>
             <LVFormOfContents
-              title={'신청자정보'}
+              title={trMsg('MOBILE_000562', '신청자정보')}
               children={
                 <View>
                   <Text>
@@ -330,11 +332,11 @@ const ETC010403 = () => {
               }
             />
             <LVFormOfContents
-              title={'주소'}
+              title={trMsg('MOBILE_000590', '주소')}
               children={<Text>{dt?.EMP_ADDR}</Text>}
             />
             <LVFormOfContents
-              title={'발급번호'}
+              title={trMsg('MOBILE_000270', '발급번호')}
               children={
                 <View style={[LVStyles.row, { flex: 1 }]}>
                   <Text style={{ fontWeight: '500' }}>
@@ -357,7 +359,7 @@ const ETC010403 = () => {
               }
             />
             <LVFormOfContents
-              title={'종류'}
+              title={trMsg('MOBILE_000009', '종류')}
               children={
                 <LVChip
                   category='type'
@@ -368,28 +370,28 @@ const ETC010403 = () => {
               }
             />
             <LVFormOfContents
-              title={'용도'}
+              title={trMsg('MOBILE_000584', '용도')}
               children={<Text style={{ fontWeight: '700' }}>{dt?.PE_USE}</Text>}
             />
             <LVFormOfContents
-              title={'제출처'}
+              title={trMsg('MOBILE_000136', '제출처')}
               children={
                 <Text style={{ fontWeight: '700' }}>{dt?.SUBMIT_PLACE}</Text>
               }
             />
             {dt?.PE_TYPE === 'PE' && (
               <LVFormOfContents
-                title={'개인정보 표시 여부'}
+                title={trMsg('MOBILE_000078', '개인정보 표시 여부')}
                 children={
                   <Text style={{ fontWeight: '700' }}>
-                    {dt?.INFO_OPEN_YN === 'Y' ? '표시' : '미표시'}
+                    {dt?.INFO_OPEN_YN === 'Y' ? trMsg('MOBILE_000148', '표시') : trMsg('MOBILE_000091', '미표시')}
                   </Text>
                 }
               />
             )}
             {!Util.isEmpty(dt?.AP_STATUS) && (
               <LVFormOfContents
-                title={'결재선'}
+                title={trMsg('MOBILE_000550', '결재선')}
                 children={
                   <View style={LVStyles.row}>
                     {!Util.isEmpty(dt?.APPR_LINE) ? (
@@ -409,17 +411,17 @@ const ETC010403 = () => {
               isApprovalCompleted && (
                 <View style={{ paddingTop: 16 }}>
                   <LVButton
-                    title={'재직증명서 생성'}
+                    title={trMsg('MOBILE_000424', '재직증명서 생성')}
                     onPress={() => {
                       Alert.alert(
-                        '주의',
-                        `서버 환경에 따라 시간이 소요될 수 있습니다.\n지금 진행하시겠습니까?`,
+                        trMsg('MOBILE_000138', '주의'),
+                        trMsg('MOBILE_000319', `서버 환경에 따라 시간이 소요될 수 있습니다.\n지금 진행하시겠습니까?`),
                         [
                           {
-                            text: '아니오',
+                            text: trMsg('MOBILE_000005', '아니오'),
                           },
                           {
-                            text: '예',
+                            text: trMsg('MOBILE_000006', '예'),
                             onPress: () => {
                               handleGenerate();
                             },
@@ -434,7 +436,7 @@ const ETC010403 = () => {
               )}
             {!Util.isEmpty(fileList) && (
               <LVFormOfContents
-                title={'첨부파일'}
+                title={trMsg('MOBILE_000553', '첨부파일')}
                 children={
                   <View>
                     <View style={{ ...LVStyles.row, flex: 1 }}>
@@ -445,11 +447,11 @@ const ETC010403 = () => {
                             : fileList?.[0]?.FILE_NAME}
                         </Text>
                         {!!(fileList.length > 1) && (
-                          <Text> 외 {fileList?.length - 1}건</Text>
+                          <Text> {trMsg('MOBILE_000116', '외')} {fileList?.length - 1}{trMsg('MOBILE_000565', '건')}</Text>
                         )}
                       </View>
                       {dt?.PRINT_COUNT !== 0 ? (
-                        <LVChip category='simple' title='출력완료' />
+                        <LVChip category='simple' title={trMsg('MOBILE_000460', '출력완료')} />
                       ) : (
                         <TouchableOpacity
                           onPress={() => handlePreView()}
@@ -470,7 +472,7 @@ const ETC010403 = () => {
           <View style={LVStyles.bottomButtonView}>
             {dt?.AP_STATUS === 'S' && (
               <LVButton
-                title={'회수'}
+                title={trMsg('MOBILE_000555', '회수')}
                 onPress={handleRecall}
                 buttonStyle={LVStyles.whiteBgButton}
                 textStyle={LVStyles.whiteBgButtonText}
@@ -478,14 +480,14 @@ const ETC010403 = () => {
             )}
             {dt?.AP_STATUS === 'W' && (
               <LVButton
-                title={'삭제'}
+                title={trMsg('MOBILE_000557', '삭제')}
                 onPress={handleDelete}
                 buttonStyle={LVStyles.grayBgButton}
               />
             )}
             {dt?.AP_STATUS === 'W' && (
               <LVButton
-                title={'상신'}
+                title={trMsg('MOBILE_000558', '상신')}
                 onPress={handleReApprove}
                 buttonStyle={LVStyles.defaultButton}
               />
@@ -497,7 +499,7 @@ const ETC010403 = () => {
           <View style={LVStyles.bottomButtonView}>
             {dt?.LAST_ID === empInfo?.EMP_ID && (
               <LVButton
-                title={'회수'}
+                title={trMsg('MOBILE_000555', '회수')}
                 onPress={handleRecallForApprover}
                 buttonStyle={LVStyles.whiteBgButton}
                 textStyle={LVStyles.whiteBgButtonText}
@@ -505,7 +507,7 @@ const ETC010403 = () => {
             )}
             {dt?.NEXT_ID === empInfo?.EMP_ID && (
               <LVButton
-                title={'반려'}
+                title={trMsg('MOBILE_000551', '반려')}
                 onPress={() => {
                   setIsVisibleModal(true);
                 }}
@@ -514,7 +516,7 @@ const ETC010403 = () => {
             )}
             {dt?.NEXT_ID === empInfo?.EMP_ID && (
               <LVButton
-                title={'결재'}
+                title={trMsg('MOBILE_000561', '결재')}
                 onPress={handleApproveForApprover}
                 buttonStyle={LVStyles.defaultButton}
               />
@@ -524,7 +526,7 @@ const ETC010403 = () => {
       </View>
       {isVisibleModal && (
         <LVModal
-          title={'반려'}
+          title={trMsg('MOBILE_000551', '반려')}
           contents={
             <ContentsOfRefusal
               refusalReason={refusalReason}
@@ -538,7 +540,7 @@ const ETC010403 = () => {
       {isVisibleAttachModal && (
         <LVModal
           category='entire'
-          title={'첨부파일 미리보기'}
+          title={trMsg('MOBILE_000140', '첨부파일 미리보기')}
           isUseSaveButton={false}
           contents={
             <ContentsOfAttach
@@ -560,11 +562,12 @@ const ETC010403 = () => {
 export default ETC010403;
 
 const ContentsOfRefusal = (props: any) => {
+  useLanguageVersion();
   const { refusalReason, setRefusalReason } = props;
   return (
     <View>
       <Input
-        placeholder='반려내용을 입력하세요'
+        placeholder={trMsg('MOBILE_000011', '반려내용을 입력하세요')}
         value={refusalReason}
         onChangeText={(p) => {
           setRefusalReason(p);

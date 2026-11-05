@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
@@ -25,12 +26,13 @@ export default function RecordSection({
   onChange,
   onDelete,
 }: Props) {
+  useLanguageVersion();
   return (
     <View style={s.section}>
       <TouchableOpacity style={s.header} onPress={onToggle}>
         <View style={s.titleArea}>
           <Text style={s.title}>{title}</Text>
-          <Text style={s.count}>{data.length}건</Text>
+          <Text style={s.count}>{data.length}{trMsg('MOBILE_000565', '건')}</Text>
         </View>
         <Ionicons
           name={isOpen ? 'chevron-up' : 'chevron-down'}
@@ -42,11 +44,11 @@ export default function RecordSection({
         <View style={s.content}>
           <TouchableOpacity style={s.add} onPress={onAdd}>
             <Ionicons name='add' size={17} color='#3978B5' />
-            <Text style={s.addText}>{title} 추가</Text>
+            <Text style={s.addText}>{trMsg('MOBILE_000657', '{value1} 추가', { value1: title })}</Text>
           </TouchableOpacity>
           {data.length === 0 ? (
             <View style={s.empty}>
-              <Text style={s.emptyText}>등록된 정보가 없습니다.</Text>
+              <Text style={s.emptyText}>{trMsg('MOBILE_000250', '등록된 정보가 없습니다.')}</Text>
             </View>
           ) : (
             data.map((item, index) => (
@@ -67,7 +69,7 @@ export default function RecordSection({
                   onPress={() => onDelete(item.id)}
                 >
                   <Ionicons name='trash-outline' size={15} color='#D15B5B' />
-                  <Text style={s.delText}>삭제</Text>
+                  <Text style={s.delText}>{trMsg('MOBILE_000557', '삭제')}</Text>
                 </TouchableOpacity>
               </View>
             ))

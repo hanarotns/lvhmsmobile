@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -43,14 +44,15 @@ const FIELD_LIST: {
   checkId: keyof MemberInfo;
   label: string;
 }[] = [
-  { key: 1, checkId: 'pw', label: '현재 비밀번호' },
-  { key: 2, checkId: 'pwNew', label: '새 비밀번호' },
-  { key: 3, checkId: 'pwChkNew', label: '새 비밀번호 확인' },
+  { key: 1, checkId: 'pw', get label() { return trMsg('MOBILE_000474', '현재 비밀번호'); } },
+  { key: 2, checkId: 'pwNew', get label() { return trMsg('MOBILE_000100', '새 비밀번호'); } },
+  { key: 3, checkId: 'pwChkNew', get label() { return trMsg('MOBILE_000101', '새 비밀번호 확인'); } },
 ];
 
 const pwRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,16}$/;
 
 const ETC010301 = () => {
+  useLanguageVersion();
   const route = useRoute<DetailScreenRouteProp>();
   const isFocused = useIsFocused();
   const movingScreen = useNavigation();
@@ -101,9 +103,9 @@ const ETC010301 = () => {
     if (/\d/.test(value)) score += 1;
     if (/[^A-Za-z0-9]/.test(value)) score += 1;
 
-    if (score <= 2) return '약함';
-    if (score <= 4) return '보통';
-    return '강함';
+    if (score <= 2) return trMsg('MOBILE_000111', '약함');
+    if (score <= 4) return trMsg('MOBILE_000093', '보통');
+    return trMsg('MOBILE_000074', '강함');
   };
 
   const validateField = (
@@ -115,15 +117,15 @@ const ETC010301 = () => {
 
     switch (key) {
       case 'pwNew':
-        if (!value) return '비밀번호를 입력하세요.';
+        if (!value) return trMsg('MOBILE_000098', '비밀번호를 입력하세요.');
         if (!pwRegex.test(value)) {
-          return '대/소문자, 숫자, 특수문자를 포함한 8~16자여야 합니다.';
+          return trMsg('MOBILE_000031', '대/소문자, 숫자, 특수문자를 포함한 8~16자여야 합니다.');
         }
         return '';
 
       case 'pwChkNew':
-        if (!value) return '비밀번호 확인을 입력하세요.';
-        if (value !== target.pwNew) return '비밀번호가 일치하지 않습니다.';
+        if (!value) return trMsg('MOBILE_000096', '비밀번호 확인을 입력하세요.');
+        if (value !== target.pwNew) return trMsg('MOBILE_000037', '비밀번호가 일치하지 않습니다.');
         return '';
 
       default:
@@ -194,7 +196,7 @@ const ETC010301 = () => {
       case 'pwNew':
         if (memberInfo.pw && pwRegex.test(memberInfo.pw)) {
           return {
-            text: `비밀번호 강도: ${getPwStrength(memberInfo.pw)}`,
+            text: trMsg('MOBILE_000095', '비밀번호 강도: {value1}', { value1: getPwStrength(memberInfo.pw) }),
             type: 'success',
           };
         }
@@ -202,7 +204,7 @@ const ETC010301 = () => {
 
       case 'pwChkNew':
         if (memberInfo.pwChkNew && memberInfo.pw === memberInfo.pwChkNew) {
-          return { text: '비밀번호가 일치합니다.', type: 'success' };
+          return { text: trMsg('MOBILE_000097', '비밀번호가 일치합니다.'), type: 'success' };
         }
         return { text: '', type: '' };
 
@@ -232,7 +234,7 @@ const ETC010301 = () => {
     const isValid = validateForm();
 
     if (!isValid) {
-      Util.toastMsg('입력값을 다시 확인해주세요.', 'error');
+      Util.toastMsg(trMsg('MOBILE_000049', '입력값을 다시 확인해주세요.'), 'error');
       return;
     }
 
@@ -245,13 +247,13 @@ const ETC010301 = () => {
       const result1 = await Action.checkPw(payload1);
       if (result1.TYPE !== 1) {
         Util.toastMsg(
-          '현재 비밀번호가 일치하지 않습니다.', // result1.MSG
+          trMsg('MOBILE_000475', '현재 비밀번호가 일치하지 않습니다.'), // result1.MSG
           'error',
         );
         return;
       }
       if (memberInfo?.pw === memberInfo?.pwNew) {
-        Util.toastMsg('현재 비밀번호와 변경 비밀번호가 동일합니다.', 'error');
+        Util.toastMsg(trMsg('MOBILE_000476', '현재 비밀번호와 변경 비밀번호가 동일합니다.'), 'error');
         return;
       }
       const payload2 = {
@@ -267,14 +269,14 @@ const ETC010301 = () => {
           if (result) {
             setSessionInfo(null);
             setEmpInfo(null);
-            Util.toastMsg('비밀번호 변경이 완료되었습니다.', 'info');
+            Util.toastMsg(trMsg('MOBILE_000292', '비밀번호 변경이 완료되었습니다.'), 'info');
           }
         });
       } else {
         Util.toastMsg(result2.MSG, 'error');
       }
     } catch (error) {
-      Util.toastMsg('비밀번호 변경 중 오류가 발생했습니다.', 'error');
+      Util.toastMsg(trMsg('MOBILE_000291', '비밀번호 변경 중 오류가 발생했습니다.'), 'error');
       console.log('@@ ERROR', error);
     } finally {
       setLoading(false);
@@ -307,7 +309,7 @@ const ETC010301 = () => {
       case 'pw':
         return (
           <TextField
-            placeholder='대소문자, 특수문자, 숫자 포함하여 8~16자'
+            placeholder={trMsg('MOBILE_000003', '대소문자, 특수문자, 숫자 포함하여 8~16자')}
             maxLength={16}
             placeholderTextColor='lightgray'
             style={styles.textFieldSt}
@@ -322,7 +324,7 @@ const ETC010301 = () => {
       case 'pwNew':
         return (
           <TextField
-            placeholder='대소문자, 특수문자, 숫자 포함하여 8~16자'
+            placeholder={trMsg('MOBILE_000003', '대소문자, 특수문자, 숫자 포함하여 8~16자')}
             maxLength={16}
             placeholderTextColor='lightgray'
             style={styles.textFieldSt}
@@ -337,7 +339,7 @@ const ETC010301 = () => {
       case 'pwChkNew':
         return (
           <TextField
-            placeholder='대소문자, 특수문자, 숫자 포함하여 8~16자'
+            placeholder={trMsg('MOBILE_000003', '대소문자, 특수문자, 숫자 포함하여 8~16자')}
             maxLength={16}
             placeholderTextColor='lightgray'
             style={styles.textFieldSt}
@@ -388,7 +390,7 @@ const ETC010301 = () => {
         </KeyboardAwareScrollView>
         <View style={[LVStyles.bottomButtonView]}>
           <LVButton
-            title='변경'
+            title={trMsg('MOBILE_000013', '변경')}
             onPress={handleRegister}
             buttonStyle={{
               flex: 1,

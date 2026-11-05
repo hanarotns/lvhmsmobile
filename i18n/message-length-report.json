@@ -1,0 +1,174 @@
+{
+  "column": "MSG_CONTENTS",
+  "limit": 200,
+  "charUsed": "B",
+  "databaseCharacterSet": "AL32UTF8",
+  "note": "VARCHAR2(200 BYTE), AL32UTF8 확인 완료. 초과 문구는 분할 등록하며 각 부분을 순서대로 연결하면 원문과 완전히 동일합니다.",
+  "splitMessages": [
+    {
+      "MSG_ID": "MOBILE_000162",
+      "parts": [
+        "MOBILE_000162",
+        "MOBILE_000162_P02"
+      ]
+    },
+    {
+      "MSG_ID": "MOBILE_000177",
+      "parts": [
+        "MOBILE_000177",
+        "MOBILE_000177_P02"
+      ]
+    },
+    {
+      "MSG_ID": "MOBILE_000181",
+      "parts": [
+        "MOBILE_000181",
+        "MOBILE_000181_P02"
+      ]
+    },
+    {
+      "MSG_ID": "MOBILE_000185",
+      "parts": [
+        "MOBILE_000185",
+        "MOBILE_000185_P02",
+        "MOBILE_000185_P03"
+      ]
+    },
+    {
+      "MSG_ID": "MOBILE_000212",
+      "parts": [
+        "MOBILE_000212",
+        "MOBILE_000212_P02"
+      ]
+    },
+    {
+      "MSG_ID": "MOBILE_000251",
+      "parts": [
+        "MOBILE_000251",
+        "MOBILE_000251_P02"
+      ]
+    },
+    {
+      "MSG_ID": "MOBILE_000252",
+      "parts": [
+        "MOBILE_000252",
+        "MOBILE_000252_P02"
+      ]
+    },
+    {
+      "MSG_ID": "MOBILE_000307",
+      "parts": [
+        "MOBILE_000307",
+        "MOBILE_000307_P02",
+        "MOBILE_000307_P03"
+      ]
+    },
+    {
+      "MSG_ID": "MOBILE_000485",
+      "parts": [
+        "MOBILE_000485",
+        "MOBILE_000485_P02"
+      ]
+    }
+  ],
+  "originalUtf8ByteOverflow": [
+    {
+      "MSG_ID": "MOBILE_000162",
+      "MSG_LANG": "KO",
+      "utf8ByteCount": 278,
+      "MSG_CONTENTS": "[ 미사용 연차유급휴가 사용시기 지정 통보서 ]에 통보일 당일 연차휴가임을 회사에 통보한 바, 귀하는 당일 회사에 노무제공 할 의무가 없고, 회사에서는 귀하의 노무수령을 거부하니, 즉시 퇴근하기 바랍니다."
+    },
+    {
+      "MSG_ID": "MOBILE_000162",
+      "MSG_LANG": "EN",
+      "utf8ByteCount": 282,
+      "MSG_CONTENTS": "As you have notified the company that the date of notification under the [Notice Designating Dates for Unused Paid Annual Leave] is a day of annual leave, you are not required to provide labor on that day. The company declines to accept your labor, so please leave work immediately."
+    },
+    {
+      "MSG_ID": "MOBILE_000177",
+      "MSG_LANG": "KO",
+      "utf8ByteCount": 217,
+      "MSG_CONTENTS": "※ 지정된 사용일에는 실제로 휴가를 사용하시기 바랍니다. 업무상 사정 등으로 지정일 변경이 필요한 경우에는 회사 규정에 따라 사전에 변경을 신청해 주십시오."
+    },
+    {
+      "MSG_ID": "MOBILE_000181",
+      "MSG_LANG": "KO",
+      "utf8ByteCount": 222,
+      "MSG_CONTENTS": "1. 제60조 제7항 본문의 규정에 의하여 사용자가 근로자별로 미사용 휴가 일수를 알려주고, 근로자가 그 사용시기를 정하여 사용자에게 통보하도록 서면으로 촉구할 것."
+    },
+    {
+      "MSG_ID": "MOBILE_000181",
+      "MSG_LANG": "EN",
+      "utf8ByteCount": 215,
+      "MSG_CONTENTS": "1. Under the main clause of Article 60(7), the employer shall notify each employee of the number of unused leave days and urge the employee in writing to specify when the leave will be taken and notify the employer."
+    },
+    {
+      "MSG_ID": "MOBILE_000185",
+      "MSG_LANG": "KO",
+      "utf8ByteCount": 420,
+      "MSG_CONTENTS": "2. 제1호의 규정에 의한 촉구에도 불구하고 근로자가 촉구를 받은 때부터 10일 이내에 미사용휴가의 전부 또는 일부의 사용 시기를 정하여 사용자에게 통보하지 아니한 경우에는 제60조 제7항 본문의 규정에 의한 기간이 끝나기 1개월 전까지 사용자가 미사용 휴가의 사용 시기를 정하여 근로자에게 서면으로 통보할 것."
+    },
+    {
+      "MSG_ID": "MOBILE_000185",
+      "MSG_LANG": "EN",
+      "utf8ByteCount": 365,
+      "MSG_CONTENTS": "2. If, despite the notice under item 1, the employee does not specify when all or part of the unused leave will be taken and notify the employer within 10 days of receiving the notice, the employer shall designate the dates of the unused leave and notify the employee in writing no later than one month before the period under the main clause of Article 60(7) ends."
+    },
+    {
+      "MSG_ID": "MOBILE_000212",
+      "MSG_LANG": "KO",
+      "utf8ByteCount": 271,
+      "MSG_CONTENTS": "귀하가 1차 연차사용 촉구를 받은 날부터 10일 이내에 미사용 연차휴가의 전부 또는 일부의 사용시기를 통보하지 아니하였으므로, 회사는 아래와 같이 미사용 연차휴가의 사용시기를 지정하여 통보합니다."
+    },
+    {
+      "MSG_ID": "MOBILE_000212",
+      "MSG_LANG": "EN",
+      "utf8ByteCount": 253,
+      "MSG_CONTENTS": "As you did not notify the company when all or part of your unused annual leave would be taken within 10 days of receiving the first annual leave notice, the company hereby designates and notifies you of the dates for your unused annual leave as follows."
+    },
+    {
+      "MSG_ID": "MOBILE_000251",
+      "MSG_LANG": "KO",
+      "utf8ByteCount": 252,
+      "MSG_CONTENTS": "등록이 안 되었을 경우 관련 법규에 의해 추후 회사가 임의 지정할 예정이며, 그럼에도 불구하고 사용하지 아니한 연차휴가는 향후 연차촉진대상이 됨을 알려드리오니 유념하시기 바랍니다."
+    },
+    {
+      "MSG_ID": "MOBILE_000251",
+      "MSG_LANG": "EN",
+      "utf8ByteCount": 226,
+      "MSG_CONTENTS": "If you do not register a plan, the company will designate dates later in accordance with the applicable rules. Please note that annual leave not taken despite such designation will be subject to subsequent leave-use promotion."
+    },
+    {
+      "MSG_ID": "MOBILE_000252",
+      "MSG_LANG": "KO",
+      "utf8ByteCount": 275,
+      "MSG_CONTENTS": "등록이 안되었을 경우 관련 법규에 의해 추후 회사가 임의 지정할 예정이며, 그럼에도 불구하고 사용하지 아니한 연차 유급휴가 일수에 대하여는 향후 연차촉진대상이 됨을 알려드리니 유념하시기 바랍니다."
+    },
+    {
+      "MSG_ID": "MOBILE_000252",
+      "MSG_LANG": "EN",
+      "utf8ByteCount": 231,
+      "MSG_CONTENTS": "If you do not register a plan, the company will designate dates later in accordance with the applicable rules. Please note that paid annual leave not taken despite such designation will be subject to subsequent leave-use promotion."
+    },
+    {
+      "MSG_ID": "MOBILE_000307",
+      "MSG_LANG": "KO",
+      "utf8ByteCount": 488,
+      "MSG_CONTENTS": "사용자가 제60조 제1항ᆞ제3항 및 제4항의 규정에 의한 유급휴가의 사용을 촉진하기 위하여 다음 각 호의 조치를 하였음에도 불구하고 근로자가 휴가를 사용하지 아니하여 제60조 제7항 본문의 규정에 따라 소멸된 경우에는 사용자는 그 미사용 휴가에 대하여 보상할 의무가 없으며, 제60조 제7항 단서의 규정에 의한 사용자의 귀책사유에 해당하지 아니하는 것으로 본다."
+    },
+    {
+      "MSG_ID": "MOBILE_000307",
+      "MSG_LANG": "EN",
+      "utf8ByteCount": 382,
+      "MSG_CONTENTS": "If the employer has taken the following measures to encourage the use of paid leave under Article 60(1), (3), and (4), but the employee has not taken the leave and it expires under the main clause of Article 60(7), the employer has no obligation to compensate for the unused leave. Such expiration shall not be deemed attributable to the employer under the proviso to Article 60(7)."
+    },
+    {
+      "MSG_ID": "MOBILE_000485",
+      "MSG_LANG": "EN",
+      "utf8ByteCount": 201,
+      "MSG_CONTENTS": "In accordance with Article 61 of the Labor Standards Act, the company hereby designates and notifies you of the dates for taking your unused paid annual leave as follows, in order to encourage its use."
+    }
+  ],
+  "characterOverflow": [],
+  "utf8ByteOverflow": []
+}

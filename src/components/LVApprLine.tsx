@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import * as icon from '@/src/assets/images';
 import Text from '@/src/components/CustomText';
 import LVStyles from '@/src/components/LVStyles';
@@ -7,6 +8,7 @@ import { Image, StyleSheet, View } from 'react-native';
 import LVColors from './LVColors';
 
 const LVApprLine = (props: any) => {
+  useLanguageVersion();
   const { data, mainColor, style, reqApproval } = props;
   return (
     <View
@@ -22,7 +24,11 @@ const LVApprLine = (props: any) => {
               {/* 결재 타입 */}
               <View style={styles.centerView}>
                 <View style={styles.apTypeNameView}>
-                  <Text style={styles.apTypeNameText}>{e?.AP_TYPE_NAME}</Text>
+                  <Text style={styles.apTypeNameText}>
+                    {e?.AP_TYPE === 'SP'
+                      ? trMsg('MOBILE_000558', '상신')
+                      : e?.AP_TYPE_NAME}
+                  </Text>
                 </View>
               </View>
               {/* 결재자 이름 */}

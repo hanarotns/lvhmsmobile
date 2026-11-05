@@ -1,0 +1,4625 @@
+{
+  "description": "모바일 전용 MSG_ID별 KO/EN 등록 초안입니다. 영문을 검토한 뒤 DB에 등록합니다.",
+  "messages": [
+    {
+      "MSG_ID": "MOBILE_000001",
+      "KO": "총 {value1} 시간",
+      "EN": "Total: {value1} hours",
+      "PARAMETERS": ["value1"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000002",
+      "KO": "결재선을 선택하세요",
+      "EN": "Please select an approval line.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000003",
+      "KO": "대소문자, 특수문자, 숫자 포함하여 8~16자",
+      "EN": "8–16 characters, including uppercase and lowercase letters, numbers, and special characters",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000004",
+      "KO": "신청하기",
+      "EN": "Apply",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000005",
+      "KO": "아니오",
+      "EN": "No",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000006",
+      "KO": "예",
+      "EN": "Yes",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000007",
+      "KO": "우측버튼을 선택하세요.",
+      "EN": "Please select the button on the right.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000008",
+      "KO": "일",
+      "EN": "days",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000009",
+      "KO": "종류",
+      "EN": "Type",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000010",
+      "KO": "종류를 선택하세요",
+      "EN": "Please select a type.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000011",
+      "KO": "반려내용을 입력하세요",
+      "EN": "Please enter the rejection details.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000012",
+      "KO": "반려사유를 입력하세요.",
+      "EN": "Please enter a reason for rejection.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000013",
+      "KO": "변경",
+      "EN": "Change",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000014",
+      "KO": "서비스 준비중입니다.",
+      "EN": "This service is coming soon.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000015",
+      "KO": "선택하세요.",
+      "EN": "Please select.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000016",
+      "KO": "인증번호 6자리 입력",
+      "EN": "Enter the 6-digit verification code",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000017",
+      "KO": "인증번호 발송 중 오류가 발생했습니다.",
+      "EN": "An error occurred while sending the verification code.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000018",
+      "KO": "인증번호가 발송되었습니다.",
+      "EN": "The verification code has been sent.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000019",
+      "KO": "인증번호가 확인되었습니다.",
+      "EN": "The verification code has been verified.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000020",
+      "KO": "인증요청",
+      "EN": "Request Verification",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000021",
+      "KO": "총 {value1} 일",
+      "EN": "Total: {value1} days",
+      "PARAMETERS": ["value1"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000022",
+      "KO": "파일 크기는 5MB 이하여야 합니다.",
+      "EN": "The file must be 5 MB or smaller.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000023",
+      "KO": "확인되었습니다.",
+      "EN": "Verified.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000024",
+      "KO": "휴대폰 번호를 입력하세요.",
+      "EN": "Please enter your mobile number.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000025",
+      "KO": "yyyy년 M월",
+      "EN": "MMM yyyy",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000026",
+      "KO": "(직인생략)",
+      "EN": "(Official seal omitted)",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000027",
+      "KO": "{value1} 상세",
+      "EN": "{value1} Details",
+      "PARAMETERS": ["value1"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000028",
+      "KO": "{value1} 업로드 실패",
+      "EN": "Failed to upload {value1}",
+      "PARAMETERS": ["value1"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000029",
+      "KO": "가져오기",
+      "EN": "Import",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000030",
+      "KO": "기초데이터 미설정",
+      "EN": "Basic data has not been configured.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000031",
+      "KO": "대/소문자, 숫자, 특수문자를 포함한 8~16자여야 합니다.",
+      "EN": "Use 8–16 characters, including uppercase and lowercase letters, numbers, and special characters.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000032",
+      "KO": "동일한 휴가 유형만 선택할 수 있습니다.",
+      "EN": "You can only select the same leave type.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000033",
+      "KO": "문서번호",
+      "EN": "Document Number",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000034",
+      "KO": "변경정보",
+      "EN": "Change Details",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000035",
+      "KO": "비밀번호 변경",
+      "EN": "Change Password",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000036",
+      "KO": "비밀번호 찾기",
+      "EN": "Forgot Password",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000037",
+      "KO": "비밀번호가 일치하지 않습니다.",
+      "EN": "The passwords do not match.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000038",
+      "KO": "선택되었습니다.",
+      "EN": "Selected.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000039",
+      "KO": "선택된 신청정보가 없습니다.",
+      "EN": "No request has been selected.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000040",
+      "KO": "설정으로 이동",
+      "EN": "Go to Settings",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000041",
+      "KO": "시간외 예정 신청하기",
+      "EN": "Request Planned Overtime",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000042",
+      "KO": "신청정보를 선택하세요",
+      "EN": "Please select a request.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000043",
+      "KO": "아이디",
+      "EN": "User ID",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000044",
+      "KO": "업로드할 파일이 없습니다.",
+      "EN": "There are no files to upload.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000045",
+      "KO": "연차 신청 가능 일자가 아닙니다! \n * 신청 가능 기간: {value1}~{value2}",
+      "EN": "Annual leave cannot be requested for this date.\n* Request period: {value1}–{value2}",
+      "PARAMETERS": ["value1", "value2"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000046",
+      "KO": "월누적",
+      "EN": "Monthly Total",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000047",
+      "KO": "이미 선택한 휴가일자입니다!",
+      "EN": "This leave date has already been selected.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000048",
+      "KO": "인증번호를 정확하게 다시 입력해 주세요.",
+      "EN": "Please enter the correct verification code again.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000049",
+      "KO": "입력값을 다시 확인해주세요.",
+      "EN": "Please check the entered information.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000050",
+      "KO": "저장하시겠어요?",
+      "EN": "Would you like to save?",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000051",
+      "KO": "적용 일수",
+      "EN": "Applicable Days",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000052",
+      "KO": "주누적",
+      "EN": "Weekly Total",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000053",
+      "KO": "캘린더",
+      "EN": "Calendar",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000054",
+      "KO": "파일 삭제 중 오류가 발생했습니다.",
+      "EN": "An error occurred while deleting the file.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000055",
+      "KO": "파일 업로드 중...",
+      "EN": "Uploading file…",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000056",
+      "KO": "파일 업로드가 완료되었습니다.",
+      "EN": "The file has been uploaded.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000057",
+      "KO": "파일을 선택하는 중 오류가 발생했습니다.",
+      "EN": "An error occurred while selecting the file.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000058",
+      "KO": "파일이 삭제되었습니다.",
+      "EN": "The file has been deleted.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000059",
+      "KO": "하나로에이",
+      "EN": "Hanaro A",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000060",
+      "KO": "회원가입",
+      "EN": "Sign Up",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000061",
+      "KO": "휴가 신청하기",
+      "EN": "Request Leave",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000062",
+      "KO": "휴가일자를 선택하세요!",
+      "EN": "Please select a leave date.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000063",
+      "KO": "휴가일자와 종류를 추가하세요.",
+      "EN": "Please add a leave date and type.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000064",
+      "KO": "휴대폰 번호",
+      "EN": "Mobile Number",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000065",
+      "KO": "휴대폰 번호 형식이 올바르지 않습니다.",
+      "EN": "The mobile number format is invalid.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000066",
+      "KO": "휴대폰 인증 완료",
+      "EN": "Mobile verification completed",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000067",
+      "KO": "휴대폰 인증이 필요합니다.",
+      "EN": "Mobile verification is required.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000068",
+      "KO": "(촉진/신청)",
+      "EN": "(Promotion / Request)",
+      "PARAMETERS": [],
+      "STATUS": "노무 문구 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000069",
+      "KO": "[ 관련 : 근로기준법 제 61조 ]",
+      "EN": "[Reference: Article 61 of the Labor Standards Act]",
+      "PARAMETERS": [],
+      "STATUS": "노무 문구 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000070",
+      "KO": "{value1}\n관리자에게 문의하세요.",
+      "EN": "{value1}\nPlease contact your administrator.",
+      "PARAMETERS": ["value1"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000071",
+      "KO": "{value1} 시간",
+      "EN": "{value1} hours",
+      "PARAMETERS": ["value1"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000072",
+      "KO": "{value1}년 {value2}월",
+      "EN": "{value1}-{value2}",
+      "PARAMETERS": ["value1", "value2"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000073",
+      "KO": "{value1}님\n안녕하세요.",
+      "EN": "Hello,\n{value1}.",
+      "PARAMETERS": ["value1"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000074",
+      "KO": "강함",
+      "EN": "Strong",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000075",
+      "KO": "개인별 결재선 관리",
+      "EN": "Personal Approval Lines",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000076",
+      "KO": "개인별 결재선 상세",
+      "EN": "Approval Line Details",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000077",
+      "KO": "개인별 결재선 생성",
+      "EN": "Create Approval Line",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000078",
+      "KO": "개인정보 표시 여부",
+      "EN": "Show Personal Information",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000079",
+      "KO": "개인정보이용",
+      "EN": "Use of Personal Information",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000080",
+      "KO": "결재 현황",
+      "EN": "Approvals",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000081",
+      "KO": "공가종류",
+      "EN": "Official Leave Type",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000082",
+      "KO": "공가종류를 선택하세요",
+      "EN": "Please select an official leave type.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000083",
+      "KO": "근무시작가능일",
+      "EN": "Available Start Date",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000084",
+      "KO": "근무현황",
+      "EN": "Work Status",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000085",
+      "KO": "근무희망일",
+      "EN": "Preferred Work Date",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000086",
+      "KO": "급여 조회",
+      "EN": "Payroll",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000087",
+      "KO": "급여 조회 인증",
+      "EN": "Payroll Verification",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000088",
+      "KO": "기타공제",
+      "EN": "Other Deductions",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000089",
+      "KO": "로그인",
+      "EN": "Sign In",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000090",
+      "KO": "마이 페이지",
+      "EN": "My Page",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000091",
+      "KO": "미표시",
+      "EN": "Hidden",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000092",
+      "KO": "법인을 선택하세요.",
+      "EN": "Please select a company.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000093",
+      "KO": "보통",
+      "EN": "Medium",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000094",
+      "KO": "비밀번호",
+      "EN": "Password",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000095",
+      "KO": "비밀번호 강도: {value1}",
+      "EN": "Password strength: {value1}",
+      "PARAMETERS": ["value1"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000096",
+      "KO": "비밀번호 확인을 입력하세요.",
+      "EN": "Please confirm your password.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000097",
+      "KO": "비밀번호가 일치합니다.",
+      "EN": "The passwords match.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000098",
+      "KO": "비밀번호를 입력하세요.",
+      "EN": "Please enter your password.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000099",
+      "KO": "사용 일수",
+      "EN": "Days Used",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000100",
+      "KO": "새 비밀번호",
+      "EN": "New Password",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000101",
+      "KO": "새 비밀번호 확인",
+      "EN": "Confirm New Password",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000102",
+      "KO": "성명",
+      "EN": "Full Name",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000103",
+      "KO": "시간외 현황",
+      "EN": "Overtime",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000104",
+      "KO": "시간외 현황 상세",
+      "EN": "Overtime Details",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000105",
+      "KO": "시간외 확정 신청하기",
+      "EN": "Confirm Overtime Request",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000106",
+      "KO": "시작일시",
+      "EN": "Start Date and Time",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000107",
+      "KO": "식대공제",
+      "EN": "Meal Deductions",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000108",
+      "KO": "신청 연차",
+      "EN": "Requested Annual Leave",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000109",
+      "KO": "신청 일수",
+      "EN": "Requested Days",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000110",
+      "KO": "야간근로수당",
+      "EN": "Night Work Allowance",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000111",
+      "KO": "약함",
+      "EN": "Weak",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000112",
+      "KO": "연장근로수당",
+      "EN": "Overtime Allowance",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000113",
+      "KO": "연차부여일이 미설정되었습니다.\n인사팀에 문의하세요.",
+      "EN": "The annual leave allocation date has not been configured.\nPlease contact HR.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000114",
+      "KO": "연차사용예정 신청하기",
+      "EN": "Plan Annual Leave",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000115",
+      "KO": "예정번호",
+      "EN": "Plan Number",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000116",
+      "KO": "외",
+      "EN": "and others",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000117",
+      "KO": "외근등록",
+      "EN": "Off-site Work",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000118",
+      "KO": "원",
+      "EN": "KRW",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000119",
+      "KO": "위치 서비스",
+      "EN": "Location Services",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000120",
+      "KO": "위치기반서비스이용 동의",
+      "EN": "Consent to Location-Based Services",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000121",
+      "KO": "이름을 입력하세요.",
+      "EN": "Please enter your name.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000122",
+      "KO": "이미지",
+      "EN": "Image",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000123",
+      "KO": "이용약관",
+      "EN": "Terms of Use",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000124",
+      "KO": "이후 연차",
+      "EN": "Subsequent Annual Leave",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000125",
+      "KO": "인증번호 6자리를 입력하세요.",
+      "EN": "Please enter the 6-digit verification code.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000126",
+      "KO": "인증번호를 입력하세요.",
+      "EN": "Please enter the verification code.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000127",
+      "KO": "인터넷 연결 확인",
+      "EN": "Check Your Internet Connection",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000128",
+      "KO": "일 임을 알려드립니다.",
+      "EN": "days, as notified.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000129",
+      "KO": "입력란을 모두 작성하세요.",
+      "EN": "Please complete all fields.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000130",
+      "KO": "입사기록카드",
+      "EN": "Personnel Record",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000131",
+      "KO": "잔여 연차",
+      "EN": "Remaining Annual Leave",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000132",
+      "KO": "잔여 일수",
+      "EN": "Remaining Days",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000133",
+      "KO": "전자 출입증",
+      "EN": "Digital Access Pass",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000134",
+      "KO": "정상적으로 로그아웃 되었습니다.",
+      "EN": "Signed out successfully.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000135",
+      "KO": "정상적으로 저장되었습니다.",
+      "EN": "Saved successfully.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000136",
+      "KO": "제출처",
+      "EN": "Recipient",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000137",
+      "KO": "종료일시",
+      "EN": "End Date and Time",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000138",
+      "KO": "주의",
+      "EN": "Caution",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000139",
+      "KO": "증명서 신청하기",
+      "EN": "Request a Certificate",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000140",
+      "KO": "첨부파일 미리보기",
+      "EN": "Attachment Preview",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000141",
+      "KO": "첨부파일을 선택하세요.",
+      "EN": "Please select an attachment.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000142",
+      "KO": "첨부파일을 추가하세요",
+      "EN": "Please add an attachment.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000143",
+      "KO": "총",
+      "EN": "Total",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000144",
+      "KO": "최근 출입",
+      "EN": "Recent Access",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000145",
+      "KO": "추가",
+      "EN": "Add",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000146",
+      "KO": "출입하기",
+      "EN": "Enter",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000147",
+      "KO": "파일",
+      "EN": "File",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000148",
+      "KO": "표시",
+      "EN": "Show",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000149",
+      "KO": "확인 버튼을 눌러주세요.",
+      "EN": "Please tap Confirm.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000150",
+      "KO": "휴가 신청 내용을 입력하세요",
+      "EN": "Please enter the leave request details.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000151",
+      "KO": "휴가 현황",
+      "EN": "Leave",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000152",
+      "KO": "휴가 현황 상세",
+      "EN": "Leave Details",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000153",
+      "KO": "휴가내용을 입력하세요.",
+      "EN": "Please enter the leave details.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000154",
+      "KO": "휴대폰 인증을 완료해주세요.",
+      "EN": "Please complete mobile verification.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000155",
+      "KO": "휴일근로(특근)수당",
+      "EN": "Holiday Work Allowance",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000156",
+      "KO": " 외 {value1} 건",
+      "EN": " and {value1} more",
+      "PARAMETERS": ["value1"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000157",
+      "KO": " 재알림",
+      "EN": " Remind Again",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000158",
+      "KO": "({value1}차)",
+      "EN": "(Round {value1})",
+      "PARAMETERS": ["value1"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000159",
+      "KO": "(1차 사용촉진",
+      "EN": "(First leave-use promotion",
+      "PARAMETERS": [],
+      "STATUS": "노무 문구 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000160",
+      "KO": "(2차 사용촉진)",
+      "EN": "(Second leave-use promotion)",
+      "PARAMETERS": [],
+      "STATUS": "노무 문구 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000161",
+      "KO": "[ 관련법령 : 근로기준법 제61조 ]",
+      "EN": "[Relevant provision: Article 61 of the Labor Standards Act]",
+      "PARAMETERS": [],
+      "STATUS": "노무 문구 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000162",
+      "KO": "[ 미사용 연차유급휴가 사용시기 지정 통보서 ]에 통보일 당일 연차휴가임을 회사에 통보한 바, 귀하는 당일 회사에 노무제공 할 의무가 없고, 회사에서는 귀하의 노무수령을 거부하니, 즉시 퇴근하기 바랍니다.",
+      "EN": "As you have notified the company that the date of notification under the [Notice Designating Dates for Unused Paid Annual Leave] is a day of annual leave, you are not required to provide labor on that day. The company declines to accept your labor, so please leave work immediately.",
+      "PARAMETERS": [],
+      "STATUS": "노무 문구 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000163",
+      "KO": "[연차사용예정]",
+      "EN": "[Planned Annual Leave]",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000164",
+      "KO": "[필수] 개인정보 수집 및 이용",
+      "EN": "[Required] Collection and Use of Personal Information",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000165",
+      "KO": "[필수] 이용약관",
+      "EN": "[Required] Terms of Use",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000166",
+      "KO": "{value1}\n연차부여일이 미설정되었습니다.\n인사팀에 문의하세요.",
+      "EN": "{value1}\nThe annual leave allocation date has not been configured.\nPlease contact HR.",
+      "PARAMETERS": ["value1"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000167",
+      "KO": "{value1} 기록되었습니다!",
+      "EN": "{value1} has been recorded.",
+      "PARAMETERS": ["value1"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000168",
+      "KO": "{value1} 기준\n연차발생 일수",
+      "EN": "Annual leave accrued\nas of {value1}",
+      "PARAMETERS": ["value1"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000169",
+      "KO": "{value1}님 \n연차사용계획 현황입니다.",
+      "EN": "{value1},\nhere is your annual leave plan.",
+      "PARAMETERS": ["value1"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000170",
+      "KO": "{value1}원",
+      "EN": "KRW {value1}",
+      "PARAMETERS": ["value1"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000171",
+      "KO": "{value1}일",
+      "EN": "{value1} days",
+      "PARAMETERS": ["value1"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000172",
+      "KO": "* 정규",
+      "EN": "* Scheduled",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000173",
+      "KO": "※ 반경 외 기록은 유효하지 않습니다",
+      "EN": "Records made outside the designated radius are not valid.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000174",
+      "KO": "※ 이 문서는 다운로드하여 확인할 수 있습니다.",
+      "EN": "You can download this document to view it.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000175",
+      "KO": "※ 적용일수는 법정 및 약정연차를 포함.",
+      "EN": "Applicable days include statutory and contractual annual leave.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000176",
+      "KO": "※ 주소는 인사정보를 가져와 자동입력됩니다. 정보가 다를 경우 인사팀에 요청하시어 정정하시기 바랍니다.",
+      "EN": "Your address is filled in automatically from your personnel record. If it is incorrect, please ask HR to update it.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000177",
+      "KO": "※ 지정된 사용일에는 실제로 휴가를 사용하시기 바랍니다. 업무상 사정 등으로 지정일 변경이 필요한 경우에는 회사 규정에 따라 사전에 변경을 신청해 주십시오.",
+      "EN": "Please take leave on the designated dates. If you need to change a date for work-related or other reasons, request the change in advance in accordance with company policy.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000178",
+      "KO": "※ 촉진일수=법정연차({value1}일)+약정연차({value2}일)",
+      "EN": "Leave-use promotion days = statutory annual leave ({value1} days) + contractual annual leave ({value2} days)",
+      "PARAMETERS": ["value1", "value2"],
+      "STATUS": "노무 문구 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000179",
+      "KO": "※ 해당연차는 법정 및 약정연차를 포함.",
+      "EN": "This annual leave includes statutory and contractual annual leave.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000180",
+      "KO": "<개정2012.02.01,2017.11.28>",
+      "EN": "<Amended February 1, 2012 and November 28, 2017>",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000181",
+      "KO": "1. 제60조 제7항 본문의 규정에 의하여 사용자가 근로자별로 미사용 휴가 일수를 알려주고, 근로자가 그 사용시기를 정하여 사용자에게 통보하도록 서면으로 촉구할 것.",
+      "EN": "1. Under the main clause of Article 60(7), the employer shall notify each employee of the number of unused leave days and urge the employee in writing to specify when the leave will be taken and notify the employer.",
+      "PARAMETERS": [],
+      "STATUS": "노무 문구 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000182",
+      "KO": "1차 촉구에 따른 사용계획 회신기한",
+      "EN": "Deadline to Respond with a Leave Plan After the First Notice",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000183",
+      "KO": "1차 촉구일",
+      "EN": "First Notice Date",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000184",
+      "KO": "1차촉진",
+      "EN": "First Leave-Use Promotion",
+      "PARAMETERS": [],
+      "STATUS": "노무 문구 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000185",
+      "KO": "2. 제1호의 규정에 의한 촉구에도 불구하고 근로자가 촉구를 받은 때부터 10일 이내에 미사용휴가의 전부 또는 일부의 사용 시기를 정하여 사용자에게 통보하지 아니한 경우에는 제60조 제7항 본문의 규정에 의한 기간이 끝나기 1개월 전까지 사용자가 미사용 휴가의 사용 시기를 정하여 근로자에게 서면으로 통보할 것.",
+      "EN": "2. If, despite the notice under item 1, the employee does not specify when all or part of the unused leave will be taken and notify the employer within 10 days of receiving the notice, the employer shall designate the dates of the unused leave and notify the employee in writing no later than one month before the period under the main clause of Article 60(7) ends.",
+      "PARAMETERS": [],
+      "STATUS": "노무 문구 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000186",
+      "KO": "2차 인증",
+      "EN": "Additional Verification",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000187",
+      "KO": "2차촉진",
+      "EN": "Second Leave-Use Promotion",
+      "PARAMETERS": [],
+      "STATUS": "노무 문구 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000188",
+      "KO": "30분 이상 차이가 있어요.",
+      "EN": "The difference is 30 minutes or more.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000189",
+      "KO": "간편로그인",
+      "EN": "Remember Me",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000190",
+      "KO": "개인 이메일",
+      "EN": "Personal Email",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000191",
+      "KO": "건강보험",
+      "EN": "Health Insurance",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000192",
+      "KO": "건강보험정산",
+      "EN": "Health Insurance Adjustment",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000193",
+      "KO": "결재선 등록",
+      "EN": "Add Approval Line",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000194",
+      "KO": "결재선 삭제",
+      "EN": "Delete Approval Line",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000195",
+      "KO": "결재선 설정",
+      "EN": "Approval Line Settings",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000196",
+      "KO": "결재선 이름을 입력하세요",
+      "EN": "Please enter an approval line name.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000197",
+      "KO": "결재선 이름을 입력하세요.",
+      "EN": "Please enter an approval line name.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000198",
+      "KO": "결재자 지정",
+      "EN": "Assign Approver",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000199",
+      "KO": "결재자를 선택하세요",
+      "EN": "Please select an approver.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000200",
+      "KO": "결재자를 지정하세요",
+      "EN": "Please assign an approver.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000201",
+      "KO": "결재할 문서",
+      "EN": "Documents Awaiting Approval",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000202",
+      "KO": "경력을 입력해주세요.",
+      "EN": "Please enter your work experience.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000203",
+      "KO": "계산 내역",
+      "EN": "Calculation Details",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000204",
+      "KO": "계정에 등록된 휴대폰번호와 상이합니다.\n관리자에게 문의하세요.",
+      "EN": "This number does not match the mobile number registered to your account.\nPlease contact your administrator.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000205",
+      "KO": "고용보험",
+      "EN": "Employment Insurance",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000206",
+      "KO": "공고 선택",
+      "EN": "Select Job Posting",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000207",
+      "KO": "공고를 선택하세요",
+      "EN": "Please select a job posting.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000208",
+      "KO": "공고명",
+      "EN": "Job Posting Title",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000209",
+      "KO": "공제 내역",
+      "EN": "Deduction Details",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000210",
+      "KO": "공제합계액",
+      "EN": "Total Deductions",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000211",
+      "KO": "국민연금",
+      "EN": "National Pension",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000212",
+      "KO": "귀하가 1차 연차사용 촉구를 받은 날부터 10일 이내에 미사용 연차휴가의 전부 또는 일부의 사용시기를 통보하지 아니하였으므로, 회사는 아래와 같이 미사용 연차휴가의 사용시기를 지정하여 통보합니다.",
+      "EN": "As you did not notify the company when all or part of your unused annual leave would be taken within 10 days of receiving the first annual leave notice, the company hereby designates and notifies you of the dates for your unused annual leave as follows.",
+      "PARAMETERS": [],
+      "STATUS": "노무 문구 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000213",
+      "KO": "귀하는 근로기준법 제61조(연차 유급휴가 사용촉진)에 의거 회사에 제출한",
+      "EN": "In accordance with Article 61 of the Labor Standards Act (Promotion of Use of Annual Paid Leave), you submitted to the company",
+      "PARAMETERS": [],
+      "STATUS": "노무 문구 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000214",
+      "KO": "근로기준법 제61조에 의거,",
+      "EN": "In accordance with Article 61 of the Labor Standards Act,",
+      "PARAMETERS": [],
+      "STATUS": "노무 문구 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000215",
+      "KO": "근무 중인 사업장과 지원 상태를 확인할 수 있습니다.",
+      "EN": "You can check your current workplace and application status.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000216",
+      "KO": "근무조건",
+      "EN": "Working Conditions",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000217",
+      "KO": "근무지 반경에서 벗어나 있어요",
+      "EN": "You are outside the workplace radius.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000218",
+      "KO": "근태공제",
+      "EN": "Attendance Deductions",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000219",
+      "KO": "급여리스트 확인을 위한 \n{value1}님의 비밀번호를 인증하세요",
+      "EN": "Verify your password, {value1},\nto view your payroll records.",
+      "PARAMETERS": ["value1"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000220",
+      "KO": "급여지급(예정)일",
+      "EN": "Payroll Payment Date (Scheduled)",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000221",
+      "KO": "기간",
+      "EN": "Period",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000222",
+      "KO": "기기의 위치 서비스를 켜주세요.",
+      "EN": "Please enable location services on your device.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000223",
+      "KO": "기기의 위치 서비스를 켜주세요.\n\n설정 > 개인정보 보호 및 보안 > 위치 서비스에서 위치 서비스를 켜주세요.",
+      "EN": "Please enable location services on your device.\n\nGo to Settings > Privacy & Security > Location Services.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000224",
+      "KO": "기록이 있어요",
+      "EN": "A record already exists.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000225",
+      "KO": "기본급",
+      "EN": "Base Pay",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000226",
+      "KO": "기본정보",
+      "EN": "Basic Information",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000227",
+      "KO": "기존 신청정보의 건수({value1} 건)와 동일해야합니다.",
+      "EN": "The number of entries must match the original request ({value1} entries).",
+      "PARAMETERS": ["value1"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000228",
+      "KO": "기타 첨부파일",
+      "EN": "Other Attachments",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000229",
+      "KO": "기타수당",
+      "EN": "Other Allowances",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000230",
+      "KO": "까지",
+      "EN": "until",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000231",
+      "KO": "까지 미사용 연차휴가의 사용계획을 본 App을 통해 등록하실 것을 촉구하는 바입니다.",
+      "EN": "Please register your plan for using unused annual leave through this app by the deadline.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000232",
+      "KO": "나를 결재자로 추가할 수 없습니다.",
+      "EN": "You cannot add yourself as an approver.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000233",
+      "KO": "날짜를 선택해주세요.",
+      "EN": "Please select a date.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000234",
+      "KO": "남성",
+      "EN": "Male",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000235",
+      "KO": "내 결재선을 선택하세요!",
+      "EN": "Please select one of your approval lines.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000236",
+      "KO": "내용을 입력하세요",
+      "EN": "Please enter the details.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000237",
+      "KO": "노무수령거부통지서",
+      "EN": "Notice of Refusal to Accept Labor",
+      "PARAMETERS": [],
+      "STATUS": "노무 문구 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000238",
+      "KO": "님 결재 현황입니다.",
+      "EN": ", here are your approvals.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000239",
+      "KO": "님 시간외 현황입니다.",
+      "EN": ", here is your overtime status.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000240",
+      "KO": "님 연차예정 현황입니다.",
+      "EN": ", here is your planned annual leave.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000241",
+      "KO": "님 증명서 현황입니다.",
+      "EN": ", here are your certificates.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000242",
+      "KO": "님 휴가 현황입니다.",
+      "EN": ", here is your leave status.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000243",
+      "KO": "다시 시도",
+      "EN": "Try Again",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000244",
+      "KO": "다운로드하여 확인",
+      "EN": "Download to View",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000245",
+      "KO": "다음",
+      "EN": "Next",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000246",
+      "KO": "대상 연차 내역",
+      "EN": "Applicable Annual Leave Details",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000247",
+      "KO": "동 기한 내에",
+      "EN": "within the specified period",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000248",
+      "KO": "동 기한내에",
+      "EN": "within the specified period",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000249",
+      "KO": "등록된 결재선이 없습니다.",
+      "EN": "No approval lines have been registered.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000250",
+      "KO": "등록된 정보가 없습니다.",
+      "EN": "No information has been registered.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000251",
+      "KO": "등록이 안 되었을 경우 관련 법규에 의해 추후 회사가 임의 지정할 예정이며, 그럼에도 불구하고 사용하지 아니한 연차휴가는 향후 연차촉진대상이 됨을 알려드리오니 유념하시기 바랍니다.",
+      "EN": "If you do not register a plan, the company will designate dates later in accordance with the applicable rules. Please note that annual leave not taken despite such designation will be subject to subsequent leave-use promotion.",
+      "PARAMETERS": [],
+      "STATUS": "노무 문구 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000252",
+      "KO": "등록이 안되었을 경우 관련 법규에 의해 추후 회사가 임의 지정할 예정이며, 그럼에도 불구하고 사용하지 아니한 연차 유급휴가 일수에 대하여는 향후 연차촉진대상이 됨을 알려드리니 유념하시기 바랍니다.",
+      "EN": "If you do not register a plan, the company will designate dates later in accordance with the applicable rules. Please note that paid annual leave not taken despite such designation will be subject to subsequent leave-use promotion.",
+      "PARAMETERS": [],
+      "STATUS": "노무 문구 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000253",
+      "KO": "로그아웃",
+      "EN": "Sign Out",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000254",
+      "KO": "로그인 보호를 위해\n등록된 휴대폰 번호로 본인 확인을 진행합니다.",
+      "EN": "To protect your account,\nwe will verify your identity using your registered mobile number.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000255",
+      "KO": "로그인 아이디로 사용됩니다.",
+      "EN": "will be used as your sign-in ID.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000256",
+      "KO": "마이홈",
+      "EN": "My Home",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000257",
+      "KO": "메모",
+      "EN": "Memo",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000258",
+      "KO": "면제인 경우 입력해주세요.",
+      "EN": "Please enter the reason if you are exempt.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000259",
+      "KO": "목록을 불러오는 중입니다.",
+      "EN": "Loading the list…",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000260",
+      "KO": "문자로 받은 인증번호 6자리를 입력해주세요.",
+      "EN": "Please enter the 6-digit verification code sent by SMS.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000261",
+      "KO": "미사용 연차 일수",
+      "EN": "Unused Annual Leave Days",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000262",
+      "KO": "미사용 연차유급휴 일수의 사용 시기를 지정하고 nPortal시스템을 통하여 사용예정 등록하실 것을 촉구하는 바입니다.",
+      "EN": "Please specify when your unused paid annual leave will be taken and register the planned dates in nPortal.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000263",
+      "KO": "미사용 연차유급휴가 사용촉진 통지",
+      "EN": "Notice Encouraging Use of Unused Paid Annual Leave",
+      "PARAMETERS": [],
+      "STATUS": "노무 문구 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000264",
+      "KO": "미사용 연차휴가 사용시기 지정 촉구서",
+      "EN": "Request to Specify Dates for Unused Annual Leave",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000265",
+      "KO": "미사용 연차휴가 사용시기 지정 통보서",
+      "EN": "Notice Designating Dates for Unused Annual Leave",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000266",
+      "KO": "미사용연차\n(연차촉진 대상)",
+      "EN": "Unused Annual Leave\n(Subject to Leave-Use Promotion)",
+      "PARAMETERS": [],
+      "STATUS": "노무 문구 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000267",
+      "KO": "미사용연차(연차촉진 대상 연차)",
+      "EN": "Unused Annual Leave (Subject to Leave-Use Promotion)",
+      "PARAMETERS": [],
+      "STATUS": "노무 문구 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000268",
+      "KO": "미확인",
+      "EN": "Not Verified",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000269",
+      "KO": "반경여부",
+      "EN": "Within Radius",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000270",
+      "KO": "발급번호",
+      "EN": "Issue Number",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000271",
+      "KO": "발송 중...",
+      "EN": "Sending…",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000272",
+      "KO": "발송시간 :",
+      "EN": "Sent at:",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000273",
+      "KO": "법인 선택",
+      "EN": "Select Company",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000274",
+      "KO": "법인을 먼저 선택하세요.",
+      "EN": "Please select a company first.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000275",
+      "KO": "변경 내역이 없습니다.",
+      "EN": "There are no changes.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000276",
+      "KO": "변경/취소된 내용이 없습니다.",
+      "EN": "There are no changed or canceled details.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000277",
+      "KO": "변경사유",
+      "EN": "Reason for Change",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000278",
+      "KO": "변경사유를 입력하세요",
+      "EN": "Please enter a reason for change.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000279",
+      "KO": "변경사유를 입력하세요.",
+      "EN": "Please enter a reason for change.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000280",
+      "KO": "병역 면제사유",
+      "EN": "Reason for Military Service Exemption",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000281",
+      "KO": "병역 시작일",
+      "EN": "Military Service Start Date",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000282",
+      "KO": "병역 종료일",
+      "EN": "Military Service End Date",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000283",
+      "KO": "병역정보",
+      "EN": "Military Service Information",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000284",
+      "KO": "보훈정보",
+      "EN": "Veterans Benefits Information",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000285",
+      "KO": "복지 및 혜택",
+      "EN": "Benefits and Perks",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000286",
+      "KO": "본 통지서를 수령하고도 귀하가 노무를 제공할지라도 회사는 동법에 의거 귀하의 연차일수에서 하루를 공제하니 이점 유념하기 바랍니다.",
+      "EN": "Please note that even if you provide labor after receiving this notice, the company will deduct one day from your annual leave entitlement under the same Act.",
+      "PARAMETERS": [],
+      "STATUS": "노무 문구 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000287",
+      "KO": "본인 확인 후 새 비밀번호를 설정해주세요.",
+      "EN": "Please verify your identity and set a new password.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000288",
+      "KO": "부여일자",
+      "EN": "Allocation Date",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000289",
+      "KO": "불러오는 중...",
+      "EN": "Loading…",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000290",
+      "KO": "비고를 입력해주세요.",
+      "EN": "Please enter any remarks.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000291",
+      "KO": "비밀번호 변경 중 오류가 발생했습니다.",
+      "EN": "An error occurred while changing your password.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000292",
+      "KO": "비밀번호 변경이 완료되었습니다.",
+      "EN": "Your password has been changed.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000293",
+      "KO": "비밀번호 재설정",
+      "EN": "Reset Password",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000294",
+      "KO": "비밀번호 재설정 중 오류가 발생했습니다.",
+      "EN": "An error occurred while resetting your password.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000295",
+      "KO": "비밀번호 확인",
+      "EN": "Confirm Password",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000296",
+      "KO": "비밀번호가 재설정되었습니다.",
+      "EN": "Your password has been reset.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000297",
+      "KO": "비밀번호는 대문자, 소문자, 숫자, 특수문자를 포함한 8~16자로 입력해주세요.",
+      "EN": "Please use 8–16 characters, including uppercase letters, lowercase letters, numbers, and special characters.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000298",
+      "KO": "비밀번호를 입력하세요",
+      "EN": "Please enter your password.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000299",
+      "KO": "비밀번호를 입력해주세요.",
+      "EN": "Please enter your password.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000300",
+      "KO": "비콘 목록을 불러오지 못했습니다.",
+      "EN": "Could not load the beacon list.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000301",
+      "KO": "사용 가능한 비밀번호입니다.",
+      "EN": "This password can be used.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000302",
+      "KO": "사용 가능한 연차 유급 휴가일수는",
+      "EN": "Your available paid annual leave entitlement is",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000303",
+      "KO": "사용시기 지정 내용",
+      "EN": "Designated Leave Dates",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000304",
+      "KO": "사용연차\n({value1} 기준)",
+      "EN": "Annual Leave Used\n(as of {value1})",
+      "PARAMETERS": ["value1"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000305",
+      "KO": "사용연차\n({value1}.{value2} 기준)",
+      "EN": "Annual Leave Used\n(as of {value1}.{value2})",
+      "PARAMETERS": ["value1", "value2"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000306",
+      "KO": "사용자 정보를 불러오는 중 오류가 발생했습니다.",
+      "EN": "An error occurred while loading your account information.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000307",
+      "KO": "사용자가 제60조 제1항ᆞ제3항 및 제4항의 규정에 의한 유급휴가의 사용을 촉진하기 위하여 다음 각 호의 조치를 하였음에도 불구하고 근로자가 휴가를 사용하지 아니하여 제60조 제7항 본문의 규정에 따라 소멸된 경우에는 사용자는 그 미사용 휴가에 대하여 보상할 의무가 없으며, 제60조 제7항 단서의 규정에 의한 사용자의 귀책사유에 해당하지 아니하는 것으로 본다.",
+      "EN": "If the employer has taken the following measures to encourage the use of paid leave under Article 60(1), (3), and (4), but the employee has not taken the leave and it expires under the main clause of Article 60(7), the employer has no obligation to compensate for the unused leave. Such expiration shall not be deemed attributable to the employer under the proviso to Article 60(7).",
+      "PARAMETERS": [],
+      "STATUS": "노무 문구 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000308",
+      "KO": "사진 등록",
+      "EN": "Add Photo",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000309",
+      "KO": "삭제하기",
+      "EN": "Delete",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000310",
+      "KO": "상태 선택",
+      "EN": "Select Status",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000311",
+      "KO": "새 비밀번호 확인을 입력하세요.",
+      "EN": "Please confirm your new password.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000312",
+      "KO": "새 비밀번호가 일치하지 않습니다.",
+      "EN": "The new passwords do not match.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000313",
+      "KO": "새 비밀번호가 일치합니다.",
+      "EN": "The new passwords match.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000314",
+      "KO": "새 비밀번호를 다시 입력하세요",
+      "EN": "Please re-enter your new password.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000315",
+      "KO": "새 비밀번호를 입력하세요.",
+      "EN": "Please enter a new password.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000316",
+      "KO": "생년월일 8자리를 입력하세요.",
+      "EN": "Please enter your 8-digit date of birth.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000317",
+      "KO": "생년월일을 입력하세요.",
+      "EN": "Please enter your date of birth.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000318",
+      "KO": "서버 변경",
+      "EN": "Change Server",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000319",
+      "KO": "서버 환경에 따라 시간이 소요될 수 있습니다.\n지금 진행하시겠습니까?",
+      "EN": "This may take some time depending on the server environment.\nWould you like to continue now?",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000320",
+      "KO": "선택된 결재선이 없습니다.",
+      "EN": "No approval line has been selected.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000321",
+      "KO": "선택된 결재자가 없습니다.",
+      "EN": "No approver has been selected.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000322",
+      "KO": "선택할 항목이 없습니다.",
+      "EN": "There are no items to select.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000323",
+      "KO": "성명/사번",
+      "EN": "Name / Employee ID",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000324",
+      "KO": "성명/사번:",
+      "EN": "Name / Employee ID:",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000325",
+      "KO": "성명/직책",
+      "EN": "Name / Job Title",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000326",
+      "KO": "성별을 선택하세요.",
+      "EN": "Please select your gender.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000327",
+      "KO": "세부정보",
+      "EN": "Details",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000328",
+      "KO": "소득세",
+      "EN": "Income Tax",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000329",
+      "KO": "소득세연말정산",
+      "EN": "Year-End Income Tax Adjustment",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000330",
+      "KO": "소속/직위",
+      "EN": "Department / Position",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000331",
+      "KO": "소속/직위:",
+      "EN": "Department / Position:",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000332",
+      "KO": "소속업체",
+      "EN": "Affiliated Company",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000333",
+      "KO": "소속업체를 선택하세요.",
+      "EN": "Please select an affiliated company.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000334",
+      "KO": "수정됨",
+      "EN": "Modified",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000335",
+      "KO": "수정하기",
+      "EN": "Edit",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000336",
+      "KO": "스킬",
+      "EN": "Skills",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000337",
+      "KO": "스킬을 입력해주세요.",
+      "EN": "Please enter your skills.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000338",
+      "KO": "승인 대기중인 계정입니다.",
+      "EN": "Your account is awaiting approval.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000339",
+      "KO": "시간:",
+      "EN": "Time:",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000340",
+      "KO": "시간과",
+      "EN": "time and",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000341",
+      "KO": "시간외 근무 사유를 입력하세요. (최대 150자)",
+      "EN": "Please enter the reason for overtime. (Up to 150 characters)",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000342",
+      "KO": "시작일시를 입력하세요",
+      "EN": "Please enter the start date and time.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000343",
+      "KO": "식대보조금",
+      "EN": "Meal Allowance",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000344",
+      "KO": "신청 건수",
+      "EN": "Request Count",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000345",
+      "KO": "신청기간",
+      "EN": "Request Period",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000346",
+      "KO": "신청시간",
+      "EN": "Requested Hours",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000347",
+      "KO": "신청일수",
+      "EN": "Requested Days",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000348",
+      "KO": "신체 / 병역",
+      "EN": "Physical Information / Military Service",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000349",
+      "KO": "실패",
+      "EN": "Failed",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000350",
+      "KO": "아이디를 입력하세요.",
+      "EN": "Please enter your user ID.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000351",
+      "KO": "아이디를 입력해주세요.",
+      "EN": "Please enter your user ID.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000352",
+      "KO": "알림기간",
+      "EN": "Notification Period",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000353",
+      "KO": "앱출퇴근",
+      "EN": "App Attendance",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000354",
+      "KO": "야간근로시간",
+      "EN": "Night Work Hours",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000355",
+      "KO": "약관동의",
+      "EN": "Agreement to Terms",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000356",
+      "KO": "어학급수",
+      "EN": "Language Proficiency Level",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000357",
+      "KO": "업체명 / 내용",
+      "EN": "Company / Details",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000358",
+      "KO": "여성",
+      "EN": "Female",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000359",
+      "KO": "연번",
+      "EN": "No.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000360",
+      "KO": "연장 불가능한 연장레벨입니다.\n인사팀에 문의하세요",
+      "EN": "This overtime level does not allow further overtime.\nPlease contact HR.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000361",
+      "KO": "연장근로시간",
+      "EN": "Overtime Hours",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000362",
+      "KO": "연장예정 취소 후, 해당일자는 재신청 불가합니다.\n취소하시겠습니까?",
+      "EN": "Once planned overtime is canceled, you cannot submit another request for the same date.\nWould you like to cancel?",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000363",
+      "KO": "연차 발생 대상기간",
+      "EN": "Annual Leave Accrual Period",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000364",
+      "KO": "연차사용계획",
+      "EN": "Annual Leave Plan",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000365",
+      "KO": "연차사용계획 신청하기",
+      "EN": "Submit Annual Leave Plan",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000366",
+      "KO": "연차사용계획 현황",
+      "EN": "Annual Leave Plans",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000367",
+      "KO": "연차사용예정 현황",
+      "EN": "Planned Annual Leave",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000368",
+      "KO": "연차사용예정 현황 상세",
+      "EN": "Planned Annual Leave Details",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000369",
+      "KO": "연차예정 ",
+      "EN": "Planned Annual Leave ",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000370",
+      "KO": "연차촉진제",
+      "EN": "Annual Leave Use Promotion",
+      "PARAMETERS": [],
+      "STATUS": "노무 문구 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000371",
+      "KO": "연차휴가일수",
+      "EN": "Annual Leave Days",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000372",
+      "KO": "예정 {value1}",
+      "EN": "Planned: {value1}",
+      "PARAMETERS": ["value1"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000373",
+      "KO": "예정 결재가 완료되어야 신청가능합니다.",
+      "EN": "You can apply after the planned request has been approved.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000374",
+      "KO": "예정취소",
+      "EN": "Cancel Plan",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000375",
+      "KO": "오늘({value1})은\n신청 가능 기간이 아닙니다.\n\n* 신청 가능 기간: \n{value2} ~ {value3}",
+      "EN": "Today ({value1}) is\noutside the request period.\n\n* Request period:\n{value2}–{value3}",
+      "PARAMETERS": ["value1", "value2", "value3"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000376",
+      "KO": "오늘은",
+      "EN": "Today is",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000377",
+      "KO": "올바른 생년월일이 아닙니다.",
+      "EN": "The date of birth is invalid.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000378",
+      "KO": "완료 건수",
+      "EN": "Completed Count",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000379",
+      "KO": "완료 문서",
+      "EN": "Completed Documents",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000380",
+      "KO": "외 {value1} 건",
+      "EN": "and {value1} more",
+      "PARAMETERS": ["value1"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000381",
+      "KO": "외근 내용을 입력하세요.",
+      "EN": "Please enter the off-site work details.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000382",
+      "KO": "외근 업체명을 입력하세요.",
+      "EN": "Please enter the off-site company name.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000383",
+      "KO": "외근 지역을 입력하세요.",
+      "EN": "Please enter the off-site work location.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000384",
+      "KO": "요양보험",
+      "EN": "Long-Term Care Insurance",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000385",
+      "KO": "요양보험정산",
+      "EN": "Long-Term Care Insurance Adjustment",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000386",
+      "KO": "용도를 입력하세요",
+      "EN": "Please enter the purpose.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000387",
+      "KO": "용도를 입력하세요.",
+      "EN": "Please enter the purpose.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000388",
+      "KO": "운영",
+      "EN": "Production",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000389",
+      "KO": "원천(올해)",
+      "EN": "Withholding Statement (This Year)",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000390",
+      "KO": "원천(작년)",
+      "EN": "Withholding Statement (Last Year)",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000391",
+      "KO": "위치 권한",
+      "EN": "Location Permission",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000392",
+      "KO": "위치 재설정 중입니다.\n잠시후 다시시도해주세요",
+      "EN": "Your location is being refreshed.\nPlease try again shortly.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000393",
+      "KO": "유의사항",
+      "EN": "Notes",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000394",
+      "KO": "은행명을 입력해주세요.",
+      "EN": "Please enter the bank name.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000395",
+      "KO": "이 결재선을 정말 삭제하시겠어요?",
+      "EN": "Are you sure you want to delete this approval line?",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000396",
+      "KO": "이름으로 검색하세요.",
+      "EN": "Search by name.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000397",
+      "KO": "이메일 형식이 올바르지 않습니다.",
+      "EN": "The email address format is invalid.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000398",
+      "KO": "이미 사용중인 휴대폰 번호입니다.\n관리자에게 문의하세요.",
+      "EN": "This mobile number is already in use.\nPlease contact your administrator.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000399",
+      "KO": "이용약관/개인정보 확인",
+      "EN": "Terms of Use / Privacy Policy",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000400",
+      "KO": "이전에 저장된",
+      "EN": "Previously saved",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000401",
+      "KO": "인증 확인",
+      "EN": "Verify Code",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000402",
+      "KO": "인증번호 6자리를 입력해주세요.",
+      "EN": "Please enter the 6-digit verification code.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000403",
+      "KO": "인증번호 확인 중 오류가 발생하였습니다.",
+      "EN": "An error occurred while verifying the code.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000404",
+      "KO": "인증번호 확인 중 오류가 발생했습니다.",
+      "EN": "An error occurred while verifying the code.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000405",
+      "KO": "인증번호 확인과정에서 문제가 발생하였습니다.\n관리자에게 문의하세요.",
+      "EN": "A problem occurred during verification.\nPlease contact your administrator.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000406",
+      "KO": "인증번호가 올바르지 않습니다.",
+      "EN": "The verification code is incorrect.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000407",
+      "KO": "인증번호를 발송하지 못했습니다.",
+      "EN": "Could not send the verification code.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000408",
+      "KO": "인증번호를 발송했습니다.",
+      "EN": "The verification code has been sent.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000409",
+      "KO": "인증번호를 입력하고 확인 버튼을 눌러주세요.",
+      "EN": "Enter the verification code and tap Confirm.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000410",
+      "KO": "인증번호를 입력해주세요.",
+      "EN": "Please enter the verification code.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000411",
+      "KO": "인증완료",
+      "EN": "Verification Completed",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000412",
+      "KO": "인증이 완료되지 않았습니다.",
+      "EN": "Verification has not been completed.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000413",
+      "KO": "일 ~",
+      "EN": "days–",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000414",
+      "KO": "일 사용 가능한 연차 유급 휴가일수는",
+      "EN": "days. Your available paid annual leave entitlement is",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000415",
+      "KO": "입사일:",
+      "EN": "Date Joined:",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000416",
+      "KO": "입사지원",
+      "EN": "Job Application",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000417",
+      "KO": "입사지원으로 이동",
+      "EN": "Go to Job Application",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000418",
+      "KO": "자격요건",
+      "EN": "Requirements",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000419",
+      "KO": "잔여연차 '{value1}일'만큼 신청하세요",
+      "EN": "Please request exactly your remaining annual leave: {value1} days.",
+      "PARAMETERS": ["value1"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000420",
+      "KO": "장애내역 첨부",
+      "EN": "Attach Disability Details",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000421",
+      "KO": "장애인정일",
+      "EN": "Disability Recognition Date",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000422",
+      "KO": "장애정보",
+      "EN": "Disability Information",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000423",
+      "KO": "재직증명서",
+      "EN": "Certificate of Employment",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000424",
+      "KO": "재직증명서 생성",
+      "EN": "Generate Certificate of Employment",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000425",
+      "KO": "재직증명서는 1회만 다운로드 가능하며,\n다운로드 후 재다운로드가 불가합니다",
+      "EN": "The certificate of employment can be downloaded only once.\nIt cannot be downloaded again afterward.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000426",
+      "KO": "적용 일수\n({value1} 기준)",
+      "EN": "Applicable Days\n(as of {value1})",
+      "PARAMETERS": ["value1"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000427",
+      "KO": "전체 건수",
+      "EN": "Total Count",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000428",
+      "KO": "전체 접기",
+      "EN": "Collapse All",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000429",
+      "KO": "정규",
+      "EN": "Scheduled",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000430",
+      "KO": "정규출퇴근 {value1}~{value2}",
+      "EN": "Scheduled Hours: {value1}–{value2}",
+      "PARAMETERS": ["value1", "value2"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000431",
+      "KO": "정규출퇴근이 지정되지 않았습니다.\n인사팀에 문의하세요.",
+      "EN": "Your scheduled working hours have not been configured.\nPlease contact HR.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000432",
+      "KO": "정상정으로 저장되었습니다.",
+      "EN": "Saved successfully.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000433",
+      "KO": "제출처를 입력하세요",
+      "EN": "Please enter the recipient.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000434",
+      "KO": "제출처를 입력하세요.",
+      "EN": "Please enter the recipient.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000435",
+      "KO": "종료일시를 입력하세요",
+      "EN": "Please enter the end date and time.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000436",
+      "KO": "종류를 먼저 선택하세요",
+      "EN": "Please select a type first.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000437",
+      "KO": "주요업무",
+      "EN": "Main Responsibilities",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000438",
+      "KO": "증명서 신청",
+      "EN": "Certificate Request",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000439",
+      "KO": "증명서 현황",
+      "EN": "Certificates",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000440",
+      "KO": "증명서 현황 상세",
+      "EN": "Certificate Details",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000441",
+      "KO": "지게차수당",
+      "EN": "Forklift Allowance",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000442",
+      "KO": "지급 내역",
+      "EN": "Payment Details",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000443",
+      "KO": "지급합계액",
+      "EN": "Total Payments",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000444",
+      "KO": "지방소득세",
+      "EN": "Local Income Tax",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000445",
+      "KO": "지방소득세연말정산",
+      "EN": "Year-End Local Income Tax Adjustment",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000446",
+      "KO": "지역",
+      "EN": "Region",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000447",
+      "KO": "지원",
+      "EN": "Apply",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000448",
+      "KO": "지원내역",
+      "EN": "Application History",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000449",
+      "KO": "지원정보",
+      "EN": "Application Information",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000450",
+      "KO": "지정 휴가일",
+      "EN": "Designated Leave Date",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000451",
+      "KO": "직급수당",
+      "EN": "Position Allowance",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000452",
+      "KO": "진행 문서",
+      "EN": "Documents in Progress",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000453",
+      "KO": "진행 중",
+      "EN": "In Progress",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000454",
+      "KO": "차인지급액",
+      "EN": "Net Pay",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000455",
+      "KO": "첨부파일 삭제",
+      "EN": "Delete Attachment",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000456",
+      "KO": "첨부파일 추가",
+      "EN": "Add Attachment",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000457",
+      "KO": "총 {value1}일",
+      "EN": "Total: {value1} days",
+      "PARAMETERS": ["value1"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000458",
+      "KO": "총 연장 ",
+      "EN": "Total Overtime ",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000459",
+      "KO": "출근하기",
+      "EN": "Check-in",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000460",
+      "KO": "출력완료",
+      "EN": "Printed",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000461",
+      "KO": "출입 가능한 비콘이 확인되지 않았습니다.",
+      "EN": "No beacon permitting access was found.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000462",
+      "KO": "출퇴근 기능을 사용하려면 위치 권한이 필요합니다.",
+      "EN": "Location permission is required to record attendance.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000463",
+      "KO": "출퇴근 기능을 사용하려면 위치 권한이 필요합니다.\n\n설정 > 앱 > 위치에서 권한을 허용해주세요.",
+      "EN": "Location permission is required to record attendance.\n\nPlease allow location access in Settings > Apps > Location.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000464",
+      "KO": "통물1센터",
+      "EN": "Tongmul Center 1",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000465",
+      "KO": "통상시급",
+      "EN": "Ordinary Hourly Wage",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000466",
+      "KO": "통장사본",
+      "EN": "Bank Account Copy",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000467",
+      "KO": "퇴근하기",
+      "EN": "Check-out",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000468",
+      "KO": "파일 선택",
+      "EN": "Select File",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000469",
+      "KO": "파일 업로드를 먼저 완료해주세요.",
+      "EN": "Please finish uploading the file first.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000470",
+      "KO": "파일을 등록해주세요.",
+      "EN": "Please add a file.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000471",
+      "KO": "필수 약관에 동의하세요.",
+      "EN": "Please agree to the required terms.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000472",
+      "KO": "학력을 입력해주세요.",
+      "EN": "Please enter your education history.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000473",
+      "KO": "합계:",
+      "EN": "Total:",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000474",
+      "KO": "현재 비밀번호",
+      "EN": "Current Password",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000475",
+      "KO": "현재 비밀번호가 일치하지 않습니다.",
+      "EN": "The current password is incorrect.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000476",
+      "KO": "현재 비밀번호와 변경 비밀번호가 동일합니다.",
+      "EN": "The new password is the same as your current password.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000477",
+      "KO": "확인 중...",
+      "EN": "Verifying…",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000478",
+      "KO": "확인일시",
+      "EN": "Verification Date and Time",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000479",
+      "KO": "확정 {value1}",
+      "EN": "Confirmed: {value1}",
+      "PARAMETERS": ["value1"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000480",
+      "KO": "확정번호",
+      "EN": "Confirmation Number",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000481",
+      "KO": "확정시간",
+      "EN": "Confirmed Hours",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000482",
+      "KO": "확정시간변경",
+      "EN": "Change Confirmed Hours",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000483",
+      "KO": "확정신청",
+      "EN": "Submit Confirmation Request",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000484",
+      "KO": "회사",
+      "EN": "Company",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000485",
+      "KO": "회사는 근로기준법 제61조에 따라 귀하의 미사용 연차유급휴가 사용을 촉진하기 위하여, 아래와 같이 연차유급휴가 사용시기를 지정하여 통보합니다.",
+      "EN": "In accordance with Article 61 of the Labor Standards Act, the company hereby designates and notifies you of the dates for taking your unused paid annual leave as follows, in order to encourage its use.",
+      "PARAMETERS": [],
+      "STATUS": "노무 문구 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000486",
+      "KO": "회원가입 신청",
+      "EN": "Apply for an Account",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000487",
+      "KO": "회원가입 신청 중 오류가 발생했습니다.",
+      "EN": "An error occurred while submitting your account application.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000488",
+      "KO": "회원가입 신청에 실패했습니다.",
+      "EN": "Could not submit your account application.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000489",
+      "KO": "회원가입 신청이 완료되었습니다.\n관리자 승인 후 로그인 가능합니다.",
+      "EN": "Your account application has been submitted.\nYou can sign in after administrator approval.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000490",
+      "KO": "휴가",
+      "EN": "Leave",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000491",
+      "KO": "휴가 변경취소하기",
+      "EN": "Change / Cancel Leave",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000492",
+      "KO": "휴대전화",
+      "EN": "Mobile Phone",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000493",
+      "KO": "휴대전화번호를 등록하세요.",
+      "EN": "Please register a mobile number.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000494",
+      "KO": "휴대폰 번호(아이디)",
+      "EN": "Mobile Number (User ID)",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000495",
+      "KO": "휴대폰 번호가",
+      "EN": "Your mobile number",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000496",
+      "KO": "휴대폰번호 변경",
+      "EN": "Change Mobile Number",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000497",
+      "KO": "휴대폰번호 변경을 위한 인증절차가 필요합니다.",
+      "EN": "Verification is required to change your mobile number.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000498",
+      "KO": "휴일근로(특근)시간",
+      "EN": "Holiday Work Hours",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000499",
+      "KO": "Download 폴더로 저장합니다.",
+      "EN": "Save to the Downloads folder.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000500",
+      "KO": "QA환경에서는 테스트 불가합니다.",
+      "EN": "Testing is unavailable in the QA environment.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000501",
+      "KO": "오전",
+      "EN": "Morning",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000502",
+      "KO": "오후",
+      "EN": "Afternoon",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000503",
+      "KO": "종일",
+      "EN": "Full Day",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000504",
+      "KO": "대휴",
+      "EN": "Compensatory Leave",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000505",
+      "KO": "보건",
+      "EN": "Menstrual Leave",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000506",
+      "KO": "오전반차",
+      "EN": "Morning Half-Day Leave",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000507",
+      "KO": "오후반차",
+      "EN": "Afternoon Half-Day Leave",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000508",
+      "KO": "대체휴가",
+      "EN": "Compensatory Leave",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000509",
+      "KO": "오전공가",
+      "EN": "Morning Official Leave",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000510",
+      "KO": "오전대체휴가",
+      "EN": "Morning Compensatory Leave",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000511",
+      "KO": "오후공가",
+      "EN": "Afternoon Official Leave",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000512",
+      "KO": "오후대체휴가",
+      "EN": "Afternoon Compensatory Leave",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000513",
+      "KO": "{value1}년 {value2}월 {value3}일",
+      "EN": "{value1}-{value2}-{value3}",
+      "PARAMETERS": ["value1", "value2", "value3"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000514",
+      "KO": "비콘을 찾는 중이에요",
+      "EN": "Searching for a beacon…",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000515",
+      "KO": "{value1} 원 X {value2} 시간 X 1.5 배",
+      "EN": "KRW {value1} × {value2} hours × 1.5",
+      "PARAMETERS": ["value1", "value2"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000516",
+      "KO": "목록을 불러오지 못했습니다. 다시 시도해주세요.",
+      "EN": "Could not load the list. Please try again.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000517",
+      "KO": "연차사용계획 신청",
+      "EN": "Annual Leave Plan Request",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000518",
+      "KO": "파일사이즈가 허용 범위를 초과하였습니다.\nThe file size exceeds the allowable range.\n(Less than 5MB available!)",
+      "EN": "The file exceeds the allowed size.\nPlease select a file smaller than 5 MB.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000519",
+      "KO": "현재 선택 목록을 사용할 수 없습니다.",
+      "EN": "This selection list is currently unavailable.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000520",
+      "KO": "{value1} 원 X {value2} 시간 X 0.5 배",
+      "EN": "KRW {value1} × {value2} hours × 0.5",
+      "PARAMETERS": ["value1", "value2"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000521",
+      "KO": "{value1} 원 X {value2} 시간 X 2.0 배",
+      "EN": "KRW {value1} × {value2} hours × 2.0",
+      "PARAMETERS": ["value1", "value2"],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000522",
+      "KO": "개인계좌",
+      "EN": "Personal Account",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000523",
+      "KO": "근무지에서 벗어나 있어요.",
+      "EN": "You are outside your workplace.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000524",
+      "KO": "리스트에 대한 조회입니다",
+      "EN": "Search the list",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000525",
+      "KO": "블루투스 권한이 필요해요",
+      "EN": "Bluetooth permission is required.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000526",
+      "KO": "블루투스가 꺼져 있어요",
+      "EN": "Bluetooth is turned off.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000527",
+      "KO": "비콘 감지",
+      "EN": "Beacon Detected",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000528",
+      "KO": "비콘 목록 응답 형식 오류",
+      "EN": "Invalid beacon list response format.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000529",
+      "KO": "비콘 스캔에 문제가 발생했어요",
+      "EN": "A problem occurred while scanning for beacons.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000530",
+      "KO": "비콘 UUID 조회 응답 형식이 올바르지 않습니다.",
+      "EN": "The beacon UUID response format is invalid.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000531",
+      "KO": "상세조회",
+      "EN": "Advanced Search",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000532",
+      "KO": "선택해주세요.",
+      "EN": "Please select.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000533",
+      "KO": "스캔할 비콘 UUID가 등록되지 않았습니다.",
+      "EN": "No beacon UUIDs have been registered for scanning.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000534",
+      "KO": "아이디와 비밀번호를 확인해주세요.",
+      "EN": "Please check your user ID and password.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000535",
+      "KO": "업로드 실패",
+      "EN": "Upload Failed",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000536",
+      "KO": "이 기기는 비콘 감지를 지원하지 않습니다.",
+      "EN": "This device does not support beacon detection.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000537",
+      "KO": "이미 사용중인 휴대폰 번호입니다.",
+      "EN": "This mobile number is already in use.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000538",
+      "KO": "이미지를 삭제하시겠습니까",
+      "EN": "Would you like to delete the image?",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000539",
+      "KO": "출입 게이트가 감지됐어요",
+      "EN": "Access Gate Detected",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000540",
+      "KO": "파일 삭제 실패",
+      "EN": "Failed to Delete File",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000541",
+      "KO": "언어",
+      "EN": "Language",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000542",
+      "KO": "정보를 불러오지 못했습니다. 다시 시도해주세요.",
+      "EN": "Could not load the information. Please try again.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000543",
+      "KO": "저장하지 못했습니다. 다시 시도해주세요.",
+      "EN": "Could not save. Please try again.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000544",
+      "KO": "사용자 정보는 저장되었지만 언어를 적용하지 못했습니다. 다시 적용하거나 재로그인해주세요.",
+      "EN": "Your profile was saved, but the language could not be applied. Try again or sign in again.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000545",
+      "KO": "언어 다시 적용",
+      "EN": "Apply Language Again",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000546",
+      "KO": "MM월 DD일 ddd요일",
+      "EN": "MMM D, ddd",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000547",
+      "KO": "알림",
+      "EN": "Notice",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000548",
+      "KO": "공가",
+      "EN": "Official Leave",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000549",
+      "KO": "확인",
+      "EN": "Confirm",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000550",
+      "KO": "결재선",
+      "EN": "Approval Line",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000551",
+      "KO": "반려",
+      "EN": "Reject",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000552",
+      "KO": "선택",
+      "EN": "Select",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000553",
+      "KO": "첨부파일",
+      "EN": "Attachments",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000554",
+      "KO": "시간",
+      "EN": "Time",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000555",
+      "KO": "회수",
+      "EN": "Withdraw",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000556",
+      "KO": "내용",
+      "EN": "Details",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000557",
+      "KO": "삭제",
+      "EN": "Delete",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000558",
+      "KO": "상신",
+      "EN": "Submit for Approval",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000559",
+      "KO": "구분",
+      "EN": "Type",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000560",
+      "KO": "전체",
+      "EN": "All",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000561",
+      "KO": "결재",
+      "EN": "Approvals",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000562",
+      "KO": "신청자정보",
+      "EN": "Applicant Information",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000563",
+      "KO": "신청정보",
+      "EN": "Request Details",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000564",
+      "KO": "취소",
+      "EN": "Cancel",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000565",
+      "KO": "건",
+      "EN": "item(s)",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000566",
+      "KO": "비고",
+      "EN": "Notes",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000567",
+      "KO": "이름",
+      "EN": "Name",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000568",
+      "KO": "저장",
+      "EN": "Save",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000569",
+      "KO": "년",
+      "EN": "Year",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000570",
+      "KO": "완료",
+      "EN": "Complete",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000571",
+      "KO": "월",
+      "EN": "Month",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000572",
+      "KO": "재전송",
+      "EN": "Resend",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000573",
+      "KO": "경력",
+      "EN": "Work Experience",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000574",
+      "KO": "등록",
+      "EN": "Register",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000575",
+      "KO": "만료일자",
+      "EN": "Expiration Date",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000576",
+      "KO": "발행기관",
+      "EN": "Issuing Authority",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000577",
+      "KO": "법인",
+      "EN": "Legal Entity",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000578",
+      "KO": "사진",
+      "EN": "Photo",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000579",
+      "KO": "생년월일",
+      "EN": "Date of Birth",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000580",
+      "KO": "설정",
+      "EN": "Settings",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000581",
+      "KO": "성별",
+      "EN": "Gender",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000582",
+      "KO": "예정",
+      "EN": "Upcoming",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000583",
+      "KO": "예정시간",
+      "EN": "Estimated Time",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000584",
+      "KO": "용도",
+      "EN": "Purpose",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000585",
+      "KO": "이메일",
+      "EN": "Email",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000586",
+      "KO": "인증번호",
+      "EN": "Verification Code",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000587",
+      "KO": "입사일",
+      "EN": "Hire Date",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000588",
+      "KO": "자격증",
+      "EN": "Certification",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000589",
+      "KO": "자격증번호",
+      "EN": "Certificate Number",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000590",
+      "KO": "주소",
+      "EN": "Address",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000591",
+      "KO": "직급",
+      "EN": "Job Grade",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000592",
+      "KO": "직책",
+      "EN": "Job Title",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000593",
+      "KO": "학력",
+      "EN": "Education Level",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000594",
+      "KO": "계좌번호",
+      "EN": "Bank Account Number",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000595",
+      "KO": "관계",
+      "EN": "Relationship",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000596",
+      "KO": "급여",
+      "EN": "Payroll",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000597",
+      "KO": "대기",
+      "EN": "Pending",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000598",
+      "KO": "데이터가 없습니다.",
+      "EN": "No data available.",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000599",
+      "KO": "발행일자",
+      "EN": "Issue Date",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000600",
+      "KO": "법인명",
+      "EN": "Company Name",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000601",
+      "KO": "병역",
+      "EN": "Military Service",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000602",
+      "KO": "보훈번호",
+      "EN": "Veteran Registration Number",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000603",
+      "KO": "보훈여부",
+      "EN": "Veteran Status",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000604",
+      "KO": "보훈종류",
+      "EN": "Veteran Category",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000605",
+      "KO": "부서",
+      "EN": "Department",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000606",
+      "KO": "부서명",
+      "EN": "Department Name",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000607",
+      "KO": "사원번호",
+      "EN": "Employee ID",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000608",
+      "KO": "상태",
+      "EN": "Status",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000609",
+      "KO": "수량",
+      "EN": "Quantity",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000610",
+      "KO": "수정",
+      "EN": "Edit",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000611",
+      "KO": "승인",
+      "EN": "Approve",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000612",
+      "KO": "시간외",
+      "EN": "Overtime",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000613",
+      "KO": "어학 자격증",
+      "EN": "Language Certification",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000614",
+      "KO": "어학구분",
+      "EN": "Language",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000615",
+      "KO": "업무내용",
+      "EN": "Job Responsibilities",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000616",
+      "KO": "예금주",
+      "EN": "Account Holder",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000617",
+      "KO": "오늘",
+      "EN": "Today",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000618",
+      "KO": "외국인여부",
+      "EN": "Foreign National Status",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000619",
+      "KO": "은행명",
+      "EN": "Bank Name",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000620",
+      "KO": "일수",
+      "EN": "Number of Days",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000621",
+      "KO": "일자",
+      "EN": "Date",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000622",
+      "KO": "입사일자",
+      "EN": "Employment Start Date",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000623",
+      "KO": "입학일자",
+      "EN": "Admission Date",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000624",
+      "KO": "자격증그룹",
+      "EN": "Certification Category",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000625",
+      "KO": "장애내역",
+      "EN": "Disability Details",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000626",
+      "KO": "장애등급",
+      "EN": "Disability Grade",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000627",
+      "KO": "장애유무",
+      "EN": "Disability Status",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000628",
+      "KO": "장애인",
+      "EN": "Person with a Disability",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000629",
+      "KO": "전공",
+      "EN": "Major",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000630",
+      "KO": "전화번호",
+      "EN": "Phone Number",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000631",
+      "KO": "조회",
+      "EN": "Search",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000632",
+      "KO": "졸업구분",
+      "EN": "Graduation Status",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000633",
+      "KO": "졸업일자",
+      "EN": "Graduation Date",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000634",
+      "KO": "주민등록번호",
+      "EN": "Resident Registration Number",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000635",
+      "KO": "지점명",
+      "EN": "Branch Name",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000636",
+      "KO": "취득일자",
+      "EN": "Date Obtained",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000637",
+      "KO": "퇴직일자",
+      "EN": "Employment End Date",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000638",
+      "KO": "팩스번호",
+      "EN": "Fax Number",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000639",
+      "KO": "학교명",
+      "EN": "School Name",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000640",
+      "KO": "현주소",
+      "EN": "Current Address",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000641",
+      "KO": "혈액형",
+      "EN": "Blood Type",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000642",
+      "KO": "확정",
+      "EN": "Finalize",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000643",
+      "KO": "회사명",
+      "EN": "Company Name",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000644",
+      "KO": "휴대폰번호",
+      "EN": "Mobile Number",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000645",
+      "KO": "휴일",
+      "EN": "Holiday",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000646",
+      "KO": "연차",
+      "EN": "Annual Leave",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000647",
+      "KO": "조퇴",
+      "EN": "Early Leave",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000648",
+      "KO": "반차",
+      "EN": "Half-day Leave",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000649",
+      "KO": "출근",
+      "EN": "Check-in",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000650",
+      "KO": "퇴근",
+      "EN": "Check-out",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000651",
+      "KO": "가족",
+      "EN": "Family",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000652",
+      "KO": "어학",
+      "EN": "Language Skills",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000653",
+      "KO": "외근",
+      "EN": "Off-site Work",
+      "PARAMETERS": [],
+      "STATUS": "모바일 영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000654",
+      "KO": "KO(한국어)",
+      "EN": "KO(Korean)",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000655",
+      "KO": "EN(영어)",
+      "EN": "EN(English)",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000656",
+      "KO": "{value1} 선택",
+      "EN": "Select {value1}",
+      "PARAMETERS": [
+        "value1"
+      ],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000657",
+      "KO": "{value1} 추가",
+      "EN": "Add {value1}",
+      "PARAMETERS": [
+        "value1"
+      ],
+      "STATUS": "영문 검토 후 DB 등록"
+    }
+  ],
+  "defaults": {
+    "L_FUNC_CODE": "POR",
+    "MSG_TYPE": "L",
+    "KEYWORD": "모바일사용",
+    "MSG_TOOLTIP": null,
+    "REMARKS": null,
+    "STATUS": "C",
+    "TIME_ZONE": "GMT +09:00",
+    "ADD_DATE": {
+      "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+    },
+    "ADD_USER_ID": "shpark93",
+    "ADD_USER_NAME": "박소희",
+    "CHANGE_DATE": null,
+    "CHANGE_USER_ID": null,
+    "CHANGE_USER_NAME": null
+  }
+}

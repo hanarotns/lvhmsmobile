@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import { Dimensions, StyleSheet, Text, View } from 'react-native';
 
 import * as icon from '@/src/assets/images';
@@ -21,6 +22,7 @@ const settingUrl = async () => {
 settingUrl();
 
 const LVImage = (props: any) => {
+  useLanguageVersion();
   const { currentFile, imgStyle, onChange } = props;
 
   useEffect(() => {
@@ -110,12 +112,12 @@ const LVImage = (props: any) => {
             <Text style={styles.fileText}>{fileName}</Text>
             <View style={{ height: 16 }} />
             <Text style={styles.guideText}>
-              ※ 이 문서는 다운로드하여 확인할 수 있습니다.
+              {trMsg('MOBILE_000174', '※ 이 문서는 다운로드하여 확인할 수 있습니다.')}
             </Text>
           </View>
           <View style={styles.buttonView}>
             <LVButton
-              title='다운로드하여 확인'
+              title={trMsg('MOBILE_000244', '다운로드하여 확인')}
               onPress={downloadFile}
               buttonStyle={LVStyles.defaultButton}
             />

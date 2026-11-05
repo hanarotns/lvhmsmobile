@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import React, { useEffect, useState } from 'react';
 import { Alert, StyleSheet, TouchableOpacity, View } from 'react-native';
 
@@ -29,6 +30,7 @@ import * as COMAction from '../Common/Action'; // API통신 (공통)
 import * as Action from './Action';
 
 const OVT010201 = () => {
+  useLanguageVersion();
   const movingScreen = useNavigation();
   const loginInfo = useLoginStore((state) => state.loginInfo);
   const setLoginInfo = useLoginStore((state) => state.setLoginInfo);
@@ -80,8 +82,8 @@ const OVT010201 = () => {
       if (res2?.OT_LEVEL == '0') {
         includedType = [''];
         Alert.alert(
-          '알림',
-          '연장 불가능한 연장레벨입니다.\n인사팀에 문의하세요',
+          trMsg('MOBILE_000547', '알림'),
+          trMsg('MOBILE_000360', '연장 불가능한 연장레벨입니다.\n인사팀에 문의하세요'), [{ text: trMsg('MOBILE_000549', '확인') }],
         );
       } else if (['1', '3'].includes(res2?.OT_LEVEL)) {
         includedType = ['DU'];
@@ -105,23 +107,23 @@ const OVT010201 = () => {
    */
   const checkLogic = async () => {
     if (Util.isEmpty(approvalLine)) {
-      Util.toastMsg('결재선을 선택하세요', 'info');
+      Util.toastMsg(trMsg('MOBILE_000002', '결재선을 선택하세요'), 'info');
       return false;
     }
     if (Util.isEmpty(selectedType)) {
-      Util.toastMsg('종류를 선택하세요', 'info');
+      Util.toastMsg(trMsg('MOBILE_000010', '종류를 선택하세요'), 'info');
       return false;
     }
     if (!fromDateTime) {
-      Util.toastMsg('시작일시를 입력하세요', 'info');
+      Util.toastMsg(trMsg('MOBILE_000342', '시작일시를 입력하세요'), 'info');
       return false;
     }
     if (!toDateTime) {
-      Util.toastMsg('종료일시를 입력하세요', 'info');
+      Util.toastMsg(trMsg('MOBILE_000435', '종료일시를 입력하세요'), 'info');
       return false;
     }
     if (Util.isEmpty(overtimeInfo?.REASON)) {
-      Util.toastMsg('내용을 입력하세요', 'info');
+      Util.toastMsg(trMsg('MOBILE_000236', '내용을 입력하세요'), 'info');
       return false;
     }
 
@@ -169,7 +171,7 @@ const OVT010201 = () => {
 
   const handleBothDate = async (value) => {
     if (Util.isEmpty(selectedType)) {
-      Util.toastMsg('종류를 먼저 선택하세요', 'info');
+      Util.toastMsg(trMsg('MOBILE_000436', '종류를 먼저 선택하세요'), 'info');
       return false;
     }
     setFromDateTime(value);
@@ -217,7 +219,7 @@ const OVT010201 = () => {
         >
           <View style={styles.container}>
             <LVFormOfContents
-              title={'결재선'}
+              title={trMsg('MOBILE_000550', '결재선')}
               children={
                 <LVApprLineForm
                   approvalLine={approvalLine}
@@ -226,7 +228,7 @@ const OVT010201 = () => {
               }
             />
             <LVFormOfContents
-              title={'종류'}
+              title={trMsg('MOBILE_000009', '종류')}
               children={
                 <View style={styles.typeListView}>
                   {overtimeTypeList?.map((e: any) => (
@@ -253,7 +255,7 @@ const OVT010201 = () => {
               }
             />
             <LVFormOfContents
-              title={'시작일시'}
+              title={trMsg('MOBILE_000106', '시작일시')}
               children={
                 <LVDateTimePicker
                   date={fromDateTime}
@@ -262,28 +264,28 @@ const OVT010201 = () => {
               }
             />
             <LVFormOfContents
-              title={'종료일시'}
+              title={trMsg('MOBILE_000137', '종료일시')}
               children={
                 <LVDateTimePicker date={toDateTime} setDate={setToDateTime} />
               }
             />
             <LVFormOfContents
-              title={'주누적'}
+              title={trMsg('MOBILE_000052', '주누적')}
               children={
-                <Text>총 {accumulatedHours?.NC_WEEK_HOUR || '0'} 시간</Text>
+                <Text>{trMsg('MOBILE_000001', '총 {value1} 시간', { value1: accumulatedHours?.NC_WEEK_HOUR || '0' })}</Text>
               }
             />
             <LVFormOfContents
-              title={'월누적'}
+              title={trMsg('MOBILE_000046', '월누적')}
               children={
-                <Text>총 {accumulatedHours?.NC_MONTH_HOUR || '0'} 시간</Text>
+                <Text>{trMsg('MOBILE_000001', '총 {value1} 시간', { value1: accumulatedHours?.NC_MONTH_HOUR || '0' })}</Text>
               }
             />
             <LVFormOfContents
-              title={'내용'}
+              title={trMsg('MOBILE_000556', '내용')}
               children={
                 <Input
-                  placeholder='시간외 근무 사유를 입력하세요. (최대 150자)'
+                  placeholder={trMsg('MOBILE_000341', '시간외 근무 사유를 입력하세요. (최대 150자)')}
                   value={overtimeInfo?.REASON}
                   maxLength={150}
                   onChangeText={(p) => {
@@ -304,7 +306,7 @@ const OVT010201 = () => {
         <View style={LVStyles.bottomButtonView}>
           {/* 최초 상신 */}
           <LVButton
-            title={'신청하기'}
+            title={trMsg('MOBILE_000004', '신청하기')}
             onPress={handleSubmit}
             buttonStyle={LVStyles.defaultButton}
           />

@@ -1,3 +1,4 @@
+import { trMsg } from '@/src/i18n';
 /* *
  * Import Common
  * */
@@ -32,21 +33,21 @@ export default ({ navigation, route }) => {
   const writeFlag =
     fileData.ADD_USER_ID === session.USER_ID || fileData.localFile;
   const onDeletePhoto = async () => {
-    const title = '삭제';
-    const msg = '이미지를 삭제하시겠습니까';
+    const title = trMsg('MOBILE_000557', '삭제');
+    const msg = trMsg('MOBILE_000538', '이미지를 삭제하시겠습니까');
     const btnResult = await new Promise((resolve) => {
       Alert.alert(
         title,
         msg,
         [
           {
-            text: '아니오',
+            text: trMsg('MOBILE_000005', '아니오'),
             onPress: () => {
               resolve(false);
             },
           },
           {
-            text: '예',
+            text: trMsg('MOBILE_000006', '예'),
             onPress: () => {
               resolve(true);
             },
@@ -80,7 +81,7 @@ export default ({ navigation, route }) => {
       <TopNavigation
         accessoryLeft={() => <BackIcon navigation={navigation} />}
         alignment='center'
-        title={() => <Text style={{}}>이미지</Text>}
+        title={() => <Text style={{}}>{trMsg('MOBILE_000122', '이미지')}</Text>}
         accessoryRight={
           writeFlag && (
             <Icon

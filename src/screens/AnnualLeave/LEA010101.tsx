@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import React, { useEffect, useRef, useState } from 'react';
 import { Alert, StyleSheet, TouchableOpacity, View } from 'react-native';
 
@@ -36,6 +37,7 @@ import { SlidersHorizontal } from 'lucide-react-native';
 import * as Action from './Action';
 
 const LEA010101 = () => {
+  useLanguageVersion();
   const isFocused = useIsFocused();
   const movingScreen = useNavigation();
   const loginInfo = useLoginStore((state) => state.loginInfo);
@@ -146,9 +148,9 @@ const LEA010101 = () => {
       setFilteredList(res2);
     } else {
       Alert.alert(
-        '기초데이터 미설정',
-        `${selectedDate.format('YYYY-MM-DD')}\n연차부여일이 미설정되었습니다.\n인사팀에 문의하세요.`,
-        [{ text: '확인' }],
+        trMsg('MOBILE_000030', '기초데이터 미설정'),
+        trMsg('MOBILE_000166', '{value1}\n연차부여일이 미설정되었습니다.\n인사팀에 문의하세요.', { value1: selectedDate.format('YYYY-MM-DD') }),
+        [{ text: trMsg('MOBILE_000549', '확인') }],
       );
     }
     setLoading(false);
@@ -187,7 +189,7 @@ const LEA010101 = () => {
       >
         <View style={LVStyles.header}>
           <Text style={LVStyles.headerText}>
-            {empInfo?.EMP_NAME_LC}님 휴가 현황입니다.
+            {empInfo?.EMP_NAME_LC}{trMsg('MOBILE_000242', '님 휴가 현황입니다.')}
           </Text>
           <LVMovingDateOfArrow
             selectedDate={selectedDate}
@@ -200,7 +202,7 @@ const LEA010101 = () => {
           />
           <LayoutOfStats stats={stats} />
           <LVButton
-            title='휴가 신청하기'
+            title={trMsg('MOBILE_000061', '휴가 신청하기')}
             onPress={() => {
               movingScreen.navigate('LEA010201', stats);
             }}
@@ -256,34 +258,35 @@ const LEA010101 = () => {
 export default LEA010101;
 
 const LayoutOfStats = (props: any) => {
+  useLanguageVersion();
   const { stats } = props;
   return (
     <View style={{ marginTop: 16 }}>
       <View style={{ ...LVStyles.row, gap: 8 }}>
         <LVCard
           category='stat'
-          label={'적용 일수'}
+          label={trMsg('MOBILE_000051', '적용 일수')}
           value={stats?.VC_QTY}
           cardStyle={{ backgroundColor: '#F7F8FB' }}
           valueStyle={{ color: '#6A727B' }}
         />
         <LVCard
           category='stat'
-          label={'사용 일수'}
+          label={trMsg('MOBILE_000099', '사용 일수')}
           value={stats?.VC_QTY - stats?.REM_VC_QTY || 0}
           cardStyle={{ backgroundColor: '#EFFBFB' }}
           valueStyle={{ color: '#39CCCC' }}
         />
         <LVCard
           category='stat'
-          label={'잔여 일수'}
+          label={trMsg('MOBILE_000132', '잔여 일수')}
           value={stats?.REM_VC_QTY - stats?.VALID_VA_QTY || 0}
           cardStyle={{ backgroundColor: '#EEF8FF' }}
           valueStyle={{ color: '#27A7FF' }}
         />
         <LVCard
           category='stat'
-          label={'신청 일수'}
+          label={trMsg('MOBILE_000109', '신청 일수')}
           value={stats?.VALID_VA_QTY}
           cardStyle={{ backgroundColor: '#F4F6F8' }}
           valueStyle={{ color: '#939DAA' }}
@@ -294,6 +297,7 @@ const LayoutOfStats = (props: any) => {
 };
 
 const DocuPreviewContent = (props: any) => {
+  useLanguageVersion();
   const { elem } = props;
   return (
     <>
@@ -317,9 +321,9 @@ const DocuPreviewContent = (props: any) => {
             {Util.convertDateTime(elem?.VAC_START)} (
             {dayjs(elem?.VAC_START).format('ddd')}) {elem?.VA_TYPE_NAME}{' '}
           </Text>
-          {elem?.CGRQ_JOB_NO && <Text style={styles.changeText}>{'변경'}</Text>}
+          {elem?.CGRQ_JOB_NO && <Text style={styles.changeText}>{trMsg('MOBILE_000013', '변경')}</Text>}
           <Text numberOfLines={1} style={styles.mainText}>
-            {elem?.CNT > 1 ? ` 외 ${elem?.CNT - 1} 건` : ``}
+            {elem?.CNT > 1 ? trMsg('MOBILE_000156', ' 외 {value1} 건', { value1: elem?.CNT - 1 }) : ``}
           </Text>
         </View>
         <Text
@@ -334,7 +338,7 @@ const DocuPreviewContent = (props: any) => {
               : LVColors.primary,
           }}
         >
-          {elem?.PERIOD} 일
+          {elem?.PERIOD} {trMsg('MOBILE_000008', '일')}
         </Text>
       </View>
     </>
@@ -343,17 +347,17 @@ const DocuPreviewContent = (props: any) => {
 
 const allFilter = {
   HQCODE: 'ALL',
-  HQNAME: '전체',
+  get HQNAME() { return trMsg('MOBILE_000560', '전체'); },
 };
 
 let restFilter = [
   {
     HQCODE: ['VY', 'VM', 'VA', 'VH', 'VE'],
-    HQNAME: '연차',
+    get HQNAME() { return trMsg('MOBILE_000646', '연차'); },
   },
   {
     HQCODE: ['OD', 'OM', 'OA', 'VO', 'VOM', 'VOD'], // @@ 대체휴가는 공가가 아님
-    HQNAME: '공가',
+    get HQNAME() { return trMsg('MOBILE_000548', '공가'); },
   },
 ];
 

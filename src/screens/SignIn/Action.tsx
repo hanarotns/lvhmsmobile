@@ -3,25 +3,35 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import _ from 'lodash';
 
 // 로그인 처리
-const signIn = async (loginInfo) => {
+const signIn = async (
+  loginInfo,
+  {
+    invalidCredentials = '아이디와 비밀번호를 확인해주세요.',
+    networkTitle = '인터넷 연결 확인',
+    confirm = '확인',
+    notice = '알림',
+  } = {},
+) => {
   const loginId = loginInfo.loginId;
   const loginPwd = loginInfo.loginPwd;
+  const networkAlert = { title: networkTitle, confirm };
+  const initAlert = { title: notice, confirm };
   try {
-    const token = await Fetch.tokenHttp();
+    const token = await Fetch.tokenHttp(networkAlert);
     if (token === false) {
       return;
     }
     const csrf = _.get(token, 'signaldata.X-CSRF-TOKEN');
-    const result = await Fetch.loginHttp(csrf, loginId, loginPwd);
+    const result = await Fetch.loginHttp(csrf, loginId, loginPwd, networkAlert);
     let message = _.get(result, 'MSG');
     const type = _.get(result, 'TYPE');
     const status = _.get(result, 'STATUS');
     if (type === 200111 || type === 200130 || status === 403) {
       if (type === 200111) {
-        message = '아이디와 비밀번호를 확인해주세요.';
+        message = invalidCredentials;
       }
       Util.toastMsg(message, 'info');
-      return Fetch.getInit(); // @@ 한 번 더 확인 필요 (아이디/비번 오류 코드로 인한 추가)
+      return Fetch.getInit(initAlert); // @@ 한 번 더 확인 필요 (아이디/비번 오류 코드로 인한 추가)
     } else {
       AsyncStorage.setItem('loginId', loginInfo.loginId);
       AsyncStorage.setItem('loginPwd', loginInfo.loginPwd);
@@ -31,7 +41,7 @@ const signIn = async (loginInfo) => {
         JSON.stringify(loginInfo.isRememberLogin),
       );
       AsyncStorage.setItem('isPreHire', JSON.stringify(loginInfo.isPreHire));
-      return Fetch.getInit();
+      return Fetch.getInit(initAlert);
     }
   } catch (e) {}
 };

@@ -1,3 +1,4 @@
+import { trMsg } from '@/src/i18n';
 import type { CommonCodeKey } from './personnelCommonCodes';
 
 export type Option = { HQCODE: string; HQNAME: string };
@@ -13,50 +14,50 @@ export type FieldConfig<T = any> = {
 };
 
 export const familyFields: FieldConfig[] = [
-  { key: 'F_NAME', label: '이름', required: true },
-  { key: 'F_RELATION', label: '관계', required: true },
-  { key: 'BIRTHDAY', label: '생년월일', type: 'date' },
+  { key: 'F_NAME', get label() { return trMsg('MOBILE_000567', '이름'); }, required: true },
+  { key: 'F_RELATION', get label() { return trMsg('MOBILE_000595', '관계'); }, required: true },
+  { key: 'BIRTHDAY', get label() { return trMsg('MOBILE_000579', '생년월일'); }, type: 'date' },
   {
     key: 'DISABLED_FLAG',
-    label: '장애인',
+    get label() { return trMsg('MOBILE_000628', '장애인'); },
     type: 'combo',
     commonCode: 'yesNo',
   },
   {
     key: 'FOREIGNER',
-    label: '외국인여부',
+    get label() { return trMsg('MOBILE_000618', '외국인여부'); },
     type: 'combo',
     commonCode: 'yesNo',
   },
 ];
 export const careerFields: FieldConfig[] = [
-  { key: 'FROM_DATE', label: '입사일자', type: 'date', required: true },
-  { key: 'TO_DATE', label: '퇴직일자', type: 'date' },
-  { key: 'COMPANY_NAME', label: '회사명', required: true },
-  { key: 'POSITION', label: '직급' },
-  { key: 'DUTY', label: '직책' },
-  { key: 'JOB_DETAIL', label: '업무내용', type: 'textarea' },
-  { key: 'ATTACH_NO', label: '첨부파일', type: 'file' },
-  { key: 'REMARKS', label: '비고', type: 'textarea' },
+  { key: 'FROM_DATE', get label() { return trMsg('MOBILE_000622', '입사일자'); }, type: 'date', required: true },
+  { key: 'TO_DATE', get label() { return trMsg('MOBILE_000637', '퇴직일자'); }, type: 'date' },
+  { key: 'COMPANY_NAME', get label() { return trMsg('MOBILE_000643', '회사명'); }, required: true },
+  { key: 'POSITION', get label() { return trMsg('MOBILE_000591', '직급'); } },
+  { key: 'DUTY', get label() { return trMsg('MOBILE_000592', '직책'); } },
+  { key: 'JOB_DETAIL', get label() { return trMsg('MOBILE_000615', '업무내용'); }, type: 'textarea' },
+  { key: 'ATTACH_NO', get label() { return trMsg('MOBILE_000553', '첨부파일'); }, type: 'file' },
+  { key: 'REMARKS', get label() { return trMsg('MOBILE_000566', '비고'); }, type: 'textarea' },
 ];
 export const educationFields: FieldConfig[] = [
   {
     key: 'SCHOOL_TYPE_NAME',
-    label: '구분',
+    get label() { return trMsg('MOBILE_000559', '구분'); },
     type: 'combo',
     commonCode: 'educationType',
   },
-  { key: 'SCHOOL_NAME', label: '학교명', required: true },
-  { key: 'FROM_DATE', label: '입학일자', type: 'date', required: true },
-  { key: 'TO_DATE', label: '졸업일자', type: 'date', required: true },
-  { key: 'SUBJECT', label: '전공' },
+  { key: 'SCHOOL_NAME', get label() { return trMsg('MOBILE_000639', '학교명'); }, required: true },
+  { key: 'FROM_DATE', get label() { return trMsg('MOBILE_000623', '입학일자'); }, type: 'date', required: true },
+  { key: 'TO_DATE', get label() { return trMsg('MOBILE_000633', '졸업일자'); }, type: 'date', required: true },
+  { key: 'SUBJECT', get label() { return trMsg('MOBILE_000629', '전공'); } },
   {
     key: 'COMPLETE_FLAG',
-    label: '졸업구분',
+    get label() { return trMsg('MOBILE_000632', '졸업구분'); },
     type: 'combo',
     commonCode: 'graduateType',
   },
-  { key: 'ATTACH_NO', label: '첨부파일', type: 'file' },
+  { key: 'ATTACH_NO', get label() { return trMsg('MOBILE_000553', '첨부파일'); }, type: 'file' },
 ];
 // export const rewardFields: FieldConfig[] = [
 //   { key: 'rewardDate', label: '포상일자', type: 'date', required: true },
@@ -84,57 +85,57 @@ export const educationFields: FieldConfig[] = [
 export const certificateFields: FieldConfig[] = [
   {
     key: 'CERTI_GROUP',
-    label: '자격증그룹',
+    get label() { return trMsg('MOBILE_000624', '자격증그룹'); },
     type: 'combo',
     commonCode: 'certificateGroup',
   },
-  { key: 'CERTIFICATION', label: '자격증', required: true },
-  { key: 'ISSUE_DATE', label: '발행일자', type: 'date', required: true },
-  { key: 'ISSUE_PLACE', label: '발행기관' },
-  { key: 'CERTIFICATE_NO', label: '자격증번호' },
-  { key: 'EXPIRE_DATE', label: '만료일자', type: 'date' },
-  { key: 'ATTACH_NO', label: '첨부파일', type: 'file' },
-  { key: 'REMARKS', label: '비고' },
+  { key: 'CERTIFICATION', get label() { return trMsg('MOBILE_000588', '자격증'); }, required: true },
+  { key: 'ISSUE_DATE', get label() { return trMsg('MOBILE_000599', '발행일자'); }, type: 'date', required: true },
+  { key: 'ISSUE_PLACE', get label() { return trMsg('MOBILE_000576', '발행기관'); } },
+  { key: 'CERTIFICATE_NO', get label() { return trMsg('MOBILE_000589', '자격증번호'); } },
+  { key: 'EXPIRE_DATE', get label() { return trMsg('MOBILE_000575', '만료일자'); }, type: 'date' },
+  { key: 'ATTACH_NO', get label() { return trMsg('MOBILE_000553', '첨부파일'); }, type: 'file' },
+  { key: 'REMARKS', get label() { return trMsg('MOBILE_000566', '비고'); } },
 ];
 export const languageFields: FieldConfig[] = [
-  { key: 'acquireDate', label: '취득일자', type: 'date', required: true },
+  { key: 'acquireDate', get label() { return trMsg('MOBILE_000636', '취득일자'); }, type: 'date', required: true },
   {
     key: 'LANGUAGE_CODE',
-    label: '어학구분',
+    get label() { return trMsg('MOBILE_000614', '어학구분'); },
     type: 'combo',
     required: true,
     commonCode: 'languageType',
   },
   {
     key: 'LANGUAGE_LEVEL',
-    label: '어학급수',
+    get label() { return trMsg('MOBILE_000356', '어학급수'); },
     type: 'combo',
     commonCode: 'languageGrade',
   },
-  { key: 'LANGUAGE_LC', label: '어학 자격증', required: true },
-  { key: 'ISSUE_PLACE', label: '발행기관' },
-  { key: 'CERTIFICATE_NO', label: '자격증번호' },
-  { key: 'EXPIRE_DATE', label: '만료일자', type: 'date' },
-  { key: 'ATTACH_NO', label: '첨부파일', type: 'file' },
-  { key: 'REMARKS', label: '비고' },
+  { key: 'LANGUAGE_LC', get label() { return trMsg('MOBILE_000613', '어학 자격증'); }, required: true },
+  { key: 'ISSUE_PLACE', get label() { return trMsg('MOBILE_000576', '발행기관'); } },
+  { key: 'CERTIFICATE_NO', get label() { return trMsg('MOBILE_000589', '자격증번호'); } },
+  { key: 'EXPIRE_DATE', get label() { return trMsg('MOBILE_000575', '만료일자'); }, type: 'date' },
+  { key: 'ATTACH_NO', get label() { return trMsg('MOBILE_000553', '첨부파일'); }, type: 'file' },
+  { key: 'REMARKS', get label() { return trMsg('MOBILE_000566', '비고'); } },
 ];
 export const accountFields: FieldConfig[] = [
   {
     key: 'USE_GUBUN',
-    label: '구분',
+    get label() { return trMsg('MOBILE_000559', '구분'); },
     type: 'combo',
     commonCode: 'accountType',
   },
   {
     key: 'BANK_NAME',
-    label: '은행명',
+    get label() { return trMsg('MOBILE_000619', '은행명'); },
     type: 'text',
-    placeholder: '은행명을 입력해주세요.',
+    get placeholder() { return trMsg('MOBILE_000394', '은행명을 입력해주세요.'); },
   },
-  { key: 'ACCT_NO', label: '계좌번호', required: true },
-  { key: 'DEPOSITOR', label: '예금주' },
+  { key: 'ACCT_NO', get label() { return trMsg('MOBILE_000594', '계좌번호'); }, required: true },
+  { key: 'DEPOSITOR', get label() { return trMsg('MOBILE_000616', '예금주'); } },
   // @@ 컬럼 추가 필요
-  { key: 'bankbookFileName', label: '통장사본', type: 'file' },
+  { key: 'bankbookFileName', get label() { return trMsg('MOBILE_000466', '통장사본'); }, type: 'file' },
 ];
 // export const assetFields: FieldConfig[] = [
 //   { key: 'department', label: '부서명' },

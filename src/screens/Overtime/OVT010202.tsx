@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -36,6 +37,7 @@ type RootStackParamList = {
 type DetailScreenRouteProp = RouteProp<RootStackParamList, 'DetailScreen'>;
 
 const OVT010202 = () => {
+  useLanguageVersion();
   const movingScreen = useNavigation();
   const route = useRoute<DetailScreenRouteProp>();
   const loginInfo = useLoginStore((state) => state.loginInfo);
@@ -129,11 +131,11 @@ const OVT010202 = () => {
    */
   const checkLogic = async () => {
     if (Util.isEmpty(approvalLine)) {
-      Util.toastMsg('결재선을 선택하세요', 'info');
+      Util.toastMsg(trMsg('MOBILE_000002', '결재선을 선택하세요'), 'info');
       return false;
     }
     if (isChange && Util.isEmpty(changeReason)) {
-      Util.toastMsg('변경사유를 입력하세요', 'info');
+      Util.toastMsg(trMsg('MOBILE_000278', '변경사유를 입력하세요'), 'info');
       return false;
     }
 
@@ -200,7 +202,7 @@ const OVT010202 = () => {
         >
           <View style={styles.container}>
             <LVFormOfContents
-              title={'결재선'}
+              title={trMsg('MOBILE_000550', '결재선')}
               children={
                 <LVApprLineForm
                   approvalLine={approvalLine}
@@ -209,7 +211,7 @@ const OVT010202 = () => {
               }
             />
             <LVFormOfContents
-              title={'예정번호'}
+              title={trMsg('MOBILE_000115', '예정번호')}
               children={
                 <View style={[LVStyles.row, { flex: 1 }]}>
                   <Text style={{ fontWeight: '500' }}>{dt?.JOB_NO}</Text>
@@ -222,7 +224,7 @@ const OVT010202 = () => {
               }
             />
             <LVFormOfContents
-              title={'예정시간'}
+              title={trMsg('MOBILE_000583', '예정시간')}
               children={
                 <Text style={styles.dateTimeText}>
                   {Util.convertDateTime(
@@ -241,7 +243,7 @@ const OVT010202 = () => {
               }
             />
             <LVFormOfContents
-              title={'종류'}
+              title={trMsg('MOBILE_000009', '종류')}
               children={
                 <LVChip
                   category='type'
@@ -252,32 +254,32 @@ const OVT010202 = () => {
               }
             />
             <LVFormOfContents
-              title={'주누적'}
+              title={trMsg('MOBILE_000052', '주누적')}
               children={
                 <Text style={{ fontWeight: '700' }}>
                   {dt?.NC_WEEK_HOUR
-                    ? `총 ${dt?.NC_WEEK_HOUR || 0} 시간`
-                    : `총 ${accumulatedHours?.NC_WEEK_HOUR || 0} 시간`}
+                    ? trMsg('MOBILE_000001', '총 {value1} 시간', { value1: dt?.NC_WEEK_HOUR || 0 })
+                    : trMsg('MOBILE_000001', '총 {value1} 시간', { value1: accumulatedHours?.NC_WEEK_HOUR || 0 })}
                 </Text>
               }
             />
             <LVFormOfContents
-              title={'월누적'}
+              title={trMsg('MOBILE_000046', '월누적')}
               children={
                 <Text style={{ fontWeight: '700' }}>
                   {dt?.NC_MONTH_HOUR
-                    ? `총 ${dt?.NC_MONTH_HOUR || 0} 시간`
-                    : `총 ${accumulatedHours?.NC_MONTH_HOUR || 0} 시간`}
+                    ? trMsg('MOBILE_000001', '총 {value1} 시간', { value1: dt?.NC_MONTH_HOUR || 0 })
+                    : trMsg('MOBILE_000001', '총 {value1} 시간', { value1: accumulatedHours?.NC_MONTH_HOUR || 0 })}
                 </Text>
               }
             />
             <LVFormOfContents
-              title={'내용'}
+              title={trMsg('MOBILE_000556', '내용')}
               children={<Text style={{ fontWeight: '700' }}>{dt?.REASON}</Text>}
             />
 
             <LVFormOfContents
-              title={'앱출퇴근'}
+              title={trMsg('MOBILE_000353', '앱출퇴근')}
               children={
                 <Text style={styles.dateTimeText}>
                   {Util.convertDateTime(dt?.WA_START_DATE, dt?.WA_START_TIME)}
@@ -287,7 +289,7 @@ const OVT010202 = () => {
               }
             />
             <LVFormOfContents
-              title={'시작일시'}
+              title={trMsg('MOBILE_000106', '시작일시')}
               children={
                 isChange ? (
                   <LVDateTimePicker
@@ -302,7 +304,7 @@ const OVT010202 = () => {
               }
             />
             <LVFormOfContents
-              title={'종료일시'}
+              title={trMsg('MOBILE_000137', '종료일시')}
               children={
                 isChange ? (
                   <LVDateTimePicker
@@ -318,12 +320,12 @@ const OVT010202 = () => {
               }
             />
             <LVFormOfContents
-              title={'신청시간'}
+              title={trMsg('MOBILE_000346', '신청시간')}
               children={
                 <Text style={{ fontWeight: '700' }}>
                   {dt?.NC_HOUR
-                    ? `${dt?.NC_HOUR || 0} 시간`
-                    : `${otHours?.OVER_TIME || 0} 시간`}
+                    ? trMsg('MOBILE_000071', '{value1} 시간', { value1: dt?.NC_HOUR || 0 })
+                    : trMsg('MOBILE_000071', '{value1} 시간', { value1: otHours?.OVER_TIME || 0 })}
                 </Text>
               }
             />
@@ -335,17 +337,17 @@ const OVT010202 = () => {
               }}
             >
               <LVCheckBox
-                label='확정시간변경'
+                label={trMsg('MOBILE_000482', '확정시간변경')}
                 value={isChange}
                 onChange={setIsChange}
               />
             </View>
             {isChange && (
               <LVFormOfContents
-                title={'변경사유'}
+                title={trMsg('MOBILE_000277', '변경사유')}
                 children={
                   <Input
-                    placeholder='변경사유를 입력하세요.'
+                    placeholder={trMsg('MOBILE_000279', '변경사유를 입력하세요.')}
                     value={changeReason}
                     onChangeText={(p) => {
                       setChangeReason(p);
@@ -363,7 +365,7 @@ const OVT010202 = () => {
         <View style={LVStyles.bottomButtonView}>
           {/* 최초 상신 */}
           <LVButton
-            title={'신청하기'}
+            title={trMsg('MOBILE_000004', '신청하기')}
             onPress={handleSubmit}
             buttonStyle={LVStyles.defaultButton}
           />

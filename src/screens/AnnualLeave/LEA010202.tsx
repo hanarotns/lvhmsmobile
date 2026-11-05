@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion, getLanguage } from '@/src/i18n';
 import React, {
   forwardRef,
   useEffect,
@@ -52,7 +53,7 @@ import { Input } from '@ui-kitten/components';
 import dayjs from 'dayjs';
 import 'dayjs/locale/ko';
 import * as DocumentPicker from 'expo-document-picker';
-import { Calendar } from 'react-native-calendars';
+import Calendar from '@/src/components/LVCalendar';
 import * as COMAction from '../Common/Action'; // API통신 (공통)
 import * as MYHAction from '../MyHome/Action'; // API통신 (파일첨부)
 import * as WLOAction from '../WorkLog/Action'; // API통신 (달력)
@@ -64,6 +65,7 @@ type RootStackParamList = {
 type DetailScreenRouteProp = RouteProp<RootStackParamList, 'DetailScreen'>;
 
 const LEA010202 = () => {
+  useLanguageVersion();
   const movingScreen = useNavigation();
   const route = useRoute<DetailScreenRouteProp>();
 
@@ -169,7 +171,7 @@ const LEA010202 = () => {
       }
 
       if ((pickedFile.size ?? 0) > 5242880) {
-        Util.toastMsg('파일 크기는 5MB 이하여야 합니다.', 'error');
+        Util.toastMsg(trMsg('MOBILE_000022', '파일 크기는 5MB 이하여야 합니다.'), 'error');
         return;
       }
 
@@ -187,7 +189,7 @@ const LEA010202 = () => {
       ]);
     } catch (err) {
       console.log('@@ document picker error', err);
-      Util.toastMsg('파일을 선택하는 중 오류가 발생했습니다.', 'error');
+      Util.toastMsg(trMsg('MOBILE_000057', '파일을 선택하는 중 오류가 발생했습니다.'), 'error');
     }
   };
 
@@ -207,9 +209,9 @@ const LEA010202 = () => {
       }
 
       setFileList((prev) => prev.filter((f) => f.seq !== fileSeq));
-      Util.toastMsg('파일이 삭제되었습니다.', 'success');
+      Util.toastMsg(trMsg('MOBILE_000058', '파일이 삭제되었습니다.'), 'success');
     } catch (error) {
-      Util.toastMsg('파일 삭제 중 오류가 발생했습니다.', 'error');
+      Util.toastMsg(trMsg('MOBILE_000054', '파일 삭제 중 오류가 발생했습니다.'), 'error');
     }
   };
 
@@ -225,7 +227,7 @@ const LEA010202 = () => {
       const pendingFiles = fileList.filter((f) => !f.uploaded);
 
       if (pendingFiles.length === 0) {
-        Util.toastMsg('업로드할 파일이 없습니다.', 'info');
+        Util.toastMsg(trMsg('MOBILE_000044', '업로드할 파일이 없습니다.'), 'info');
         setIsVisibleAttachModal(false);
         return;
       }
@@ -249,7 +251,7 @@ const LEA010202 = () => {
               COMPANY_CODE: uploaded.COMPANY_CODE || companyCode,
             };
           } catch (error) {
-            Util.toastMsg(`${file.fileName} 업로드 실패`, 'error');
+            Util.toastMsg(trMsg('MOBILE_000028', '{value1} 업로드 실패', { value1: file.fileName }), 'error');
             throw error;
           }
         }),
@@ -259,7 +261,7 @@ const LEA010202 = () => {
         prev.map((f) => results.find((r) => r.seq === f.seq) || f),
       );
       setUploadedFiles((prev) => [...prev, ...results]);
-      Util.toastMsg('파일 업로드가 완료되었습니다.', 'success');
+      Util.toastMsg(trMsg('MOBILE_000056', '파일 업로드가 완료되었습니다.'), 'success');
       setIsVisibleAttachModal(false);
     } catch (error) {
       console.error('파일 업로드 에러:', error);
@@ -298,29 +300,29 @@ const LEA010202 = () => {
    */
   const checkLogic = async () => {
     if (Util.isEmpty(infoList)) {
-      Util.toastMsg('변경 내역이 없습니다.', 'info');
+      Util.toastMsg(trMsg('MOBILE_000275', '변경 내역이 없습니다.'), 'info');
       return false;
     }
     if (Util.isEmpty(reqInfo?.APPR_LINE)) {
-      Util.toastMsg('결재선을 선택하세요', 'info');
+      Util.toastMsg(trMsg('MOBILE_000002', '결재선을 선택하세요'), 'info');
       return false;
     }
     if (Util.isEmpty(reqInfo?.DETAIL)) {
-      Util.toastMsg('신청정보를 선택하세요', 'info');
+      Util.toastMsg(trMsg('MOBILE_000042', '신청정보를 선택하세요'), 'info');
       return false;
     }
     if (Util.isEmpty(reqInfo?.REASON)) {
-      Util.toastMsg('휴가 신청 내용을 입력하세요', 'info');
+      Util.toastMsg(trMsg('MOBILE_000150', '휴가 신청 내용을 입력하세요'), 'info');
       return false;
     }
     const firstVaType = infoList?.[0]?.VA_TYPE;
     if (categoryOfVaType.O.includes(firstVaType)) {
       if (Util.isEmpty(selectedOfficialLeaveType)) {
-        Util.toastMsg('공가종류를 선택하세요', 'info');
+        Util.toastMsg(trMsg('MOBILE_000082', '공가종류를 선택하세요'), 'info');
         return false;
       }
       if (Util.isEmpty(hd?.ATTACH_NO)) {
-        Util.toastMsg('첨부파일을 추가하세요', 'info');
+        Util.toastMsg(trMsg('MOBILE_000142', '첨부파일을 추가하세요'), 'info');
         return false;
       }
     }
@@ -431,7 +433,7 @@ const LEA010202 = () => {
         >
           <View style={styles.container}>
             <LVFormOfContents
-              title={'문서번호'}
+              title={trMsg('MOBILE_000033', '문서번호')}
               children={
                 <View style={{ ...LVStyles.row, flex: 1, marginRight: 16 }}>
                   <Text style={{ fontWeight: '500' }}>{reqInfo?.JOB_NO}</Text>
@@ -444,7 +446,7 @@ const LEA010202 = () => {
               }
             />
             <LVFormOfContents
-              title={'결재선'}
+              title={trMsg('MOBILE_000550', '결재선')}
               children={
                 <LVApprLineForm
                   approvalLine={reqInfo?.APPR_LINE}
@@ -458,7 +460,7 @@ const LEA010202 = () => {
               }
             />
             <LVFormOfContents
-              title={'신청정보'}
+              title={trMsg('MOBILE_000563', '신청정보')}
               children={
                 <View style={styles.infoView}>
                   <View>
@@ -466,7 +468,7 @@ const LEA010202 = () => {
                       <View style={styles.detailView}>
                         <LVChip
                           category='info'
-                          leftText={`${Util.convertDateTime(e?.VA_DATE)} (${dayjs(e?.AF_VA_DATE, 'YYYYMMDD').locale('ko').format('ddd')})`}
+                          leftText={`${Util.convertDateTime(e?.VA_DATE)} (${dayjs(e?.AF_VA_DATE, 'YYYYMMDD').locale(getLanguage() === 'EN' ? 'en' : 'ko').format('ddd')})`}
                           rightText={`${e?.HQNAME_03} (${e?.DAY_02})`}
                           i={i}
                           chipStyle={{ marginBottom: 0 }}
@@ -483,12 +485,12 @@ const LEA010202 = () => {
               }
             />
             <LVFormOfContents
-              title={'변경정보'}
+              title={trMsg('MOBILE_000034', '변경정보')}
               children={
                 <View style={{ ...LVStyles.row, flex: 1 }}>
                   {Util.isEmpty(infoList) ? (
                     <Text style={{ color: '#939DAA' }}>
-                      우측버튼을 선택하세요.
+                      {trMsg('MOBILE_000007', '우측버튼을 선택하세요.')}
                     </Text>
                   ) : (
                     <View style={{ flex: 1 }}>
@@ -520,12 +522,12 @@ const LEA010202 = () => {
               }
             />
             <LVFormOfContents
-              title={'첨부파일'}
+              title={trMsg('MOBILE_000553', '첨부파일')}
               children={
                 <View style={{ ...LVStyles.row, flex: 1 }}>
                   {Util.isEmpty(reqInfo?.ATTACH_NO) ? (
                     <Text style={{ color: '#939DAA' }}>
-                      우측버튼을 선택하세요.
+                      {trMsg('MOBILE_000007', '우측버튼을 선택하세요.')}
                     </Text>
                   ) : (
                     <View style={{ flex: 1 }}>
@@ -546,7 +548,7 @@ const LEA010202 = () => {
             infoList.find((e) => ['OD', 'OM', 'OA'].includes(e.HQCODE)) ? (
               <View>
                 <LVFormOfContents
-                  title={'공가종류'}
+                  title={trMsg('MOBILE_000081', '공가종류')}
                   children={
                     <View style={styles.selectBoxWrap}>
                       <LVSelectBox
@@ -565,10 +567,10 @@ const LEA010202 = () => {
               <></>
             )}
             <LVFormOfContents
-              title={'내용'}
+              title={trMsg('MOBILE_000556', '내용')}
               children={
                 <Input
-                  placeholder='휴가내용을 입력하세요.'
+                  placeholder={trMsg('MOBILE_000153', '휴가내용을 입력하세요.')}
                   placeholderTextColor='#939DAA'
                   value={reqInfo?.REASON}
                   onChangeText={(value) => {
@@ -588,7 +590,7 @@ const LEA010202 = () => {
         </KeyboardAwareScrollView>
         <View style={LVStyles.bottomButtonView}>
           <LVButton
-            title={'상신'}
+            title={trMsg('MOBILE_000558', '상신')}
             onPress={handleSubmit}
             buttonStyle={LVStyles.defaultButton}
           />
@@ -597,21 +599,21 @@ const LEA010202 = () => {
       {isVisibleInfoModal && (
         <LVModal
           category='entire'
-          title={'휴가일자와 종류를 추가하세요.'}
-          buttonText={'선택'}
+          title={trMsg('MOBILE_000063', '휴가일자와 종류를 추가하세요.')}
+          buttonText={trMsg('MOBILE_000552', '선택')}
           contents={<ContentsOfInfo ref={infoRef} route={route} />}
           onVisible={setIsVisibleInfoModal}
           onOk={() => {
             // 1. 자식에서 선택값 가져오기
             const { leaveInfoList } = infoRef.current.getSelectedValues();
             if (Util.isEmpty(leaveInfoList)) {
-              Util.toastMsg('선택된 신청정보가 없습니다.', 'info');
+              Util.toastMsg(trMsg('MOBILE_000039', '선택된 신청정보가 없습니다.'), 'info');
               return;
             }
 
             if (reqInfo?.DETAIL?.length !== leaveInfoList?.length) {
               Util.toastMsg(
-                `기존 신청정보의 건수(${reqInfo?.DETAIL?.length} 건)와 동일해야합니다.`,
+                trMsg('MOBILE_000227', '기존 신청정보의 건수({value1} 건)와 동일해야합니다.', { value1: reqInfo?.DETAIL?.length }),
                 'info',
               );
               return;
@@ -619,7 +621,7 @@ const LEA010202 = () => {
 
             const result = isSameVacationList(reqInfo?.DETAIL, leaveInfoList);
             if (result) {
-              Util.toastMsg('변경/취소된 내용이 없습니다.', 'info');
+              Util.toastMsg(trMsg('MOBILE_000276', '변경/취소된 내용이 없습니다.'), 'info');
               return;
             }
             // 2. infoList에 추가
@@ -632,13 +634,13 @@ const LEA010202 = () => {
       )}
       {isVisibleAttachModal && (
         <LVModal
-          title={'첨부파일을 선택하세요.'}
-          buttonText={'완료'}
+          title={trMsg('MOBILE_000141', '첨부파일을 선택하세요.')}
+          buttonText={trMsg('MOBILE_000570', '완료')}
           contents={
             <>
               <View style={LVStyles.row}>
                 <LVButton
-                  title={'사진'}
+                  title={trMsg('MOBILE_000578', '사진')}
                   onPress={() => {
                     setSelectedAttachType('photo');
                   }}
@@ -659,7 +661,7 @@ const LEA010202 = () => {
                 />
                 <View style={{ width: 8 }} />
                 <LVButton
-                  title={'파일'}
+                  title={trMsg('MOBILE_000147', '파일')}
                   onPress={() => {
                     setSelectedAttachType('file');
                   }}
@@ -692,7 +694,7 @@ const LEA010202 = () => {
                 )}
                 {selectedAttachType === 'file' && (
                   <>
-                    <LVButton title='가져오기' onPress={onPressFileAdd} />
+                    <LVButton title={trMsg('MOBILE_000029', '가져오기')} onPress={onPressFileAdd} />
                     <View style={{ height: 12 }} />
                     {fileList?.map((elem, i) => (
                       <View
@@ -724,7 +726,7 @@ const LEA010202 = () => {
                       <View style={{ marginTop: 12, alignItems: 'center' }}>
                         <ActivityIndicator size='small' color='#27A7FF' />
                         <Text style={{ color: '#8F9BB3', marginTop: 4 }}>
-                          파일 업로드 중...
+                          {trMsg('MOBILE_000055', '파일 업로드 중...')}
                         </Text>
                       </View>
                     )}
@@ -776,6 +778,7 @@ const LeaveDayItem = ({
 );
 
 const ContentsOfInfo = forwardRef((props: any, ref) => {
+  useLanguageVersion();
   const { route } = props;
 
   const isFocused = useIsFocused();
@@ -828,7 +831,7 @@ const ContentsOfInfo = forwardRef((props: any, ref) => {
         );
 
         if (hasDifferentType) {
-          alert('동일한 휴가 유형만 선택할 수 있습니다.');
+          alert(trMsg('MOBILE_000032', '동일한 휴가 유형만 선택할 수 있습니다.'));
           return false;
         }
         return true;
@@ -847,7 +850,7 @@ const ContentsOfInfo = forwardRef((props: any, ref) => {
       VA_TYPE_CODE: '연차',
       WEB_YN: 'Y',
       GCODE: 'VA_TYPE',
-      USER_LANG: 'KO',
+      USER_LANG: getLanguage(),
     });
 
     res = res
@@ -916,7 +919,7 @@ const ContentsOfInfo = forwardRef((props: any, ref) => {
               return item.date === day.dateString;
             });
             if (found) {
-              Alert.alert('알림', '이미 선택한 휴가일자입니다!');
+              Alert.alert(trMsg('MOBILE_000547', '알림'), trMsg('MOBILE_000047', '이미 선택한 휴가일자입니다!'), [{ text: trMsg('MOBILE_000549', '확인') }]);
               return;
             }
             if (
@@ -924,12 +927,12 @@ const ContentsOfInfo = forwardRef((props: any, ref) => {
               route?.params?.APPLY_E_DATE < YYYYMMDD
             ) {
               Alert.alert(
-                '알림',
-                `연차 신청 가능 일자가 아닙니다! \n * 신청 가능 기간: ${route?.params?.APPLY_S_DATE}~${route?.params?.APPLY_E_DATE}`,
+                trMsg('MOBILE_000547', '알림'),
+                trMsg('MOBILE_000045', '연차 신청 가능 일자가 아닙니다! \n * 신청 가능 기간: {value1}~{value2}', { value1: route?.params?.APPLY_S_DATE, value2: route?.params?.APPLY_E_DATE }), [{ text: trMsg('MOBILE_000549', '확인') }],
               );
               return;
             }
-            const tempDate = dayjs(day?.dateString, 'YYYY-MM-DD').locale('ko');
+            const tempDate = dayjs(day?.dateString, 'YYYY-MM-DD').locale(getLanguage() === 'EN' ? 'en' : 'ko');
             setSelectedInfo({
               ...selectedInfo,
               date: day.dateString,
@@ -955,7 +958,7 @@ const ContentsOfInfo = forwardRef((props: any, ref) => {
               selectedDotColor: 'orange',
             },
           }}
-          monthFormat='yyyy년 M월'
+          monthFormat={trMsg('MOBILE_000025', 'yyyy년 M월')}
           renderArrow={(direction: any) => (
             <Icon
               name={direction === 'left' ? 'chevron-left' : 'chevron-right'}
@@ -998,8 +1001,8 @@ const ContentsOfInfo = forwardRef((props: any, ref) => {
         >
           <View style={LVStyles.overlay}>
             <LVModal
-              title={'종류를 선택하세요'}
-              buttonText={'선택'}
+              title={trMsg('MOBILE_000010', '종류를 선택하세요')}
+              buttonText={trMsg('MOBILE_000552', '선택')}
               contents={
                 <View style={styles.modalView}>
                   {grid.map((row, rowIdx) => {
@@ -1021,7 +1024,7 @@ const ContentsOfInfo = forwardRef((props: any, ref) => {
                                   });
                                 } else {
                                   Util.toastMsg(
-                                    '휴가일자를 선택하세요!',
+                                    trMsg('MOBILE_000062', '휴가일자를 선택하세요!'),
                                     'info',
                                   );
                                 }
@@ -1093,86 +1096,86 @@ const sortedArr = [
 
 const customVaType = {
   VY: {
-    HQNAME_01: '연차',
-    HQNAME_02: '종일',
-    HQNAME_03: '연차',
+    get HQNAME_01() { return trMsg('MOBILE_000646', '연차'); },
+    get HQNAME_02() { return trMsg('MOBILE_000503', '종일'); },
+    get HQNAME_03() { return trMsg('MOBILE_000646', '연차'); },
     DAY_01: 1,
     DAY_02: 1,
   },
   VM: {
-    HQNAME_01: '반차',
-    HQNAME_02: '오전',
-    HQNAME_03: '오전반차',
+    get HQNAME_01() { return trMsg('MOBILE_000648', '반차'); },
+    get HQNAME_02() { return trMsg('MOBILE_000501', '오전'); },
+    get HQNAME_03() { return trMsg('MOBILE_000506', '오전반차'); },
     DAY_01: 0.5,
     DAY_02: 0.5,
   },
   VA: {
-    HQNAME_01: '반차',
-    HQNAME_02: '오후',
-    HQNAME_03: '오후반차',
+    get HQNAME_01() { return trMsg('MOBILE_000648', '반차'); },
+    get HQNAME_02() { return trMsg('MOBILE_000502', '오후'); },
+    get HQNAME_03() { return trMsg('MOBILE_000507', '오후반차'); },
     DAY_01: 0.5,
     DAY_02: 0.5,
   },
   VH: {
     HQNAME_01: '',
-    HQNAME_02: '보건',
-    HQNAME_03: '보건',
+    get HQNAME_02() { return trMsg('MOBILE_000505', '보건'); },
+    get HQNAME_03() { return trMsg('MOBILE_000505', '보건'); },
     DAY_01: 1,
     DAY_02: 0,
   },
   VE: {
     HQNAME_01: '',
-    HQNAME_02: '조퇴',
-    HQNAME_03: '조퇴',
+    get HQNAME_02() { return trMsg('MOBILE_000647', '조퇴'); },
+    get HQNAME_03() { return trMsg('MOBILE_000647', '조퇴'); },
     DAY_01: 0,
     DAY_02: 0,
   },
   XX: {
     HQNAME_01: '',
-    HQNAME_02: '취소',
-    HQNAME_03: '취소',
+    get HQNAME_02() { return trMsg('MOBILE_000564', '취소'); },
+    get HQNAME_03() { return trMsg('MOBILE_000564', '취소'); },
     DAY_01: 0,
     DAY_02: 0,
   },
   VO: {
-    HQNAME_01: '대휴',
-    HQNAME_02: '종일',
-    HQNAME_03: '대체휴가',
+    get HQNAME_01() { return trMsg('MOBILE_000504', '대휴'); },
+    get HQNAME_02() { return trMsg('MOBILE_000503', '종일'); },
+    get HQNAME_03() { return trMsg('MOBILE_000508', '대체휴가'); },
     DAY_01: 1,
     DAY_02: 0,
   },
   VOM: {
-    HQNAME_01: '대휴',
-    HQNAME_02: '오전',
-    HQNAME_03: '오전대체휴가',
+    get HQNAME_01() { return trMsg('MOBILE_000504', '대휴'); },
+    get HQNAME_02() { return trMsg('MOBILE_000501', '오전'); },
+    get HQNAME_03() { return trMsg('MOBILE_000510', '오전대체휴가'); },
     DAY_01: 0.5,
     DAY_02: 0,
   },
   VOD: {
-    HQNAME_01: '대휴',
-    HQNAME_02: '오후',
-    HQNAME_03: '오후대체휴가',
+    get HQNAME_01() { return trMsg('MOBILE_000504', '대휴'); },
+    get HQNAME_02() { return trMsg('MOBILE_000502', '오후'); },
+    get HQNAME_03() { return trMsg('MOBILE_000512', '오후대체휴가'); },
     DAY_01: 0.5,
     DAY_02: 0,
   },
   OD: {
-    HQNAME_01: '공가',
-    HQNAME_02: '종일',
-    HQNAME_03: '공가',
+    get HQNAME_01() { return trMsg('MOBILE_000548', '공가'); },
+    get HQNAME_02() { return trMsg('MOBILE_000503', '종일'); },
+    get HQNAME_03() { return trMsg('MOBILE_000548', '공가'); },
     DAY_01: 1,
     DAY_02: 0,
   },
   OM: {
-    HQNAME_01: '공가',
-    HQNAME_02: '오전',
-    HQNAME_03: '오전공가',
+    get HQNAME_01() { return trMsg('MOBILE_000548', '공가'); },
+    get HQNAME_02() { return trMsg('MOBILE_000501', '오전'); },
+    get HQNAME_03() { return trMsg('MOBILE_000509', '오전공가'); },
     DAY_01: 0.5,
     DAY_02: 0,
   },
   OA: {
-    HQNAME_01: '공가',
-    HQNAME_02: '오후',
-    HQNAME_03: '오후공가',
+    get HQNAME_01() { return trMsg('MOBILE_000548', '공가'); },
+    get HQNAME_02() { return trMsg('MOBILE_000502', '오후'); },
+    get HQNAME_03() { return trMsg('MOBILE_000511', '오후공가'); },
     DAY_01: 0.5,
     DAY_02: 0,
   },

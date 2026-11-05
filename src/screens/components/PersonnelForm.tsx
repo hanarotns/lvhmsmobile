@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion, getDateLocale } from '@/src/i18n';
 import { Util } from '@/src/lib';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import DateTimePicker from '@react-native-community/datetimepicker';
@@ -74,7 +75,7 @@ export const ComboField = ({
   commonCode,
   options,
   required,
-  placeholder = '선택해주세요.',
+  placeholder = trMsg('MOBILE_000532', '선택해주세요.'),
   onChange,
 }: {
   label: string;
@@ -85,6 +86,7 @@ export const ComboField = ({
   placeholder?: string;
   onChange: (v: string) => void;
 }) => {
+  useLanguageVersion();
   const [visible, setVisible] = useState(false);
   const [loadedOptions, setLoadedOptions] = useState<Option[]>([]);
   const [loadingOptions, setLoadingOptions] = useState(false);
@@ -102,7 +104,7 @@ export const ComboField = ({
     setLoadingOptions(true);
     setOptionsError('');
     try {
-      if (!commonCode) throw new Error('현재 선택 목록을 사용할 수 없습니다.');
+      if (!commonCode) throw new Error(trMsg('MOBILE_000519', '현재 선택 목록을 사용할 수 없습니다.'));
       const result = await loadPersonnelCommonCode(commonCode);
       if (
         !Array.isArray(result) ||
@@ -120,7 +122,7 @@ export const ComboField = ({
       // 실패한 조회는 캐시하지 않아 다시 시도할 수 있습니다.
       setOptionsError(error instanceof Error && error.message
         ? error.message
-        : '목록을 불러오지 못했습니다. 다시 시도해주세요.');
+        : trMsg('MOBILE_000516', '목록을 불러오지 못했습니다. 다시 시도해주세요.'));
     } finally {
       requestInFlight.current = false;
       setLoadingOptions(false);
@@ -151,7 +153,7 @@ export const ComboField = ({
         <Pressable style={s.overlay} onPress={() => setVisible(false)}>
           <Pressable style={s.modal} onPress={() => {}}>
             <View style={s.modalHeader}>
-              <Text style={s.modalTitle}>{label} 선택</Text>
+              <Text style={s.modalTitle}>{trMsg('MOBILE_000656', '{value1} 선택', { value1: label })}</Text>
               <TouchableOpacity onPress={() => setVisible(false)}>
                 <Ionicons name='close' size={23} color='#555F68' />
               </TouchableOpacity>
@@ -159,18 +161,18 @@ export const ComboField = ({
             {staticOptions === undefined && loadingOptions ? (
               <View style={s.optionsStatus}>
                 <ActivityIndicator size='small' color='#3978B5' />
-                <Text>목록을 불러오는 중입니다.</Text>
+                <Text>{trMsg('MOBILE_000259', '목록을 불러오는 중입니다.')}</Text>
               </View>
             ) : staticOptions === undefined && optionsError ? (
               <View style={s.optionsStatus}>
                 <Text>{optionsError}</Text>
                 <TouchableOpacity onPress={() => void fetchOptions()}>
-                  <Text style={s.selected}>다시 시도</Text>
+                  <Text style={s.selected}>{trMsg('MOBILE_000243', '다시 시도')}</Text>
                 </TouchableOpacity>
               </View>
             ) : currentOptions.length === 0 ? (
               <View style={s.optionsStatus}>
-                <Text>선택할 항목이 없습니다.</Text>
+                <Text>{trMsg('MOBILE_000322', '선택할 항목이 없습니다.')}</Text>
               </View>
             ) : (
               <ScrollView style={s.optionsList} keyboardShouldPersistTaps='handled'>
@@ -211,6 +213,7 @@ export const DateField = ({
   required?: boolean;
   onChange: (v: string) => void;
 }) => {
+  useLanguageVersion();
   const [show, setShow] = useState(false);
   const [date, setDate] = useState(toDate(value));
   return (
@@ -224,12 +227,13 @@ export const DateField = ({
         }}
       >
         <Text style={value ? s.value : s.placeholder}>
-          {Util.convertDateTime(value) || '날짜를 선택해주세요.'}
+          {Util.convertDateTime(value) || trMsg('MOBILE_000233', '날짜를 선택해주세요.')}
         </Text>
         <Ionicons name='calendar-outline' size={18} color='#657687' />
       </TouchableOpacity>
       {show && (
         <DateTimePicker
+          locale={getDateLocale()}
           value={date}
           mode='date'
           display={Platform.OS === 'ios' ? 'spinner' : 'default'}
@@ -258,7 +262,9 @@ export const FileField = ({
   fileName?: string;
   required?: boolean;
   onChange: (v: string) => void;
-}) => (
+}) => {
+  useLanguageVersion();
+  return (
   <View style={s.field}>
     <Label label={label} required={required} />
     <TouchableOpacity
@@ -267,18 +273,19 @@ export const FileField = ({
     >
       <MaterialCommunityIcons name='paperclip' size={18} color='#496F94' />
       <Text style={fileName ? s.fileName : s.filePlaceholder} numberOfLines={1}>
-        {fileName || '파일을 등록해주세요.'}
+        {fileName || trMsg('MOBILE_000470', '파일을 등록해주세요.')}
       </Text>
-      <Text style={s.fileSelect}>등록</Text>
+      <Text style={s.fileSelect}>{trMsg('MOBILE_000574', '등록')}</Text>
     </TouchableOpacity>
     {!!fileName && (
       <TouchableOpacity style={s.removeFile} onPress={() => onChange('')}>
         <Ionicons name='close-circle-outline' size={15} color='#D15B5B' />
-        <Text style={s.removeText}>첨부파일 삭제</Text>
+        <Text style={s.removeText}>{trMsg('MOBILE_000455', '첨부파일 삭제')}</Text>
       </TouchableOpacity>
     )}
   </View>
 );
+};
 
 export const PersonnelField = ({
   field,

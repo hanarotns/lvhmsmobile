@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import Text from '@/src/components/CustomText';
 import dayjs from 'dayjs';
 import React from 'react';
@@ -114,25 +115,25 @@ interface StatusConfig {
 
 const STATUS_CONFIG: Record<LVTimeLineStatus, StatusConfig> = {
   completed: {
-    label: '완료',
+    get label() { return trMsg('MOBILE_000570', '완료'); },
     color: '#27A7FF',
     backgroundColor: '#EEF8FF',
     lineColor: '#27A7FF55',
   },
   current: {
-    label: '진행 중',
+    get label() { return trMsg('MOBILE_000453', '진행 중'); },
     color: '#26B6A4',
     backgroundColor: '#EEF9F8',
     lineColor: '#26B6A4',
   },
   upcoming: {
-    label: '예정',
+    get label() { return trMsg('MOBILE_000582', '예정'); },
     color: '#8A939D',
     backgroundColor: '#F0F2F6',
     lineColor: '#D5DCE5',
   },
   rejected: {
-    label: '반려',
+    get label() { return trMsg('MOBILE_000551', '반려'); },
     color: '#E54D4D',
     backgroundColor: '#FFF1F1',
     lineColor: '#E54D4D',
@@ -221,6 +222,7 @@ const LVTimeLine = ({
   renderFooter,
   emptyComponent,
 }: LVTimeLineProps) => {
+  useLanguageVersion();
   return (
     <FlatList
       data={data}
@@ -271,7 +273,7 @@ const LVTimeLine = ({
 
             <View style={styles.infoArea}>
               <InfoRow
-                label={item.CODE !== 4 ? '알림기간' : '부여일자'}
+                label={item.CODE !== 4 ? trMsg('MOBILE_000352', '알림기간') : trMsg('MOBILE_000288', '부여일자')}
                 value={
                   item.CODE !== 4
                     ? `${Util.convertDateTime(
@@ -282,10 +284,10 @@ const LVTimeLine = ({
               />
 
               <InfoRow
-                label='확인일시'
+                label={trMsg('MOBILE_000478', '확인일시')}
                 value={
                   Util.convertDateTime(item.CONFIRM_DATE, item.CONFIRM_TIME) ||
-                  '미확인'
+                  trMsg('MOBILE_000268', '미확인')
                 }
               />
             </View>
@@ -295,14 +297,14 @@ const LVTimeLine = ({
                 <View style={styles.infoArea}>
                   {typeof item.PERIOD === 'number' && (
                     <InfoRow
-                      label='신청일수'
-                      value={`${item.PERIOD}일`}
+                      label={trMsg('MOBILE_000347', '신청일수')}
+                      value={trMsg('MOBILE_000171', '{value1}일', { value1: item.PERIOD })}
                       highlight
                     />
                   )}
                   {!!item.VA_START && !!item.VA_END && (
                     <InfoRow
-                      label='신청기간'
+                      label={trMsg('MOBILE_000345', '신청기간')}
                       value={`${Util.convertDateTime(item.VA_START)} ~ ${Util.convertDateTime(
                         item.VA_END,
                       )}`}

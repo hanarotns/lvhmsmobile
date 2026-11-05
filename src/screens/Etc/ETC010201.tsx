@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion } from '@/src/i18n';
 import * as ImagePicker from 'expo-image-picker';
 import React, { useEffect, useState } from 'react';
 import { Alert, Image, StyleSheet, TouchableOpacity, View } from 'react-native';
@@ -38,6 +39,7 @@ type RootStackParamList = {
 type DetailScreenRouteProp = RouteProp<RootStackParamList, 'DetailScreen'>;
 
 const ETC010201 = () => {
+  useLanguageVersion();
   const route = useRoute<DetailScreenRouteProp>();
   const movingScreen = useNavigation();
   const isFocused = useIsFocused();
@@ -102,7 +104,7 @@ const ETC010201 = () => {
     const result = await Action.saveUserInfo(userInfo);
     if (result.TYPE === 1) {
       setLoading(false);
-      Util.toastMsg('정상적으로 저장되었습니다.', 'info');
+      Util.toastMsg(trMsg('MOBILE_000135', '정상적으로 저장되었습니다.'), 'info');
     }
   };
 
@@ -155,43 +157,43 @@ const ETC010201 = () => {
                   </View>
                 </View>
 
-                <Form label='법인명' value={userInfo?.COMPANY_NAME} />
-                <Form label='부서명' value={userInfo?.DEPT_NAME} />
-                <Form label='아이디' value={userInfo?.F_USER_ID} />
-                <Form label='사원번호' value={userInfo?.F_EMP_ID} />
+                <Form label={trMsg('MOBILE_000600', '법인명')} value={userInfo?.COMPANY_NAME} />
+                <Form label={trMsg('MOBILE_000606', '부서명')} value={userInfo?.DEPT_NAME} />
+                <Form label={trMsg('MOBILE_000043', '아이디')} value={userInfo?.F_USER_ID} />
+                <Form label={trMsg('MOBILE_000607', '사원번호')} value={userInfo?.F_EMP_ID} />
                 <Form
-                  label='이름'
+                  label={trMsg('MOBILE_000567', '이름')}
                   value={
                     userInfo?.F_USER_NAME_LOC
                       ? `${userInfo?.F_USER_NAME_LOC} ( ${userInfo?.F_USER_NAME_ENG} )`
                       : ``
                   }
                 />
-                <Form label='직급' value={userInfo?.POSITION_NAME} />
-                <Form label='직책' value={userInfo?.DUTY_NAME} />
+                <Form label={trMsg('MOBILE_000591', '직급')} value={userInfo?.POSITION_NAME} />
+                <Form label={trMsg('MOBILE_000592', '직책')} value={userInfo?.DUTY_NAME} />
                 <Form
-                  label='이메일'
+                  label={trMsg('MOBILE_000585', '이메일')}
                   fieldKey='F_EMAIL'
                   value={userInfo?.F_EMAIL}
                   editType={'input'}
                   onChange={updateUserInfo}
                 />
                 <Form
-                  label='전화번호'
+                  label={trMsg('MOBILE_000630', '전화번호')}
                   fieldKey='F_TEL_NO'
                   value={userInfo?.F_TEL_NO}
                   editType={'input'}
                   onChange={updateUserInfo}
                 />
                 <Form
-                  label='팩스번호'
+                  label={trMsg('MOBILE_000638', '팩스번호')}
                   fieldKey='F_FAX_NO'
                   value={userInfo?.F_FAX_NO}
                   editType={'input'}
                   onChange={updateUserInfo}
                 />
                 <Form
-                  label='휴대폰번호'
+                  label={trMsg('MOBILE_000644', '휴대폰번호')}
                   fieldKey='F_USER_CP'
                   value={userInfo?.F_USER_CP}
                   editType={'userCp'}
@@ -199,19 +201,19 @@ const ETC010201 = () => {
                   setIsVisibleModal={setIsVisibleModal}
                 />
                 {/* 모바일에서 다국어 기능 지원하지 않으므로 주석처리 */}
-                {/* <Form
-                  label='언어'
+                <Form
+                  label={trMsg('MOBILE_000541', '언어')}
                   fieldKey='F_USER_LANG'
                   value={userInfo?.F_USER_LANG}
                   editType={'radio'}
                   onChange={updateUserInfo}
-                /> */}
+                />
               </View>
             </View>
           </View>
           <View style={{ ...LVStyles.bottomButtonView }}>
             <LVButton
-              title='저장'
+              title={trMsg('MOBILE_000568', '저장')}
               onPress={handleSave}
               buttonStyle={LVStyles.defaultButton}
             />
@@ -219,18 +221,18 @@ const ETC010201 = () => {
 
           {isVisibleModal && (
             <LVModal
-              title={'휴대폰번호 변경'}
+              title={trMsg('MOBILE_000496', '휴대폰번호 변경')}
               contents={<AuthScreen setUserCp={setUserCp} />}
               onVisible={setIsVisibleModal}
               onOk={() => {
                 if (!userCp) {
-                  Util.toastMsg('인증이 완료되지 않았습니다.', 'info');
+                  Util.toastMsg(trMsg('MOBILE_000412', '인증이 완료되지 않았습니다.'), 'info');
                   return;
                 }
                 updateUserInfo('F_USER_CP', userCp);
                 setIsVisibleModal(false);
               }}
-              buttonText={'변경'}
+              buttonText={trMsg('MOBILE_000013', '변경')}
             />
           )}
         </KeyboardAwareScrollView>
@@ -243,13 +245,14 @@ const ETC010201 = () => {
 export default ETC010201;
 
 const Form = (props: any) => {
+  useLanguageVersion();
   const { label, fieldKey, value, editType, onChange, setIsVisibleModal } =
     props;
 
   const handleChangeUserCp = async () => {
     const fetchURL = await AsyncStorage.getItem('url');
     if (fetchURL?.indexOf('qa') !== -1) {
-      Alert.alert('알림', 'QA환경에서는 테스트 불가합니다.');
+      Alert.alert(trMsg('MOBILE_000547', '알림'), trMsg('MOBILE_000500', 'QA환경에서는 테스트 불가합니다.'), [{ text: trMsg('MOBILE_000549', '확인') }]);
     } else {
       setIsVisibleModal(true);
     }
@@ -275,7 +278,7 @@ const Form = (props: any) => {
           <View style={LVStyles.row}>
             <Text style={styles.formValue}>{value}</Text>
             <LVButton
-              title='수정'
+              title={trMsg('MOBILE_000610', '수정')}
               buttonStyle={styles.button}
               onPress={handleChangeUserCp}
               textStyle={{ color: '#27A7FF' }}
@@ -290,14 +293,14 @@ const Form = (props: any) => {
             }}
           >
             <LVRadioButton
-              title='KO(한국어)'
+              title={trMsg('MOBILE_000654', 'KO(한국어)')}
               gubun={value === 'KO'}
               onPress={() => {
                 onChange('F_USER_LANG', 'KO');
               }}
             />
             <LVRadioButton
-              title='EN(영어)'
+              title={trMsg('MOBILE_000655', 'EN(영어)')}
               gubun={value === 'EN'}
               onPress={() => {
                 onChange('F_USER_LANG', 'EN');

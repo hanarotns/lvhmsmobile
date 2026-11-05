@@ -1,3 +1,4 @@
+import { trMsg, useLanguageVersion, getDateLocale } from '@/src/i18n';
 import Text from '@/src/components/CustomText';
 import Icon from '@/src/components/Icon';
 import LVButton from '@/src/components/LVButton';
@@ -23,6 +24,7 @@ const LVDateTimePicker: React.FC<Props> = ({
   setDate,
   useTime = true,
 }) => {
+  useLanguageVersion();
   const [mode, setMode] = useState<'date' | 'time'>('date');
   const [showPicker, setShowPicker] = useState(false);
 
@@ -72,7 +74,7 @@ const LVDateTimePicker: React.FC<Props> = ({
 
       {Platform.OS === 'android' && showPicker && (
         <DateTimePicker
-          locale='ko-KR'
+          locale={getDateLocale()}
           value={date}
           mode={mode}
           is24Hour
@@ -91,7 +93,7 @@ const LVDateTimePicker: React.FC<Props> = ({
           <View style={styles.modalBg}>
             <View style={styles.modalBox}>
               <DateTimePicker
-                locale='ko-KR'
+                locale={getDateLocale()}
                 value={date}
                 mode={mode}
                 is24Hour
@@ -102,7 +104,7 @@ const LVDateTimePicker: React.FC<Props> = ({
               />
 
               <LVButton
-                title='확인'
+                title={trMsg('MOBILE_000549', '확인')}
                 onPress={closePicker}
                 buttonStyle={{ backgroundColor: 'transparent' }}
                 textStyle={styles.confirmText}
