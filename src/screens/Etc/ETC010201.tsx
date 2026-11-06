@@ -49,6 +49,7 @@ const ETC010201 = () => {
   const setSessionInfo = useSessionStore((state) => state.setSessionInfo);
   const empInfo = useEmpStore((state) => state.empInfo);
   const setEmpInfo = useEmpStore((state) => state.setEmpInfo);
+  const isPassCompany = empInfo?.SECOND_AUTH_YN === 'N';
 
   const [loading, setLoading] = useState(true);
 
@@ -197,6 +198,7 @@ const ETC010201 = () => {
                   fieldKey='F_USER_CP'
                   value={userInfo?.F_USER_CP}
                   editType={'userCp'}
+                  isPassCompany={isPassCompany}
                   onChange={updateUserInfo}
                   setIsVisibleModal={setIsVisibleModal}
                 />
@@ -222,11 +224,16 @@ const ETC010201 = () => {
           {isVisibleModal && (
             <LVModal
               title={trMsg('MOBILE_000496', '휴대폰번호 변경')}
-              contents={<AuthScreen setUserCp={setUserCp} />}
+              contents={<AuthScreen setUserCp={setUserCp} isPassCompany={isPassCompany} />}
               onVisible={setIsVisibleModal}
               onOk={() => {
                 if (!userCp) {
-                  Util.toastMsg(trMsg('MOBILE_000412', '인증이 완료되지 않았습니다.'), 'info');
+                  Util.toastMsg(
+                    isPassCompany
+                      ? trMsg('MOBILE_000065', '휴대폰 번호 형식이 올바르지 않습니다.')
+                      : trMsg('MOBILE_000412', '인증이 완료되지 않았습니다.'),
+                    'info',
+                  );
                   return;
                 }
                 updateUserInfo('F_USER_CP', userCp);
@@ -246,12 +253,12 @@ export default ETC010201;
 
 const Form = (props: any) => {
   useLanguageVersion();
-  const { label, fieldKey, value, editType, onChange, setIsVisibleModal } =
+  const { label, fieldKey, value, editType, onChange, setIsVisibleModal, isPassCompany = false } =
     props;
 
   const handleChangeUserCp = async () => {
     const fetchURL = await AsyncStorage.getItem('url');
-    if (fetchURL?.indexOf('qa') !== -1) {
+    if (!isPassCompany && fetchURL?.indexOf('qa') !== -1) {
       Alert.alert(trMsg('MOBILE_000547', '알림'), trMsg('MOBILE_000500', 'QA환경에서는 테스트 불가합니다.'), [{ text: trMsg('MOBILE_000549', '확인') }]);
     } else {
       setIsVisibleModal(true);

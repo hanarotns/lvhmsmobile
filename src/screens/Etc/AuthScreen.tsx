@@ -29,7 +29,7 @@ const phoneRegex = /^01[0-9]\d{7,8}$/;
 
 const AuthScreen = (props) => {
   useLanguageVersion();
-  const { setUserCp } = props;
+  const { setUserCp, isPassCompany = false } = props;
 
   const isFocused = useIsFocused();
   const loginInfo = useLoginStore((state) => state.loginInfo);
@@ -97,6 +97,14 @@ const AuthScreen = (props) => {
 
   const isPhoneFormatValid = phoneRegex.test(memberInfo.phoneNumber);
 
+  useEffect(() => {
+    setUserCp(
+      isPhoneFormatValid && (isPassCompany || isPhoneAuthVerified)
+        ? memberInfo.phoneNumber
+        : '',
+    );
+  }, [isPassCompany, isPhoneFormatValid, isPhoneAuthVerified, memberInfo.phoneNumber, setUserCp]);
+
   const updateMemberInfo = (key: keyof MemberInfo, value: string) => {
     let nextValue = value;
 
@@ -150,7 +158,7 @@ const AuthScreen = (props) => {
 
   // 휴대폰 인증 레이아웃용 핸들러
   const requestPhoneAuthCode = async () => {
-    if (!isPhoneFormatValid) {
+    if (isPassCompany || !isPhoneFormatValid) {
       return;
     }
 
@@ -178,13 +186,13 @@ const AuthScreen = (props) => {
   };
 
   const confirmPhoneAuthCode = async () => {
+    if (isPassCompany) return;
     const payload = {
       USER_CP: memberInfo?.phoneNumber,
       AUTH_CODE: memberInfo.authCode,
     };
     const result = await MYHAction.checkAuthNumber(payload);
     if (result?.AUTH_YN === 'Y') {
-      setUserCp(memberInfo?.phoneNumber);
       setIsPhoneAuthVerified(true);
       Util.toastMsg(trMsg('MOBILE_000019', '인증번호가 확인되었습니다.'), 'success');
     } else {
@@ -206,6 +214,9 @@ const AuthScreen = (props) => {
 
     switch (key) {
       case 'phoneNumber':
+        if (isPassCompany) {
+          return { text: '', type: '' };
+        }
         if (isPhoneAuthVerified) {
           return { text: trMsg('MOBILE_000066', '휴대폰 인증 완료'), type: 'success' };
         }
@@ -253,7 +264,9 @@ const AuthScreen = (props) => {
     <View>
       <View style={{ flex: 1 }}>
         <Text style={styles.subTitle}>
-          {trMsg('MOBILE_000497', '휴대폰번호 변경을 위한 인증절차가 필요합니다.')}
+          {isPassCompany
+            ? trMsg('MOBILE_000024', '휴대폰 번호를 입력하세요.')
+            : trMsg('MOBILE_000497', '휴대폰번호 변경을 위한 인증절차가 필요합니다.')}
         </Text>
         <View style={styles.container}>
           <View style={styles.sectionBox}>
@@ -263,7 +276,7 @@ const AuthScreen = (props) => {
             </View>
             <View style={[LVStyles.row, styles.inlineRow]}>
               <TextField
-                disabled={isPhoneAuthRequested}
+                disabled={!isPassCompany && isPhoneAuthRequested}
                 keyboardType='numeric'
                 placeholder='ex. 01012345678'
                 maxLength={11}
@@ -276,7 +289,7 @@ const AuthScreen = (props) => {
                 onBlur={() => handleBlurField('phoneNumber')}
                 value={memberInfo.phoneNumber}
               />
-              <LVButton
+              {!isPassCompany && <LVButton
                 title={isPhoneAuthRequested ? trMsg('MOBILE_000572', '재전송') : trMsg('MOBILE_000020', '인증요청')}
                 disabled={!isPhoneFormatValid || isPhoneAuthVerified}
                 onPress={requestPhoneAuthCode}
@@ -291,10 +304,10 @@ const AuthScreen = (props) => {
                       ? '#AEB6BF'
                       : '#27A7FF',
                 }}
-              />
+              />}
             </View>
 
-            {isPhoneAuthRequested && !isPhoneAuthVerified && (
+            {!isPassCompany && isPhoneAuthRequested && !isPhoneAuthVerified && (
               <>
                 <View style={styles.labelRow}>
                   <Text style={styles.label}>{trMsg('MOBILE_000586', '인증번호')}</Text>

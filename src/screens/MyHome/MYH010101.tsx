@@ -368,12 +368,15 @@ const MYH010101 = ({ navigation }) => {
     const deviceId = await AsyncStorage.getItem('deviceId');
     const isPassDeviceId = empInfo?.MOBILE_ID === deviceId;
 
+    // 2차인증법인 확인
+    const isPassCompany = empInfo?.SECOND_AUTH_YN === 'N';
+
     // testerId 확인
     const isTesterId = sessionInfo?.USER_ID === 'shpark93.ha'; // @@ 임시로 지정함.
 
     console.log('@@ isTesterId', isTesterId);
 
-    if (!isQa && !isPassDeviceId && !isTesterId) {
+    if (!isQa && !isPassDeviceId && !isPassCompany && !isTesterId) {
       setIsSecondAuthScreen(true);
     } else {
       setCoverLoading(true);
