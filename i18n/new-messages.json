@@ -599,14 +599,14 @@
     {
       "MSG_ID": "MOBILE_000086",
       "KO": "급여 조회",
-      "EN": "Payroll",
+      "EN": "Payslip",
       "PARAMETERS": [],
       "STATUS": "영문 검토 후 DB 등록"
     },
     {
       "MSG_ID": "MOBILE_000087",
       "KO": "급여 조회 인증",
-      "EN": "Payroll Verification",
+      "EN": "Payslip Verification",
       "PARAMETERS": [],
       "STATUS": "영문 검토 후 DB 등록"
     },
@@ -1530,14 +1530,14 @@
     {
       "MSG_ID": "MOBILE_000219",
       "KO": "급여리스트 확인을 위한 \n{value1}님의 비밀번호를 인증하세요",
-      "EN": "Verify your password, {value1},\nto view your payroll records.",
+      "EN": "Verify your password, {value1},\nto view your payslip.",
       "PARAMETERS": ["value1"],
       "STATUS": "영문 검토 후 DB 등록"
     },
     {
       "MSG_ID": "MOBILE_000220",
       "KO": "급여지급(예정)일",
-      "EN": "Payroll Payment Date (Scheduled)",
+      "EN": "Payment Date (Scheduled)",
       "PARAMETERS": [],
       "STATUS": "영문 검토 후 DB 등록"
     },
@@ -4169,7 +4169,7 @@
     {
       "MSG_ID": "MOBILE_000596",
       "KO": "급여",
-      "EN": "Payroll",
+      "EN": "Payslip",
       "PARAMETERS": [],
       "STATUS": "모바일 영문 검토 후 DB 등록"
     },
