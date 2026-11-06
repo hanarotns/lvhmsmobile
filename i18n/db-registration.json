@@ -22290,7 +22290,7 @@
       "L_FUNC_CODE": "POR",
       "MSG_TYPE": "L",
       "KEYWORD": "모바일사용",
-      "MSG_CONTENTS": "MMM D, ddd",
+      "MSG_CONTENTS": "MMMM D, dddd",
       "MSG_TOOLTIP": null,
       "REMARKS": null,
       "STATUS": "C",

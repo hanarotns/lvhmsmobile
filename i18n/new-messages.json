@@ -3819,7 +3819,7 @@
     {
       "MSG_ID": "MOBILE_000546",
       "KO": "MM월 DD일 ddd요일",
-      "EN": "MMM D, ddd",
+      "EN": "MMMM D, dddd",
       "PARAMETERS": [],
       "STATUS": "영문 검토 후 DB 등록"
     },
