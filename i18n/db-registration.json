@@ -19,10 +19,10 @@
     "CHANGE_USER_ID",
     "CHANGE_USER_NAME"
   ],
-  "sourceMessageCount": 657,
+  "sourceMessageCount": 659,
   "splitMessageCount": 9,
-  "messageCount": 668,
-  "rowCount": 1336,
+  "messageCount": 670,
+  "rowCount": 1340,
   "rows": [
     {
       "MSG_ID": "MOBILE_000001",
@@ -26731,6 +26731,86 @@
       "MSG_TYPE": "L",
       "KEYWORD": "모바일사용",
       "MSG_CONTENTS": "Add {value1}",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000658",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "언어를 변경하고 저장하면 로그아웃됩니다. 다시 로그인해주세요.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000658",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Saving a language change will sign you out. Please sign in again.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000659",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "언어 설정이 저장되어 로그아웃되었습니다. 다시 로그인해주세요.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000659",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Your language setting was saved and you have been signed out. Please sign in again.",
       "MSG_TOOLTIP": null,
       "REMARKS": null,
       "STATUS": "C",

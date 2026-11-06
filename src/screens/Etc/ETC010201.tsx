@@ -1,6 +1,6 @@
 import { trMsg, useLanguageVersion } from '@/src/i18n';
 import * as ImagePicker from 'expo-image-picker';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Alert, Image, StyleSheet, TouchableOpacity, View } from 'react-native';
 
 import { useEmpStore } from '@/src/stores/empStore';
@@ -20,7 +20,7 @@ import {
   Text,
   TextField,
 } from '@/src/components';
-import { Util } from '@/src/lib';
+import { Fetch, Util } from '@/src/lib';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   RouteProp,
@@ -31,7 +31,10 @@ import {
 import * as Action from './Action';
 import AuthScreen from './AuthScreen';
 
-type UserInfo = {};
+type UserInfo = {
+  F_USER_LANG?: string;
+  [key: string]: any;
+};
 
 type RootStackParamList = {
   DetailScreen: undefined;
@@ -53,7 +56,10 @@ const ETC010201 = () => {
 
   const [loading, setLoading] = useState(true);
 
-  const [userInfo, setUserInfo] = useState({});
+  const [userInfo, setUserInfo] = useState<UserInfo>({});
+  const [savedLanguage, setSavedLanguage] = useState<string>();
+  const savingRef = useRef(false);
+  const isLanguageChanged = !!savedLanguage && !!userInfo?.F_USER_LANG && userInfo.F_USER_LANG !== savedLanguage;
   const [loginHistory, setLoginHistory] = useState([]);
   const [userCp, setUserCp] = useState('');
   const [isVisibleModal, setIsVisibleModal] = useState(false);
@@ -71,6 +77,7 @@ const ETC010201 = () => {
     const res = await Action.getUserInfoNLoginHistory(payload);
 
     setUserInfo(res?.COM060104F1);
+    setSavedLanguage(res?.COM060104F1?.F_USER_LANG ?? sessionInfo?.USER_LANG);
     setLoginHistory(res?.COM060104G1);
     setLoading(false);
   };
@@ -98,14 +105,36 @@ const ETC010201 = () => {
   };
 
   const handleSave = async () => {
-    const isCheck = await checkLogic();
-    if (!isCheck) return;
+    if (loading || savingRef.current) return;
+    savingRef.current = true;
 
-    setLoading(true);
-    const result = await Action.saveUserInfo(userInfo);
-    if (result.TYPE === 1) {
-      setLoading(false);
+    try {
+      const isCheck = await checkLogic();
+      if (!isCheck) return;
+
+      setLoading(true);
+      const result = await Action.saveUserInfo(userInfo);
+      if (result?.TYPE !== 1) return;
+
+      if (isLanguageChanged) {
+        const message = trMsg(
+          'MOBILE_000659',
+          '언어 설정이 저장되어 로그아웃되었습니다. 다시 로그인해주세요.',
+        );
+        await Fetch.logout().catch(() => undefined);
+        await AsyncStorage.multiRemove(['cookie', 'token']).catch(() => undefined);
+        setEmpInfo(null);
+        setSessionInfo(null);
+        Util.toastMsg(message, 'info');
+        return;
+      }
+
       Util.toastMsg(trMsg('MOBILE_000135', '정상적으로 저장되었습니다.'), 'info');
+    } catch (error) {
+      Util.toastMsg(trMsg('MOBILE_000543', '저장하지 못했습니다. 다시 시도해주세요.'), 'error');
+    } finally {
+      savingRef.current = false;
+      setLoading(false);
     }
   };
 
@@ -210,6 +239,11 @@ const ETC010201 = () => {
                   editType={'radio'}
                   onChange={updateUserInfo}
                 />
+                {isLanguageChanged && (
+                  <Text style={styles.languageNotice}>
+                    {trMsg('MOBILE_000658', '언어를 변경하고 저장하면 로그아웃됩니다. 다시 로그인해주세요.')}
+                  </Text>
+                )}
               </View>
             </View>
           </View>
@@ -324,6 +358,12 @@ const Form = (props: any) => {
 };
 
 const styles = StyleSheet.create({
+  languageNotice: {
+    marginTop: 8,
+    color: '#D97706',
+    fontSize: 13,
+    lineHeight: 18,
+  },
   button: {
     backgroundColor: '#FFF',
     borderColor: '#27A7FF',
