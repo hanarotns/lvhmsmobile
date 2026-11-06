@@ -36,6 +36,7 @@ type DetailScreenRouteProp = RouteProp<RootStackParamList, 'DetailScreen'>;
 
 const LEA020301 = ({ navigation }) => {
   useLanguageVersion();
+  const dateLocale = getLanguage() === 'EN' ? 'en' : 'ko';
   const movingScreen = useNavigation();
   const route = useRoute<DetailScreenRouteProp>();
   const loginInfo = useLoginStore((state) => state.loginInfo);
@@ -346,7 +347,7 @@ const LEA020301 = ({ navigation }) => {
                       >
                         <LVChip
                           category='info'
-                          leftText={`${Util.convertDateTime(e?.VA_DATE)} (${dayjs(e?.VA_DATE, 'YYYYMMDD').locale(getLanguage() === 'EN' ? 'en' : 'ko').format('ddd')})`}
+                          leftText={`${Util.convertDateTime(e?.VA_DATE)} (${dayjs(e?.VA_DATE, 'YYYYMMDD').locale(dateLocale).format('ddd')})`}
                           rightText={`${e?.HQNAME_03} (${e?.DAY_02})`}
                           i={i}
                           chipStyle={
@@ -385,7 +386,7 @@ const LEA020301 = ({ navigation }) => {
                         <View style={styles.detailView}>
                           <LVChip
                             category='info'
-                            leftText={`${Util.convertDateTime(e?.AF_VA_DATE)} (${dayjs(e?.AF_VA_DATE, 'YYYYMMDD').locale(getLanguage() === 'EN' ? 'en' : 'ko').format('ddd')})`}
+                            leftText={`${Util.convertDateTime(e?.AF_VA_DATE)} (${dayjs(e?.AF_VA_DATE, 'YYYYMMDD').locale(dateLocale).format('ddd')})`}
                             rightText={`${e?.AF_VA_TYPE_NAME} (${e?.AF_VA_PERIOD})`}
                             i={i}
                             chipStyle={{ marginBottom: 0 }}

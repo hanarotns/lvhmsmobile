@@ -1,4 +1,4 @@
-import { trMsg, useLanguageVersion } from '@/src/i18n';
+import { trMsg, useLanguageVersion, getLanguage } from '@/src/i18n';
 import React, { useEffect, useRef, useState } from 'react';
 import { Alert, StyleSheet, TouchableOpacity, View } from 'react-native';
 
@@ -298,6 +298,7 @@ const LayoutOfStats = (props: any) => {
 
 const DocuPreviewContent = (props: any) => {
   useLanguageVersion();
+  const dateLocale = getLanguage() === 'EN' ? 'en' : 'ko';
   const { elem } = props;
   return (
     <>
@@ -319,7 +320,7 @@ const DocuPreviewContent = (props: any) => {
           <View style={{ width: 8 }} />
           <Text numberOfLines={1} style={styles.mainText}>
             {Util.convertDateTime(elem?.VAC_START)} (
-            {dayjs(elem?.VAC_START).format('ddd')}) {elem?.VA_TYPE_NAME}{' '}
+            {dayjs(elem?.VAC_START).locale(dateLocale).format('ddd')}) {elem?.VA_TYPE_NAME}{' '}
           </Text>
           {elem?.CGRQ_JOB_NO && <Text style={styles.changeText}>{trMsg('MOBILE_000013', '변경')}</Text>}
           <Text numberOfLines={1} style={styles.mainText}>

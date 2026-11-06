@@ -1,4 +1,4 @@
-import { trMsg, useLanguageVersion } from '@/src/i18n';
+import { trMsg, useLanguageVersion, getLanguage } from '@/src/i18n';
 import React, { useEffect, useRef, useState } from 'react';
 import { Alert, StyleSheet, TouchableOpacity, View } from 'react-native';
 
@@ -295,6 +295,7 @@ const LayoutOfStats = (props: any) => {
 
 const DocuPreviewContent = (props: any) => {
   useLanguageVersion();
+  const dateLocale = getLanguage() === 'EN' ? 'en' : 'ko';
   const { elem } = props;
   return (
     <>
@@ -314,7 +315,7 @@ const DocuPreviewContent = (props: any) => {
           <View style={{ width: 8 }} />
           <Text numberOfLines={1} style={styles.mainText}>
             {Util.convertDateTime(elem?.VA_START)} (
-            {dayjs(elem?.VA_START).format('ddd')}) {trMsg('MOBILE_000369', '연차예정 ')}
+            {dayjs(elem?.VA_START).locale(dateLocale).format('ddd')}) {trMsg('MOBILE_000369', '연차예정 ')}
           </Text>
           <View style={{ ...LVStyles.row, gap: 8 }}>
             <Text style={styles.labelText}></Text>

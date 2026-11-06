@@ -58,6 +58,7 @@ dayjs.extend(customParseFormat);
 
 const MYH010101 = ({ navigation }) => {
   useLanguageVersion();
+  const dateLocale = getLanguage() === 'EN' ? 'en' : 'ko';
   const TopNavigationActionEx = withPreventDoubleClick(TopNavigationAction); // @@ 필요성 확인!
   const isFocused = useIsFocused();
   const movingScreen = useNavigation();
@@ -884,7 +885,7 @@ const MYH010101 = ({ navigation }) => {
   };
 
   const LayoutOfGreeting = (profileType?: string) => {
-    const now = dayjs(new Date()).locale(getLanguage() === 'EN' ? 'en' : 'ko');
+    const now = dayjs(new Date()).locale(dateLocale);
     const nowOfKo = now.format(trMsg('MOBILE_000546', 'MM월 DD일 ddd요일'));
     return (
       <View>

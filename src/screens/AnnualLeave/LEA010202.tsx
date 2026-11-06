@@ -66,6 +66,7 @@ type DetailScreenRouteProp = RouteProp<RootStackParamList, 'DetailScreen'>;
 
 const LEA010202 = () => {
   useLanguageVersion();
+  const dateLocale = getLanguage() === 'EN' ? 'en' : 'ko';
   const movingScreen = useNavigation();
   const route = useRoute<DetailScreenRouteProp>();
 
@@ -468,7 +469,7 @@ const LEA010202 = () => {
                       <View style={styles.detailView}>
                         <LVChip
                           category='info'
-                          leftText={`${Util.convertDateTime(e?.VA_DATE)} (${dayjs(e?.AF_VA_DATE, 'YYYYMMDD').locale(getLanguage() === 'EN' ? 'en' : 'ko').format('ddd')})`}
+                          leftText={`${Util.convertDateTime(e?.VA_DATE)} (${dayjs(e?.AF_VA_DATE, 'YYYYMMDD').locale(dateLocale).format('ddd')})`}
                           rightText={`${e?.HQNAME_03} (${e?.DAY_02})`}
                           i={i}
                           chipStyle={{ marginBottom: 0 }}
@@ -779,6 +780,7 @@ const LeaveDayItem = ({
 
 const ContentsOfInfo = forwardRef((props: any, ref) => {
   useLanguageVersion();
+  const dateLocale = getLanguage() === 'EN' ? 'en' : 'ko';
   const { route } = props;
 
   const isFocused = useIsFocused();
@@ -932,7 +934,7 @@ const ContentsOfInfo = forwardRef((props: any, ref) => {
               );
               return;
             }
-            const tempDate = dayjs(day?.dateString, 'YYYY-MM-DD').locale(getLanguage() === 'EN' ? 'en' : 'ko');
+            const tempDate = dayjs(day?.dateString, 'YYYY-MM-DD').locale(dateLocale);
             setSelectedInfo({
               ...selectedInfo,
               date: day.dateString,

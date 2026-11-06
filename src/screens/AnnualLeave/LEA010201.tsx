@@ -694,6 +694,7 @@ const LeaveDayItem = ({
 
 const ContentsOfInfo = forwardRef((props: any, ref) => {
   useLanguageVersion();
+  const dateLocale = getLanguage() === 'EN' ? 'en' : 'ko';
   const { route } = props;
 
   const isFocused = useIsFocused();
@@ -847,7 +848,7 @@ const ContentsOfInfo = forwardRef((props: any, ref) => {
               );
               return;
             }
-            const tempDate = dayjs(day?.dateString, 'YYYY-MM-DD').locale(getLanguage() === 'EN' ? 'en' : 'ko');
+            const tempDate = dayjs(day?.dateString, 'YYYY-MM-DD').locale(dateLocale);
             setSelectedInfo({
               ...selectedInfo,
               date: day.dateString,

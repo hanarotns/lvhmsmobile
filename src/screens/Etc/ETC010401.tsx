@@ -1,4 +1,4 @@
-import { trMsg, useLanguageVersion } from '@/src/i18n';
+import { trMsg, useLanguageVersion, getLanguage } from '@/src/i18n';
 import React, { useEffect, useRef, useState } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 
@@ -269,6 +269,8 @@ const LayoutOfStats = (props: any) => {
 };
 
 const DocuPreviewContent = (props: any) => {
+  useLanguageVersion();
+  const dateLocale = getLanguage() === 'EN' ? 'en' : 'ko';
   const { elem } = props;
   return (
     <>
@@ -296,7 +298,7 @@ const DocuPreviewContent = (props: any) => {
           <View style={{ width: 8 }} />
           <Text numberOfLines={1} style={styles.mainText}>
             {Util.convertDateTime(elem?.REQ_DATE)} (
-            {dayjs(elem?.REQ_DATE).format('ddd')}) {elem?.PE_TYPE_NAME}{' '}
+            {dayjs(elem?.REQ_DATE).locale(dateLocale).format('ddd')}) {elem?.PE_TYPE_NAME}{' '}
           </Text>
         </View>
         <Text
