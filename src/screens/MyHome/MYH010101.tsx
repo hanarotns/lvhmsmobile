@@ -691,7 +691,8 @@ const MYH010101 = ({ navigation }) => {
         trMsg(
           'MOBILE_000392',
           '위치 재설정 중입니다.\n잠시후 다시시도해주세요',
-        ), [{ text: trMsg('MOBILE_000549', '확인') }],
+        ),
+        [{ text: trMsg('MOBILE_000549', '확인') }],
       );
       return;
     }
@@ -1054,7 +1055,8 @@ const MYH010101 = ({ navigation }) => {
               } else {
                 Alert.alert(
                   trMsg('MOBILE_000547', '알림'),
-                  trMsg('MOBILE_000014', '서비스 준비중입니다.'), [{ text: trMsg('MOBILE_000549', '확인') }],
+                  trMsg('MOBILE_000014', '서비스 준비중입니다.'),
+                  [{ text: trMsg('MOBILE_000549', '확인') }],
                 );
               }
             }}
