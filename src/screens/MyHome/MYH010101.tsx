@@ -923,7 +923,8 @@ const MYH010101 = ({ navigation }) => {
         </View>
         <View style={{ height: 12 }} />
         <Text style={styles.greetingSubText}>
-          {trMsg('MOBILE_000376', '오늘은')} {nowOfKo}
+          {getLanguage() !== 'EN' && `${trMsg('MOBILE_000376', '오늘은')} `}
+          {nowOfKo}
         </Text>
         <View style={{ height: 12 }} />
       </View>
@@ -1009,7 +1010,7 @@ const MYH010101 = ({ navigation }) => {
           >
             <LVButton
               title={trMsg('MOBILE_000459', '출근하기')}
-              img={icon.ico_on}
+              img={getLanguage() === 'EN' ? undefined : icon.ico_on}
               subtitle={todayInfo?.START_DATETIME?.substr(11) || '-'}
               buttonStyle={{ backgroundColor: '#EEF8FF', marginTop: 0 }}
               textStyle={styles.startBtnText}
@@ -1019,7 +1020,7 @@ const MYH010101 = ({ navigation }) => {
             />
             <LVButton
               title={trMsg('MOBILE_000467', '퇴근하기')}
-              img={icon.ico_off}
+              img={getLanguage() === 'EN' ? undefined : icon.ico_off}
               subtitle={todayInfo?.END_DATETIME?.substr(11) || '-'}
               textStyle={styles.endBtnText}
               buttonStyle={{ backgroundColor: '#D5ECFF', marginTop: 8 }}
@@ -1028,7 +1029,7 @@ const MYH010101 = ({ navigation }) => {
             />
             <LVButton
               title={trMsg('MOBILE_000117', '외근등록')}
-              img={icon.ico_out}
+              img={getLanguage() === 'EN' ? undefined : icon.ico_out}
               subtitle={
                 `${todayInfo?.OFFSITE_AREA_NAME?.length > 9 ? `${todayInfo?.OFFSITE_AREA_NAME?.slice(0, 9)}...` : todayInfo?.OFFSITE_AREA_NAME}` ||
                 '-'
