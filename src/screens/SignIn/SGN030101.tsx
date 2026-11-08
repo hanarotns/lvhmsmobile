@@ -2,14 +2,11 @@ import { useSignInLanguage } from '@/src/i18n/signInLanguage';
 import React, { useEffect, useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
 
-import { useEmpStore } from '@/src/stores/empStore';
-import { useLoginStore } from '@/src/stores/loginStore';
-import { useSessionStore } from '@/src/stores/sessionStore';
-
 import {
   KeyboardAwareScrollView,
   LVButton,
   LVLoadingIndicator,
+  LVRadioButton,
   LVStyles,
   SafeAreaView,
   Text,
@@ -17,60 +14,57 @@ import {
 } from '@/src/components';
 import { Util } from '@/src/lib';
 import { useIsFocused } from '@react-navigation/native';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import type { SignInStackParamList } from '@/src/navigation/types';
 import * as Action from './Action';
 
 type MemberInfo = {
   id: string;
   name: string;
   phoneNumber: string;
+  email: string;
   authCode: string;
   pw: string;
   pwChk: string;
 };
 
+type AuthMethod = 'phone' | 'email';
+
 type ValidationErrors = Partial<Record<keyof MemberInfo, string>>;
 type TouchedFields = Partial<Record<keyof MemberInfo, boolean>>;
 
-const idRegex = /^[a-z][a-z0-9]{4,19}$/;
 const phoneRegex = /^01[0-9]\d{7,8}$/;
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const pwRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,16}$/;
 
-const SGN030101 = ({ navigation }) => {
+const SGN030101 = ({ navigation }: NativeStackScreenProps<SignInStackParamList, 'SGN030101'>) => {
   const { trMsg } = useSignInLanguage();
   const isFocused = useIsFocused();
-  const loginInfo = useLoginStore((state) => state.loginInfo);
-  const setLoginInfo = useLoginStore((state) => state.setLoginInfo);
-  const sessionInfo = useSessionStore((state) => state.sessionInfo);
-  const setSessionInfo = useSessionStore((state) => state.setSessionInfo);
-  const empInfo = useEmpStore((state) => state.empInfo);
-  const setEmpInfo = useEmpStore((state) => state.setEmpInfo);
-
   const [loading, setLoading] = useState(true);
 
-  const [visiblePwd, setVisiblePwd] = useState(false);
+  const visiblePwd = false;
   const [memberInfo, setMemberInfo] = useState<MemberInfo>({
     id: '',
     name: '',
     phoneNumber: '',
+    email: '',
     authCode: '',
     pw: '',
     pwChk: '',
   });
+  const [authMethod, setAuthMethod] = useState<AuthMethod>('phone');
+  const contactField = authMethod === 'phone' ? 'phoneNumber' : 'email';
   const [errors, setErrors] = useState<ValidationErrors>({});
   const [touched, setTouched] = useState<TouchedFields>({});
-  const [isPhoneAuthRequested, setIsPhoneAuthRequested] = useState(false);
-  const [isPhoneAuthVerified, setIsPhoneAuthVerified] = useState(false);
-  const [phoneAuthMessage, setPhoneAuthMessage] = useState('');
+  const [isAuthRequested, setIsAuthRequested] = useState(false);
+  const [isAuthVerified, setIsAuthVerified] = useState(false);
+  const [authMessage, setAuthMessage] = useState('');
 
   useEffect(() => {
     if (isFocused) {
-      mount();
+      setLoading(false);
     }
   }, [isFocused]);
-
-  const mount = async () => {
-    setLoading(false);
-  };
 
   const getPwStrength = (value: string) => {
     if (!value) {
@@ -111,6 +105,7 @@ const SGN030101 = ({ navigation }) => {
         return '';
 
       case 'phoneNumber':
+        if (authMethod !== 'phone') return '';
         if (!value) {
           return trMsg('MOBILE_000024', '휴대폰 번호를 입력하세요.');
         }
@@ -119,8 +114,18 @@ const SGN030101 = ({ navigation }) => {
         }
         return '';
 
+      case 'email':
+        if (authMethod !== 'email') return '';
+        if (!value.trim()) {
+          return trMsg('MOBILE_000662', '이메일을 입력하세요.');
+        }
+        if (!emailRegex.test(value.trim())) {
+          return trMsg('MOBILE_000397', '이메일 형식이 올바르지 않습니다.');
+        }
+        return '';
+
       case 'authCode':
-        if (!isPhoneAuthRequested) {
+        if (!isAuthRequested) {
           return '';
         }
         if (!value) {
@@ -132,7 +137,7 @@ const SGN030101 = ({ navigation }) => {
         return '';
 
       case 'pw':
-        if (!isPhoneAuthRequested) {
+        if (!isAuthRequested) {
           return '';
         }
         if (!value) {
@@ -147,7 +152,7 @@ const SGN030101 = ({ navigation }) => {
         return '';
 
       case 'pwChk':
-        if (!isPhoneAuthRequested) {
+        if (!isAuthRequested) {
           return '';
         }
         if (!value) {
@@ -163,7 +168,25 @@ const SGN030101 = ({ navigation }) => {
     }
   };
 
-  const isPhoneFormatValid = phoneRegex.test(memberInfo.phoneNumber);
+  const isContactFormatValid = authMethod === 'phone'
+    ? phoneRegex.test(memberInfo.phoneNumber)
+    : emailRegex.test(memberInfo.email.trim());
+
+  const getContactPayload = () => authMethod === 'phone'
+    ? { USER_CP: memberInfo.phoneNumber }
+    : { EMAIL: memberInfo.email.trim() };
+
+  const changeAuthMethod = (method: AuthMethod) => {
+    if (loading || method === authMethod) return;
+
+    setAuthMethod(method);
+    setMemberInfo((prev) => ({ ...prev, phoneNumber: '', email: '', authCode: '', pw: '', pwChk: '' }));
+    setIsAuthRequested(false);
+    setIsAuthVerified(false);
+    setAuthMessage('');
+    setErrors({});
+    setTouched({});
+  };
 
   const updateMemberInfo = (key: keyof MemberInfo, value: string) => {
     let nextValue = value;
@@ -177,14 +200,16 @@ const SGN030101 = ({ navigation }) => {
       [key]: nextValue,
     };
 
-    if (key === 'phoneNumber') {
+    if (nextValue === memberInfo[key]) return;
+
+    if (key === 'phoneNumber' || key === 'email' || key === 'id' || key === 'name') {
       nextMemberInfo.authCode = '';
       nextMemberInfo.pw = '';
       nextMemberInfo.pwChk = '';
 
-      setIsPhoneAuthRequested(false);
-      setIsPhoneAuthVerified(false);
-      setPhoneAuthMessage('');
+      setIsAuthRequested(false);
+      setIsAuthVerified(false);
+      setAuthMessage('');
     }
 
     setTouched((prev) => ({
@@ -227,29 +252,30 @@ const SGN030101 = ({ navigation }) => {
     }));
   };
 
-  // 휴대폰 인증 레이아웃용 핸들러
-  const requestPhoneAuthCode = async () => {
-    if (!isPhoneFormatValid) {
+  const requestAuthCode = async () => {
+    if (!isAuthRequestEnabled || isAuthVerified) {
       return;
     }
 
     setTouched((prev) => ({
       ...prev,
-      phoneNumber: true,
+      [contactField]: true,
     }));
     try {
+      setLoading(true);
+      setAuthMessage('');
       const payload = {
         OPEN_API_YN: 'Y',
         PW_CHECK_YN: 'Y',
         USER_ID: memberInfo.id,
         USER_NAME_LOC: memberInfo.name,
-        USER_CP: memberInfo?.phoneNumber,
+        ...getContactPayload(),
         REQ_SCREEN: 'FINDPW',
       };
       const result = await Action.sendSMSForCP(payload);
       if (result.TYPE === 1) {
         Util.toastMsg(trMsg('MOBILE_000018', '인증번호가 발송되었습니다.'), 'info');
-        setIsPhoneAuthRequested(true);
+        setIsAuthRequested(true);
       }
       if (result.TYPE === -1 && result.STATUS === 200) {
         Alert.alert(
@@ -260,33 +286,47 @@ const SGN030101 = ({ navigation }) => {
           [{ text: trMsg('MOBILE_000549', '확인') }],
         );
       }
-    } catch (error) {
+    } catch {
       Util.toastMsg(trMsg('MOBILE_000017', '인증번호 발송 중 오류가 발생했습니다.'), 'error');
+    } finally {
+      setLoading(false);
     }
-    setIsPhoneAuthVerified(false);
+    setIsAuthVerified(false);
   };
 
-  const confirmPhoneAuthCode = async () => {
-    const payload = {
-      OPEN_API_YN: 'Y',
-      USER_CP: memberInfo?.phoneNumber,
-      AUTH_CODE: memberInfo.authCode,
-    };
-    const result = await Action.checkAuthNumber(payload);
-    if (result?.AUTH_YN === 'Y') {
-      setIsPhoneAuthVerified(true);
-      Util.toastMsg(trMsg('MOBILE_000019', '인증번호가 확인되었습니다.'), 'success');
-    } else {
-      setIsPhoneAuthVerified(false);
-      setPhoneAuthMessage(trMsg('MOBILE_000048', '인증번호를 정확하게 다시 입력해 주세요.'));
+  const confirmAuthCode = async () => {
+    if (loading || !isAuthRequested || memberInfo.authCode.length !== 6) return;
+
+    try {
+      setLoading(true);
+      const payload = {
+        OPEN_API_YN: 'Y',
+        ...getContactPayload(),
+        AUTH_CODE: memberInfo.authCode,
+      };
+      const result = await Action.checkAuthNumber(payload);
+      if (result?.AUTH_YN === 'Y') {
+        setIsAuthVerified(true);
+        setAuthMessage('');
+        Util.toastMsg(trMsg('MOBILE_000019', '인증번호가 확인되었습니다.'), 'success');
+      } else {
+        setIsAuthVerified(false);
+        setAuthMessage(trMsg('MOBILE_000048', '인증번호를 정확하게 다시 입력해 주세요.'));
+      }
+    } catch {
+      setIsAuthVerified(false);
+      Util.toastMsg(trMsg('MOBILE_000404', '인증번호 확인 중 오류가 발생했습니다.'), 'error');
+    } finally {
+      setLoading(false);
     }
   };
 
   const handleResetPassword = async () => {
+    if (loading) return;
     const nextTouched: TouchedFields = {
       id: true,
       name: true,
-      phoneNumber: true,
+      [contactField]: true,
       authCode: true,
       pw: true,
       pwChk: true,
@@ -295,7 +335,7 @@ const SGN030101 = ({ navigation }) => {
     const nextErrors: ValidationErrors = {
       id: validateField('id', memberInfo.id),
       name: validateField('name', memberInfo.name),
-      phoneNumber: validateField('phoneNumber', memberInfo.phoneNumber),
+      [contactField]: validateField(contactField, memberInfo[contactField]),
       authCode: validateField('authCode', memberInfo.authCode),
       pw: validateField('pw', memberInfo.pw),
       pwChk: validateField('pwChk', memberInfo.pwChk),
@@ -304,8 +344,10 @@ const SGN030101 = ({ navigation }) => {
     setTouched(nextTouched);
     setErrors(nextErrors);
 
-    if (!isPhoneAuthVerified) {
-      Util.toastMsg(trMsg('MOBILE_000154', '휴대폰 인증을 완료해주세요.'), 'error');
+    if (!isAuthVerified) {
+      Util.toastMsg(authMethod === 'phone'
+        ? trMsg('MOBILE_000154', '휴대폰 인증을 완료해주세요.')
+        : trMsg('MOBILE_000663', '이메일 인증을 완료해주세요.'), 'error');
       return;
     }
 
@@ -321,18 +363,16 @@ const SGN030101 = ({ navigation }) => {
         OPEN_API_YN: 'Y',
         USER_ID: memberInfo.id,
         USER_NAME_LOC: memberInfo.name,
-        USER_CP: memberInfo?.phoneNumber,
+        ...getContactPayload(),
         PW: memberInfo.pw,
       };
-
-      console.log('@@ reset password payload', payload);
 
       const res = await Action.resetPassword(payload);
       if (res.TYPE === 1) {
         Util.toastMsg(trMsg('MOBILE_000296', '비밀번호가 재설정되었습니다.'), 'info');
         navigation.goBack();
       }
-    } catch (error) {
+    } catch {
       Util.toastMsg(trMsg('MOBILE_000294', '비밀번호 재설정 중 오류가 발생했습니다.'), 'error');
     } finally {
       setLoading(false);
@@ -352,7 +392,7 @@ const SGN030101 = ({ navigation }) => {
 
     switch (key) {
       case 'phoneNumber':
-        if (isPhoneAuthVerified) {
+        if (isAuthVerified) {
           return { text: trMsg('MOBILE_000066', '휴대폰 인증 완료'), type: 'success' };
         }
         if (memberInfo.phoneNumber && phoneRegex.test(memberInfo.phoneNumber)) {
@@ -360,8 +400,17 @@ const SGN030101 = ({ navigation }) => {
         }
         return { text: '', type: '' };
 
+      case 'email':
+        if (isAuthVerified) {
+          return { text: trMsg('MOBILE_000411', '인증완료'), type: 'success' };
+        }
+        if (emailRegex.test(memberInfo.email.trim())) {
+          return { text: trMsg('MOBILE_000664', '이메일 인증이 필요합니다.'), type: 'error' };
+        }
+        return { text: '', type: '' };
+
       case 'authCode':
-        if (isPhoneAuthVerified) {
+        if (isAuthVerified) {
           return { text: trMsg('MOBILE_000023', '확인되었습니다.'), type: 'success' };
         }
         if (memberInfo.authCode.length === 6) {
@@ -412,15 +461,17 @@ const SGN030101 = ({ navigation }) => {
     );
   };
 
-  const isPhoneAuthRequestEnabled =
-    idRegex.test(memberInfo.id) &&
+  const isAuthRequestEnabled =
+    !loading &&
+    !!memberInfo.id.trim() &&
     !!memberInfo.name.trim() &&
-    phoneRegex.test(memberInfo.phoneNumber);
+    isContactFormatValid;
 
-  const isPhoneAuthConfirmEnabled = memberInfo.authCode.length === 6;
+  const isAuthConfirmEnabled = !loading && memberInfo.authCode.length === 6;
 
   const isResetEnabled =
-    isPhoneAuthVerified &&
+    !loading &&
+    isAuthVerified &&
     !!memberInfo.pw &&
     !!memberInfo.pwChk &&
     pwRegex.test(memberInfo.pw) &&
@@ -451,7 +502,7 @@ const SGN030101 = ({ navigation }) => {
                 {renderLabelMessage('id')}
               </View>
               <TextField
-                disabled={isPhoneAuthRequested}
+                disabled={loading || isAuthRequested}
                 placeholderTextColor='lightgray'
                 style={styles.textFieldSt}
                 autoCapitalize='none'
@@ -465,7 +516,7 @@ const SGN030101 = ({ navigation }) => {
                 {renderLabelMessage('name')}
               </View>
               <TextField
-                disabled={isPhoneAuthRequested}
+                disabled={loading || isAuthRequested}
                 placeholderTextColor='lightgray'
                 style={styles.textFieldSt}
                 autoCapitalize='none'
@@ -477,47 +528,62 @@ const SGN030101 = ({ navigation }) => {
               />
 
               <View style={styles.labelRow}>
-                <Text style={styles.label}>{trMsg('MOBILE_000064', '휴대폰 번호')}</Text>
-                {renderLabelMessage('phoneNumber')}
+                <Text style={styles.label}>{trMsg('MOBILE_000660', '본인 인증')}</Text>
+                {renderLabelMessage(contactField)}
+              </View>
+              <View style={styles.authMethodRow}>
+                <LVRadioButton
+                  title={trMsg('MOBILE_000064', '휴대폰 번호')}
+                  gubun={authMethod === 'phone'}
+                  onPress={() => changeAuthMethod('phone')}
+                />
+                <LVRadioButton
+                  title={trMsg('MOBILE_000661', '이메일')}
+                  gubun={authMethod === 'email'}
+                  onPress={() => changeAuthMethod('email')}
+                />
               </View>
               <View style={[LVStyles.row, styles.inlineRow]}>
                 <TextField
-                  disabled={isPhoneAuthRequested}
-                  keyboardType='numeric'
-                  placeholder='ex. 01012345678'
-                  maxLength={11}
+                  key={authMethod}
+                  accessibilityLabel={authMethod === 'phone'
+                    ? trMsg('MOBILE_000064', '휴대폰 번호')
+                    : trMsg('MOBILE_000661', '이메일')}
+                  disabled={loading || isAuthRequested}
+                  keyboardType={authMethod === 'phone' ? 'numeric' : 'email-address'}
+                  placeholder={authMethod === 'phone' ? 'ex. 01012345678' : 'ex. name@example.com'}
+                  maxLength={authMethod === 'phone' ? 11 : 254}
                   placeholderTextColor='lightgray'
                   style={[styles.textFieldSt, styles.inlineInput]}
                   autoCapitalize='none'
-                  onChangeValue={(value: string) =>
-                    updateMemberInfo('phoneNumber', value)
-                  }
-                  onBlur={() => handleBlurField('phoneNumber')}
-                  value={memberInfo.phoneNumber}
+                  autoCorrect={false}
+                  onChangeValue={(value: string) => updateMemberInfo(contactField, value)}
+                  onBlur={() => handleBlurField(contactField)}
+                  value={memberInfo[contactField]}
                 />
                 <LVButton
                   title={
-                    isPhoneAuthRequested
+                    isAuthRequested
                       ? trMsg('MOBILE_000572', '재전송')
                       : trMsg('MOBILE_000020', '인증요청')
                   }
-                  disabled={!isPhoneFormatValid || isPhoneAuthVerified}
-                  onPress={requestPhoneAuthCode}
+                  disabled={!isAuthRequestEnabled || isAuthVerified}
+                  onPress={requestAuthCode}
                   buttonStyle={[
                     styles.button,
-                    (!isPhoneFormatValid || isPhoneAuthVerified) &&
+                    (!isAuthRequestEnabled || isAuthVerified) &&
                       styles.buttonDisabled,
                   ]}
                   textStyle={{
                     color:
-                      !isPhoneFormatValid || isPhoneAuthVerified
+                      !isAuthRequestEnabled || isAuthVerified
                         ? '#AEB6BF'
                         : '#27A7FF',
                   }}
                 />
               </View>
 
-              {isPhoneAuthRequested && !isPhoneAuthVerified && (
+              {isAuthRequested && !isAuthVerified && (
                 <>
                   <View style={styles.labelRow}>
                     <Text style={styles.label}>{trMsg('MOBILE_000586', '인증번호')}</Text>
@@ -535,26 +601,27 @@ const SGN030101 = ({ navigation }) => {
                         autoCapitalize='none'
                         onChangeValue={(value: string) => {
                           updateMemberInfo('authCode', value);
-                          setPhoneAuthMessage('');
+                          setAuthMessage('');
                         }}
                         onBlur={() => handleBlurField('authCode')}
                         value={memberInfo.authCode}
                       />
                       <LVButton
                         title={trMsg('MOBILE_000549', '확인')}
+                        disabled={!isAuthConfirmEnabled}
                         onPress={
-                          memberInfo.authCode.length === 6
-                            ? confirmPhoneAuthCode
+                          isAuthConfirmEnabled
+                            ? confirmAuthCode
                             : undefined
                         }
                         buttonStyle={[
                           styles.button,
-                          memberInfo.authCode.length !== 6 &&
+                          !isAuthConfirmEnabled &&
                             styles.buttonDisabled,
                         ]}
                         textStyle={{
                           color:
-                            memberInfo.authCode.length === 6
+                            isAuthConfirmEnabled
                               ? '#27A7FF'
                               : '#AEB6BF',
                         }}
@@ -563,7 +630,7 @@ const SGN030101 = ({ navigation }) => {
 
                     <View style={styles.authInfoRow}>
                       <Text style={[styles.labelErrorText]}>
-                        {phoneAuthMessage}
+                        {authMessage}
                       </Text>
                     </View>
                   </View>
@@ -571,7 +638,7 @@ const SGN030101 = ({ navigation }) => {
               )}
             </View>
 
-            {isPhoneAuthVerified && (
+            {isAuthVerified && (
               <View style={styles.sectionBox}>
                 <View style={styles.labelRow}>
                   <Text style={styles.label}>{trMsg('MOBILE_000100', '새 비밀번호')}</Text>
@@ -712,6 +779,13 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
     borderColor: 'lightgray',
     borderRadius: 8,
+  },
+  authMethodRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    rowGap: 8,
+    marginBottom: 10,
   },
   inlineRow: {
     marginBottom: 10,

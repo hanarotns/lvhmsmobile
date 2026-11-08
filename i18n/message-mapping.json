@@ -4311,6 +4311,36 @@
       "MSG_ID": "MOBILE_000659",
       "existing": false,
       "candidates": []
+    },
+    {
+      "source": "본인 인증",
+      "MSG_ID": "MOBILE_000660",
+      "existing": false,
+      "candidates": []
+    },
+    {
+      "source": "이메일",
+      "MSG_ID": "MOBILE_000661",
+      "existing": false,
+      "candidates": []
+    },
+    {
+      "source": "이메일을 입력하세요.",
+      "MSG_ID": "MOBILE_000662",
+      "existing": false,
+      "candidates": []
+    },
+    {
+      "source": "이메일 인증을 완료해주세요.",
+      "MSG_ID": "MOBILE_000663",
+      "existing": false,
+      "candidates": []
+    },
+    {
+      "source": "이메일 인증이 필요합니다.",
+      "MSG_ID": "MOBILE_000664",
+      "existing": false,
+      "candidates": []
     }
   ],
   "migration": {

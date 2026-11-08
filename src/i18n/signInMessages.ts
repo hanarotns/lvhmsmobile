@@ -101,7 +101,12 @@ export const signInMessages = {
     "MOBILE_000577": "법인",
     "MOBILE_000579": "생년월일",
     "MOBILE_000581": "성별",
-    "MOBILE_000586": "인증번호"
+    "MOBILE_000586": "인증번호",
+    "MOBILE_000660": "본인 인증",
+    "MOBILE_000661": "이메일",
+    "MOBILE_000662": "이메일을 입력하세요.",
+    "MOBILE_000663": "이메일 인증을 완료해주세요.",
+    "MOBILE_000664": "이메일 인증이 필요합니다."
   },
   "EN": {
     "MOBILE_000003": "8–16 characters, including uppercase and lowercase letters, numbers, and special characters",
@@ -204,6 +209,11 @@ export const signInMessages = {
     "MOBILE_000577": "Legal Entity",
     "MOBILE_000579": "Date of Birth",
     "MOBILE_000581": "Gender",
-    "MOBILE_000586": "Verification Code"
+    "MOBILE_000586": "Verification Code",
+    "MOBILE_000660": "Identity Verification",
+    "MOBILE_000661": "Email",
+    "MOBILE_000662": "Please enter your email address.",
+    "MOBILE_000663": "Please complete email verification.",
+    "MOBILE_000664": "Email verification is required."
   }
 };

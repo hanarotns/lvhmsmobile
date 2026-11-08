@@ -4617,6 +4617,41 @@
       "EN": "Your language setting was saved and you have been signed out. Please sign in again.",
       "PARAMETERS": [],
       "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000660",
+      "KO": "본인 인증",
+      "EN": "Identity Verification",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000661",
+      "KO": "이메일",
+      "EN": "Email",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000662",
+      "KO": "이메일을 입력하세요.",
+      "EN": "Please enter your email address.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000663",
+      "KO": "이메일 인증을 완료해주세요.",
+      "EN": "Please complete email verification.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000664",
+      "KO": "이메일 인증이 필요합니다.",
+      "EN": "Email verification is required.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
     }
   ],
   "defaults": {
