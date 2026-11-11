@@ -1469,11 +1469,12 @@ const styles = StyleSheet.create({
     fontSize: 20,
   },
   tracker: {
-    ...LVStyles.row,
-    height: 56,
-    borderRadius: 28,
-    backgroundColor: '#444457',
-    paddingHorizontal: 16,
+    height: 60,
+    backgroundColor: '#424356',
+    borderRadius: 30,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 10,
   },
   trackerRightText: {
     fontWeight: '500',
