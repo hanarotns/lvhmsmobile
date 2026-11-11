@@ -57,7 +57,9 @@ const OVT010301 = ({ navigation }) => {
   const [isVisibleModal, setIsVisibleModal] = useState(false);
 
   const detailTitle = route?.params?.RQ_TYPE_NAME
-    ? trMsg('MOBILE_000027', '{value1} 상세', { value1: route?.params?.RQ_TYPE_NAME })
+    ? trMsg('MOBILE_000027', '{value1} 상세', {
+        value1: route?.params?.RQ_TYPE_NAME,
+      })
     : '';
 
   useLayoutEffect(() => {
@@ -430,12 +432,18 @@ const OVT010301 = ({ navigation }) => {
                     </View>
                     <View style={styles.totalTimeView}>
                       <Text style={styles.totalTimeText}>
-                        {dt?.NC_HOUR ? trMsg('MOBILE_000001', '총 {value1} 시간', { value1: dt?.NC_HOUR }) : `-`}
+                        {dt?.NC_HOUR
+                          ? trMsg('MOBILE_000001', '총 {value1} 시간', {
+                              value1: dt?.NC_HOUR,
+                            })
+                          : `-`}
                       </Text>
                       {!Util.isEmpty(dt?.NC_CHANGE_REASON) && (
                         <View style={LVStyles.row}>
                           <View style={styles.changeReasonView}>
-                            <Text style={styles.changeResonText}>{trMsg('MOBILE_000334', '수정됨')}</Text>
+                            <Text style={styles.changeResonText}>
+                              {trMsg('MOBILE_000334', '수정됨')}
+                            </Text>
                           </View>
                           <View style={{ width: 8 }} />
                           <Text>{dt?.NC_CHANGE_REASON}</Text>
@@ -462,8 +470,12 @@ const OVT010301 = ({ navigation }) => {
               children={
                 <Text style={{ fontWeight: '700' }}>
                   {dt?.NC_WEEK_HOUR
-                    ? trMsg('MOBILE_000001', '총 {value1} 시간', { value1: dt?.NC_WEEK_HOUR || 0 })
-                    : trMsg('MOBILE_000001', '총 {value1} 시간', { value1: accumulatedHours?.NC_WEEK_HOUR || 0 })}
+                    ? trMsg('MOBILE_000001', '총 {value1} 시간', {
+                        value1: dt?.NC_WEEK_HOUR || 0,
+                      })
+                    : trMsg('MOBILE_000001', '총 {value1} 시간', {
+                        value1: accumulatedHours?.NC_WEEK_HOUR || 0,
+                      })}
                 </Text>
               }
             />
@@ -472,8 +484,12 @@ const OVT010301 = ({ navigation }) => {
               children={
                 <Text style={{ fontWeight: '700' }}>
                   {dt?.NC_MONTH_HOUR
-                    ? trMsg('MOBILE_000001', '총 {value1} 시간', { value1: dt?.NC_MONTH_HOUR || 0 })
-                    : trMsg('MOBILE_000001', '총 {value1} 시간', { value1: accumulatedHours?.NC_MONTH_HOUR || 0 })}
+                    ? trMsg('MOBILE_000001', '총 {value1} 시간', {
+                        value1: dt?.NC_MONTH_HOUR || 0,
+                      })
+                    : trMsg('MOBILE_000001', '총 {value1} 시간', {
+                        value1: accumulatedHours?.NC_MONTH_HOUR || 0,
+                      })}
                 </Text>
               }
             />
@@ -545,7 +561,10 @@ const OVT010301 = ({ navigation }) => {
                 onPress={() => {
                   Alert.alert(
                     trMsg('MOBILE_000138', '주의'),
-                    trMsg('MOBILE_000362', `연장예정 취소 후, 해당일자는 재신청 불가합니다.\n취소하시겠습니까?`),
+                    trMsg(
+                      'MOBILE_000362',
+                      `연장예정 취소 후, 해당일자는 재신청 불가합니다.\n취소하시겠습니까?`,
+                    ),
                     [
                       {
                         text: trMsg('MOBILE_000005', '아니오'),

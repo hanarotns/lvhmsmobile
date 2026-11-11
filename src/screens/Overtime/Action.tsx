@@ -150,7 +150,9 @@ const saveApproval = async (type: string, body1: object, body2: object) => {
       }),
     });
     if (result.TYPE === -1) {
-      Alert.alert(trMsg('MOBILE_000547', '알림'), result.MSG, [{ text: trMsg('MOBILE_000549', '확인') }]);
+      Alert.alert(trMsg('MOBILE_000547', '알림'), result.MSG, [
+        { text: trMsg('MOBILE_000549', '확인') },
+      ]);
     }
     return result;
   } else if (type === 'nc') {
@@ -161,7 +163,9 @@ const saveApproval = async (type: string, body1: object, body2: object) => {
       }),
     });
     if (result.TYPE === -1) {
-      Alert.alert(trMsg('MOBILE_000547', '알림'), result.MSG, [{ text: trMsg('MOBILE_000549', '확인') }]);
+      Alert.alert(trMsg('MOBILE_000547', '알림'), result.MSG, [
+        { text: trMsg('MOBILE_000549', '확인') },
+      ]);
     }
     return result;
   }

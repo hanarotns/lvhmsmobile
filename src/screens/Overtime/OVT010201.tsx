@@ -83,7 +83,11 @@ const OVT010201 = () => {
         includedType = [''];
         Alert.alert(
           trMsg('MOBILE_000547', '알림'),
-          trMsg('MOBILE_000360', '연장 불가능한 연장레벨입니다.\n인사팀에 문의하세요'), [{ text: trMsg('MOBILE_000549', '확인') }],
+          trMsg(
+            'MOBILE_000360',
+            '연장 불가능한 연장레벨입니다.\n인사팀에 문의하세요',
+          ),
+          [{ text: trMsg('MOBILE_000549', '확인') }],
         );
       } else if (['1', '3'].includes(res2?.OT_LEVEL)) {
         includedType = ['DU'];
@@ -272,20 +276,31 @@ const OVT010201 = () => {
             <LVFormOfContents
               title={trMsg('MOBILE_000052', '주누적')}
               children={
-                <Text>{trMsg('MOBILE_000001', '총 {value1} 시간', { value1: accumulatedHours?.NC_WEEK_HOUR || '0' })}</Text>
+                <Text>
+                  {trMsg('MOBILE_000001', '총 {value1} 시간', {
+                    value1: accumulatedHours?.NC_WEEK_HOUR || '0',
+                  })}
+                </Text>
               }
             />
             <LVFormOfContents
               title={trMsg('MOBILE_000046', '월누적')}
               children={
-                <Text>{trMsg('MOBILE_000001', '총 {value1} 시간', { value1: accumulatedHours?.NC_MONTH_HOUR || '0' })}</Text>
+                <Text>
+                  {trMsg('MOBILE_000001', '총 {value1} 시간', {
+                    value1: accumulatedHours?.NC_MONTH_HOUR || '0',
+                  })}
+                </Text>
               }
             />
             <LVFormOfContents
               title={trMsg('MOBILE_000556', '내용')}
               children={
                 <Input
-                  placeholder={trMsg('MOBILE_000341', '시간외 근무 사유를 입력하세요. (최대 150자)')}
+                  placeholder={trMsg(
+                    'MOBILE_000341',
+                    '시간외 근무 사유를 입력하세요. (최대 150자)',
+                  )}
                   value={overtimeInfo?.REASON}
                   maxLength={150}
                   onChangeText={(p) => {

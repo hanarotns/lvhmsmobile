@@ -258,8 +258,12 @@ const OVT010202 = () => {
               children={
                 <Text style={{ fontWeight: '700' }}>
                   {dt?.NC_WEEK_HOUR
-                    ? trMsg('MOBILE_000001', '총 {value1} 시간', { value1: dt?.NC_WEEK_HOUR || 0 })
-                    : trMsg('MOBILE_000001', '총 {value1} 시간', { value1: accumulatedHours?.NC_WEEK_HOUR || 0 })}
+                    ? trMsg('MOBILE_000001', '총 {value1} 시간', {
+                        value1: dt?.NC_WEEK_HOUR || 0,
+                      })
+                    : trMsg('MOBILE_000001', '총 {value1} 시간', {
+                        value1: accumulatedHours?.NC_WEEK_HOUR || 0,
+                      })}
                 </Text>
               }
             />
@@ -268,8 +272,12 @@ const OVT010202 = () => {
               children={
                 <Text style={{ fontWeight: '700' }}>
                   {dt?.NC_MONTH_HOUR
-                    ? trMsg('MOBILE_000001', '총 {value1} 시간', { value1: dt?.NC_MONTH_HOUR || 0 })
-                    : trMsg('MOBILE_000001', '총 {value1} 시간', { value1: accumulatedHours?.NC_MONTH_HOUR || 0 })}
+                    ? trMsg('MOBILE_000001', '총 {value1} 시간', {
+                        value1: dt?.NC_MONTH_HOUR || 0,
+                      })
+                    : trMsg('MOBILE_000001', '총 {value1} 시간', {
+                        value1: accumulatedHours?.NC_MONTH_HOUR || 0,
+                      })}
                 </Text>
               }
             />
@@ -324,8 +332,12 @@ const OVT010202 = () => {
               children={
                 <Text style={{ fontWeight: '700' }}>
                   {dt?.NC_HOUR
-                    ? trMsg('MOBILE_000071', '{value1} 시간', { value1: dt?.NC_HOUR || 0 })
-                    : trMsg('MOBILE_000071', '{value1} 시간', { value1: otHours?.OVER_TIME || 0 })}
+                    ? trMsg('MOBILE_000071', '{value1} 시간', {
+                        value1: dt?.NC_HOUR || 0,
+                      })
+                    : trMsg('MOBILE_000071', '{value1} 시간', {
+                        value1: otHours?.OVER_TIME || 0,
+                      })}
                 </Text>
               }
             />
@@ -347,7 +359,10 @@ const OVT010202 = () => {
                 title={trMsg('MOBILE_000277', '변경사유')}
                 children={
                   <Input
-                    placeholder={trMsg('MOBILE_000279', '변경사유를 입력하세요.')}
+                    placeholder={trMsg(
+                      'MOBILE_000279',
+                      '변경사유를 입력하세요.',
+                    )}
                     value={changeReason}
                     onChangeText={(p) => {
                       setChangeReason(p);
