@@ -28,6 +28,7 @@ import {
   LVChip,
   LVColors,
   LVConfirmIndicator,
+  LVDateTimePicker,
   LVFormOfContents,
   LVLoadingIndicator,
   LVModal,
@@ -90,6 +91,8 @@ const LEA010201 = () => {
     VALID_VA_QTY: route?.params?.VALID_VA_QTY,
     PERIOD: 0,
   });
+  const [date, setDate] = useState<Date>(new Date());
+  const [childbirthCnt, setChildbirthCnt] = useState<Date>(new Date());
   // 휴가 DT
   const [infoList, setInfoList] = useState([]);
   const infoRef = useRef<any>(null);
@@ -371,9 +374,20 @@ const LEA010201 = () => {
         R_VA_TYPE: 'O',
         REASON_TYPE: 'O',
         REASON_CODE: selectedOfficialLeaveType || 'O1',
+        REASON_DATE:
+          selectedOfficialLeaveType === 'O7'
+            ? dayjs(date).format('YYYYMMDD')
+            : undefined,
+        BIRTH_CNT:
+          selectedOfficialLeaveType === 'O7' ? childbirthCnt : undefined,
       };
     } else if (categoryOfVaType.VO.includes(firstVaType)) {
-      etcInfo = { R_VA_TYPE: 'V', REASON_TYPE: 'E', REASON_CODE: 'E1' };
+      etcInfo = {
+        R_VA_TYPE: 'V',
+        REASON_TYPE: 'E',
+        REASON_CODE: 'E1',
+        REASON_DATE: dayjs(date).format('YYYYMMDD'),
+      };
     }
     const param = { ...commonInfo, ...hd, ...config, ...etcInfo };
 
@@ -495,6 +509,51 @@ const LEA010201 = () => {
                             setSelectedOfficialLeaveType(value);
                           }}
                           data={officialLeaveType}
+                          displayField={'HQNAME'}
+                          valueField={'HQCODE'}
+                        />
+                      </View>
+                    }
+                  />
+                </View>
+              )}
+            {infoList?.find((e) => ['VO', 'VOM', 'VOD'].includes(e.HQCODE)) && (
+              <View>
+                <LVFormOfContents
+                  title={'근무일자'}
+                  children={
+                    <LVDateTimePicker
+                      date={date}
+                      setDate={setDate}
+                      useTime={false}
+                    />
+                  }
+                />
+              </View>
+            )}
+            {infoList?.find((e) => ['OD', 'OM', 'OA'].includes(e.HQCODE)) &&
+              selectedOfficialLeaveType == 'O7' && (
+                <View>
+                  <LVFormOfContents
+                    title={'출생일자'}
+                    children={
+                      <View style={{ ...LVStyles.row, gap: 8 }}>
+                        <LVDateTimePicker
+                          date={date}
+                          setDate={setDate}
+                          useTime={false}
+                        />
+                        <LVSelectBox
+                          style={{ flex: 1 }}
+                          onChange={(value: string) => {
+                            setChildbirthCnt(value);
+                          }}
+                          data={[
+                            { HQCODE: '1', HQNAME: '1차 사용' },
+                            { HQCODE: '2', HQNAME: '2차 사용' },
+                            { HQCODE: '3', HQNAME: '3차 사용' },
+                            { HQCODE: '4', HQNAME: '4차 사용' },
+                          ]}
                           displayField={'HQNAME'}
                           valueField={'HQCODE'}
                         />
