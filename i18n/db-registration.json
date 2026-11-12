@@ -19,10 +19,10 @@
     "CHANGE_USER_ID",
     "CHANGE_USER_NAME"
   ],
-  "sourceMessageCount": 664,
+  "sourceMessageCount": 668,
   "splitMessageCount": 9,
-  "messageCount": 675,
-  "rowCount": 1350,
+  "messageCount": 679,
+  "rowCount": 1358,
   "rows": [
     {
       "MSG_ID": "MOBILE_000001",
@@ -27011,6 +27011,166 @@
       "MSG_TYPE": "L",
       "KEYWORD": "모바일사용",
       "MSG_CONTENTS": "Email verification is required.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000665",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "근무일자",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000665",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Work Date",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000666",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "출생일자",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000666",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Birth Date",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000667",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "출산일자",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000667",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Birth Date",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000668",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "{value1}차 사용",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000668",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Use {value1}",
       "MSG_TOOLTIP": null,
       "REMARKS": null,
       "STATUS": "C",

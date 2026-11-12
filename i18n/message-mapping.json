@@ -4341,6 +4341,30 @@
       "MSG_ID": "MOBILE_000664",
       "existing": false,
       "candidates": []
+    },
+    {
+      "source": "근무일자",
+      "MSG_ID": "MOBILE_000665",
+      "existing": false,
+      "candidates": []
+    },
+    {
+      "source": "출생일자",
+      "MSG_ID": "MOBILE_000666",
+      "existing": false,
+      "candidates": []
+    },
+    {
+      "source": "출산일자",
+      "MSG_ID": "MOBILE_000667",
+      "existing": false,
+      "candidates": []
+    },
+    {
+      "source": "{value1}차 사용",
+      "MSG_ID": "MOBILE_000668",
+      "existing": false,
+      "candidates": []
     }
   ],
   "migration": {

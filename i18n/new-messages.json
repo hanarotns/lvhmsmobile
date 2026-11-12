@@ -4652,6 +4652,34 @@
       "EN": "Email verification is required.",
       "PARAMETERS": [],
       "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000665",
+      "KO": "근무일자",
+      "EN": "Work Date",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000666",
+      "KO": "출생일자",
+      "EN": "Birth Date",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000667",
+      "KO": "출산일자",
+      "EN": "Birth Date",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000668",
+      "KO": "{value1}차 사용",
+      "EN": "Use {value1}",
+      "PARAMETERS": ["value1"],
+      "STATUS": "영문 검토 후 DB 등록"
     }
   ],
   "defaults": {

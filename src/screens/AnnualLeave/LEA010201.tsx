@@ -520,7 +520,7 @@ const LEA010201 = () => {
             {infoList?.find((e) => ['VO', 'VOM', 'VOD'].includes(e.HQCODE)) && (
               <View>
                 <LVFormOfContents
-                  title={'근무일자'}
+                  title={trMsg('MOBILE_000665', '근무일자')}
                   children={
                     <LVDateTimePicker
                       date={date}
@@ -535,7 +535,7 @@ const LEA010201 = () => {
               selectedOfficialLeaveType == 'O7' && (
                 <View>
                   <LVFormOfContents
-                    title={'출생일자'}
+                    title={trMsg('MOBILE_000666', '출생일자')}
                     children={
                       <View style={{ ...LVStyles.row, gap: 8 }}>
                         <LVDateTimePicker
@@ -548,12 +548,12 @@ const LEA010201 = () => {
                           onChange={(value: string) => {
                             setChildbirthCnt(value);
                           }}
-                          data={[
-                            { HQCODE: '1', HQNAME: '1차 사용' },
-                            { HQCODE: '2', HQNAME: '2차 사용' },
-                            { HQCODE: '3', HQNAME: '3차 사용' },
-                            { HQCODE: '4', HQNAME: '4차 사용' },
-                          ]}
+                          data={['1', '2', '3', '4'].map((value) => ({
+                            HQCODE: value,
+                            HQNAME: trMsg('MOBILE_000668', '{value1}차 사용', {
+                              value1: value,
+                            }),
+                          }))}
                           displayField={'HQNAME'}
                           valueField={'HQCODE'}
                         />

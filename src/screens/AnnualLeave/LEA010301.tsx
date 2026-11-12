@@ -437,7 +437,7 @@ const LEA010301 = ({ navigation }) => {
             {dt?.REASON_CODE === 'E1' && (
               <View>
                 <LVFormOfContents
-                  title={'근무일자'}
+                  title={trMsg('MOBILE_000665', '근무일자')}
                   children={
                     <Text>{Util.convertDateTime(dt?.REASON_DATE) || '-'}</Text>
                   }
@@ -447,10 +447,14 @@ const LEA010301 = ({ navigation }) => {
             {dt?.REASON_CODE === 'O7' && (
               <View>
                 <LVFormOfContents
-                  title={'출산일자'}
+                  title={trMsg('MOBILE_000667', '출산일자')}
                   children={
                     <Text>
-                      {`${Util.convertDateTime(dt?.REASON_DATE)} (${dt?.BIRTH_CNT}차 사용)`}
+                      {`${Util.convertDateTime(dt?.REASON_DATE)} (${trMsg(
+                        'MOBILE_000668',
+                        '{value1}차 사용',
+                        { value1: dt?.BIRTH_CNT },
+                      )})`}
                     </Text>
                   }
                 />
