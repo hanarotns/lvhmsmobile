@@ -1,4 +1,4 @@
-import { trMsg, useLanguageVersion, getLanguage } from '@/src/i18n';
+import { getLanguage, trMsg, useLanguageVersion } from '@/src/i18n';
 import React, {
   forwardRef,
   useEffect,
@@ -41,6 +41,7 @@ import {
 import ImageAttachment, {
   AttachedImage,
 } from '@/src/components/ImageAttachment';
+import Calendar from '@/src/components/LVCalendar';
 import { Util } from '@/src/lib';
 import { calendarTheme } from '@/src/theme/calendarTheme';
 import {
@@ -53,7 +54,6 @@ import { Input } from '@ui-kitten/components';
 import dayjs from 'dayjs';
 import 'dayjs/locale/ko';
 import * as DocumentPicker from 'expo-document-picker';
-import Calendar from '@/src/components/LVCalendar';
 import * as COMAction from '../Common/Action'; // API통신 (공통)
 import * as MYHAction from '../MyHome/Action'; // API통신 (파일첨부)
 import * as WLOAction from '../WorkLog/Action'; // API통신 (달력)
@@ -166,7 +166,10 @@ const LEA010201 = () => {
       }
 
       if ((pickedFile.size ?? 0) > 5242880) {
-        Util.toastMsg(trMsg('MOBILE_000022', '파일 크기는 5MB 이하여야 합니다.'), 'error');
+        Util.toastMsg(
+          trMsg('MOBILE_000022', '파일 크기는 5MB 이하여야 합니다.'),
+          'error',
+        );
         return;
       }
 
@@ -184,7 +187,10 @@ const LEA010201 = () => {
       ]);
     } catch (err) {
       console.log('@@ document picker error', err);
-      Util.toastMsg(trMsg('MOBILE_000057', '파일을 선택하는 중 오류가 발생했습니다.'), 'error');
+      Util.toastMsg(
+        trMsg('MOBILE_000057', '파일을 선택하는 중 오류가 발생했습니다.'),
+        'error',
+      );
     }
   };
 
@@ -204,9 +210,15 @@ const LEA010201 = () => {
       }
 
       setFileList((prev) => prev.filter((f) => f.seq !== fileSeq));
-      Util.toastMsg(trMsg('MOBILE_000058', '파일이 삭제되었습니다.'), 'success');
+      Util.toastMsg(
+        trMsg('MOBILE_000058', '파일이 삭제되었습니다.'),
+        'success',
+      );
     } catch (error) {
-      Util.toastMsg(trMsg('MOBILE_000054', '파일 삭제 중 오류가 발생했습니다.'), 'error');
+      Util.toastMsg(
+        trMsg('MOBILE_000054', '파일 삭제 중 오류가 발생했습니다.'),
+        'error',
+      );
     }
   };
 
@@ -222,7 +234,10 @@ const LEA010201 = () => {
       const pendingFiles = fileList.filter((f) => !f.uploaded);
 
       if (pendingFiles.length === 0) {
-        Util.toastMsg(trMsg('MOBILE_000044', '업로드할 파일이 없습니다.'), 'info');
+        Util.toastMsg(
+          trMsg('MOBILE_000044', '업로드할 파일이 없습니다.'),
+          'info',
+        );
         setIsVisibleAttachModal(false);
         return;
       }
@@ -246,7 +261,12 @@ const LEA010201 = () => {
               COMPANY_CODE: uploaded.COMPANY_CODE || companyCode,
             };
           } catch (error) {
-            Util.toastMsg(trMsg('MOBILE_000028', '{value1} 업로드 실패', { value1: file.fileName }), 'error');
+            Util.toastMsg(
+              trMsg('MOBILE_000028', '{value1} 업로드 실패', {
+                value1: file.fileName,
+              }),
+              'error',
+            );
             throw error;
           }
         }),
@@ -256,7 +276,10 @@ const LEA010201 = () => {
         prev.map((f) => results.find((r) => r.seq === f.seq) || f),
       );
       setUploadedFiles((prev) => [...prev, ...results]);
-      Util.toastMsg(trMsg('MOBILE_000056', '파일 업로드가 완료되었습니다.'), 'success');
+      Util.toastMsg(
+        trMsg('MOBILE_000056', '파일 업로드가 완료되었습니다.'),
+        'success',
+      );
       setIsVisibleAttachModal(false);
     } catch (error) {
       console.error('파일 업로드 에러:', error);
@@ -303,7 +326,10 @@ const LEA010201 = () => {
       return false;
     }
     if (Util.isEmpty(hd?.REASON)) {
-      Util.toastMsg(trMsg('MOBILE_000150', '휴가 신청 내용을 입력하세요'), 'info');
+      Util.toastMsg(
+        trMsg('MOBILE_000150', '휴가 신청 내용을 입력하세요'),
+        'info',
+      );
       return false;
     }
     const firstVaType = infoList?.[0]?.VA_TYPE;
@@ -441,7 +467,10 @@ const LEA010201 = () => {
                     }
                   />
                   <Text style={styles.operatorText}>-</Text>
-                  <LeaveDayItem label={trMsg('MOBILE_000108', '신청 연차')} value={hd?.PERIOD} />
+                  <LeaveDayItem
+                    label={trMsg('MOBILE_000108', '신청 연차')}
+                    value={hd?.PERIOD}
+                  />
                   <Text style={styles.operatorText}>=</Text>
                   <LeaveDayItem
                     label={trMsg('MOBILE_000124', '이후 연차')}
@@ -536,7 +565,10 @@ const LEA010201 = () => {
             // 1. 자식에서 선택값 가져오기
             const { leaveInfoList } = infoRef.current.getSelectedValues();
             if (Util.isEmpty(leaveInfoList)) {
-              Util.toastMsg(trMsg('MOBILE_000039', '선택된 신청정보가 없습니다.'), 'info');
+              Util.toastMsg(
+                trMsg('MOBILE_000039', '선택된 신청정보가 없습니다.'),
+                'info',
+              );
               return;
             }
             // 2. infoList에 추가
@@ -609,7 +641,10 @@ const LEA010201 = () => {
                 )}
                 {selectedAttachType === 'file' && (
                   <>
-                    <LVButton title={trMsg('MOBILE_000029', '가져오기')} onPress={onPressFileAdd} />
+                    <LVButton
+                      title={trMsg('MOBILE_000029', '가져오기')}
+                      onPress={onPressFileAdd}
+                    />
                     <View style={{ height: 12 }} />
                     {fileList?.map((elem, i) => (
                       <View
@@ -747,7 +782,9 @@ const ContentsOfInfo = forwardRef((props: any, ref) => {
         );
 
         if (hasDifferentType) {
-          alert(trMsg('MOBILE_000032', '동일한 휴가 유형만 선택할 수 있습니다.'));
+          alert(
+            trMsg('MOBILE_000032', '동일한 휴가 유형만 선택할 수 있습니다.'),
+          );
           return false;
         }
         return true;
@@ -835,7 +872,11 @@ const ContentsOfInfo = forwardRef((props: any, ref) => {
               return item.date === day.dateString;
             });
             if (found) {
-              Alert.alert(trMsg('MOBILE_000547', '알림'), trMsg('MOBILE_000047', '이미 선택한 휴가일자입니다!'), [{ text: trMsg('MOBILE_000549', '확인') }]);
+              Alert.alert(
+                trMsg('MOBILE_000547', '알림'),
+                trMsg('MOBILE_000047', '이미 선택한 휴가일자입니다!'),
+                [{ text: trMsg('MOBILE_000549', '확인') }],
+              );
               return;
             }
             if (
@@ -844,11 +885,21 @@ const ContentsOfInfo = forwardRef((props: any, ref) => {
             ) {
               Alert.alert(
                 trMsg('MOBILE_000547', '알림'),
-                trMsg('MOBILE_000045', '연차 신청 가능 일자가 아닙니다! \n * 신청 가능 기간: {value1}~{value2}', { value1: route?.params?.APPLY_S_DATE, value2: route?.params?.APPLY_E_DATE }), [{ text: trMsg('MOBILE_000549', '확인') }],
+                trMsg(
+                  'MOBILE_000045',
+                  '연차 신청 가능 일자가 아닙니다! \n * 신청 가능 기간: {value1}~{value2}',
+                  {
+                    value1: route?.params?.APPLY_S_DATE,
+                    value2: route?.params?.APPLY_E_DATE,
+                  },
+                ),
+                [{ text: trMsg('MOBILE_000549', '확인') }],
               );
               return;
             }
-            const tempDate = dayjs(day?.dateString, 'YYYY-MM-DD').locale(dateLocale);
+            const tempDate = dayjs(day?.dateString, 'YYYY-MM-DD').locale(
+              dateLocale,
+            );
             setSelectedInfo({
               ...selectedInfo,
               date: day.dateString,
@@ -940,7 +991,10 @@ const ContentsOfInfo = forwardRef((props: any, ref) => {
                                   });
                                 } else {
                                   Util.toastMsg(
-                                    trMsg('MOBILE_000062', '휴가일자를 선택하세요!'),
+                                    trMsg(
+                                      'MOBILE_000062',
+                                      '휴가일자를 선택하세요!',
+                                    ),
                                     'info',
                                   );
                                 }
@@ -1011,86 +1065,152 @@ const sortedArr = [
 
 const customVaType = {
   VY: {
-    get HQNAME_01() { return trMsg('MOBILE_000646', '연차'); },
-    get HQNAME_02() { return trMsg('MOBILE_000503', '종일'); },
-    get HQNAME_03() { return trMsg('MOBILE_000646', '연차'); },
+    get HQNAME_01() {
+      return trMsg('MOBILE_000646', '연차');
+    },
+    get HQNAME_02() {
+      return trMsg('MOBILE_000503', '종일');
+    },
+    get HQNAME_03() {
+      return trMsg('MOBILE_000646', '연차');
+    },
     DAY_01: 1,
     DAY_02: 1,
   },
   VM: {
-    get HQNAME_01() { return trMsg('MOBILE_000648', '반차'); },
-    get HQNAME_02() { return trMsg('MOBILE_000501', '오전'); },
-    get HQNAME_03() { return trMsg('MOBILE_000506', '오전반차'); },
+    get HQNAME_01() {
+      return trMsg('MOBILE_000648', '반차');
+    },
+    get HQNAME_02() {
+      return trMsg('MOBILE_000501', '오전');
+    },
+    get HQNAME_03() {
+      return trMsg('MOBILE_000506', '오전반차');
+    },
     DAY_01: 0.5,
     DAY_02: 0.5,
   },
   VA: {
-    get HQNAME_01() { return trMsg('MOBILE_000648', '반차'); },
-    get HQNAME_02() { return trMsg('MOBILE_000502', '오후'); },
-    get HQNAME_03() { return trMsg('MOBILE_000507', '오후반차'); },
+    get HQNAME_01() {
+      return trMsg('MOBILE_000648', '반차');
+    },
+    get HQNAME_02() {
+      return trMsg('MOBILE_000502', '오후');
+    },
+    get HQNAME_03() {
+      return trMsg('MOBILE_000507', '오후반차');
+    },
     DAY_01: 0.5,
     DAY_02: 0.5,
   },
   VH: {
     HQNAME_01: '',
-    get HQNAME_02() { return trMsg('MOBILE_000505', '보건'); },
-    get HQNAME_03() { return trMsg('MOBILE_000505', '보건'); },
+    get HQNAME_02() {
+      return trMsg('MOBILE_000505', '보건');
+    },
+    get HQNAME_03() {
+      return trMsg('MOBILE_000505', '보건');
+    },
     DAY_01: 1,
     DAY_02: 0,
   },
   VE: {
     HQNAME_01: '',
-    get HQNAME_02() { return trMsg('MOBILE_000647', '조퇴'); },
-    get HQNAME_03() { return trMsg('MOBILE_000647', '조퇴'); },
+    get HQNAME_02() {
+      return trMsg('MOBILE_000647', '조퇴');
+    },
+    get HQNAME_03() {
+      return trMsg('MOBILE_000647', '조퇴');
+    },
     DAY_01: 0,
     DAY_02: 0,
   },
   AA: {
     HQNAME_01: '',
-    get HQNAME_02() { return trMsg('MOBILE_000647', '조퇴'); },
-    get HQNAME_03() { return trMsg('MOBILE_000647', '조퇴'); },
+    get HQNAME_02() {
+      return trMsg('MOBILE_000647', '조퇴');
+    },
+    get HQNAME_03() {
+      return trMsg('MOBILE_000647', '조퇴');
+    },
     DAY_01: 0,
     DAY_02: 0,
   },
   VO: {
-    get HQNAME_01() { return trMsg('MOBILE_000504', '대휴'); },
-    get HQNAME_02() { return trMsg('MOBILE_000503', '종일'); },
-    get HQNAME_03() { return trMsg('MOBILE_000508', '대체휴가'); },
+    get HQNAME_01() {
+      return trMsg('MOBILE_000504', '대휴');
+    },
+    get HQNAME_02() {
+      return trMsg('MOBILE_000503', '종일');
+    },
+    get HQNAME_03() {
+      return trMsg('MOBILE_000508', '대체휴가');
+    },
     DAY_01: 1,
     DAY_02: 0,
   },
   VOM: {
-    get HQNAME_01() { return trMsg('MOBILE_000504', '대휴'); },
-    get HQNAME_02() { return trMsg('MOBILE_000501', '오전'); },
-    get HQNAME_03() { return trMsg('MOBILE_000510', '오전대체휴가'); },
+    get HQNAME_01() {
+      return trMsg('MOBILE_000504', '대휴');
+    },
+    get HQNAME_02() {
+      return trMsg('MOBILE_000501', '오전');
+    },
+    get HQNAME_03() {
+      return trMsg('MOBILE_000510', '오전대체휴가');
+    },
     DAY_01: 0.5,
     DAY_02: 0,
   },
   VOD: {
-    get HQNAME_01() { return trMsg('MOBILE_000504', '대휴'); },
-    get HQNAME_02() { return trMsg('MOBILE_000502', '오후'); },
-    get HQNAME_03() { return trMsg('MOBILE_000512', '오후대체휴가'); },
+    get HQNAME_01() {
+      return trMsg('MOBILE_000504', '대휴');
+    },
+    get HQNAME_02() {
+      return trMsg('MOBILE_000502', '오후');
+    },
+    get HQNAME_03() {
+      return trMsg('MOBILE_000512', '오후대체휴가');
+    },
     DAY_01: 0.5,
     DAY_02: 0,
   },
   OD: {
-    get HQNAME_01() { return trMsg('MOBILE_000548', '공가'); },
-    get HQNAME_02() { return trMsg('MOBILE_000503', '종일'); },
-    get HQNAME_03() { return trMsg('MOBILE_000548', '공가'); },
+    get HQNAME_01() {
+      return trMsg('MOBILE_000548', '공가');
+    },
+    get HQNAME_02() {
+      return trMsg('MOBILE_000503', '종일');
+    },
+    get HQNAME_03() {
+      return trMsg('MOBILE_000548', '공가');
+    },
     DAY_01: 1,
     DAY_02: 0,
   },
   OM: {
-    get HQNAME_01() { return trMsg('MOBILE_000548', '공가'); },
-    get HQNAME_02() { return trMsg('MOBILE_000501', '오전'); },
-    get HQNAME_03() { return trMsg('MOBILE_000509', '오전공가'); },
+    get HQNAME_01() {
+      return trMsg('MOBILE_000548', '공가');
+    },
+    get HQNAME_02() {
+      return trMsg('MOBILE_000501', '오전');
+    },
+    get HQNAME_03() {
+      return trMsg('MOBILE_000509', '오전공가');
+    },
     DAY_01: 0.5,
     DAY_02: 0,
   },
   OA: {
-    get HQNAME_01() { return trMsg('MOBILE_000548', '공가'); },
-    get HQNAME_02() { return trMsg('MOBILE_000502', '오후'); },
-    get HQNAME_03() { return trMsg('MOBILE_000511', '오후공가'); },
+    get HQNAME_01() {
+      return trMsg('MOBILE_000548', '공가');
+    },
+    get HQNAME_02() {
+      return trMsg('MOBILE_000502', '오후');
+    },
+    get HQNAME_03() {
+      return trMsg('MOBILE_000511', '오후공가');
+    },
     DAY_01: 0.5,
     DAY_02: 0,
   },
