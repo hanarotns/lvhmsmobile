@@ -309,7 +309,7 @@ const DocuPreviewContent = (props: any) => {
   const startTime = elem?.START_TIME; // 시작시간
   const normalOffTime = elem?.NORMAL_OFF_TIME; // 정규퇴근시간
   const closingDate = elem?.CLOSING_DATE; // 종료일자
-  const closingTime = elem?.CLOSING_DATE; // 종료일시
+  const closingTime = elem?.CLOSING_TIME; // 종료일시
 
   const confirmNDSdate = elem?.CONFIRM_NDS_DATE;
   const confirmNDSTime = elem?.CONFIRM_NDS_TIME;
@@ -322,7 +322,7 @@ const DocuPreviewContent = (props: any) => {
       : ndDate !== closingDate && normalOffTime < closingTime
         ? Util.convertDateTime(closingDate, normalOffTime)
         : Util.convertDateTime(ndDate, normalOffTime);
-  const planEDateTime = Util.convertDateTime('', elem?.CLOSING_TIME);
+  const planEDateTime = Util.convertDateTime('', closingTime);
   const confirmSDateTime =
     ndType !== 'OT'
       ? Util.convertDateTime(confirmNDSdate, confirmNDSTime)
