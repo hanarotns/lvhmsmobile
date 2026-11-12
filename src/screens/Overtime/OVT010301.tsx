@@ -56,6 +56,33 @@ const OVT010301 = ({ navigation }) => {
 
   const [isVisibleModal, setIsVisibleModal] = useState(false);
 
+  const ndType = dt?.ND_TYPE;
+  const ndDate = dt?.ND_DATE; // 시작일자
+  const startTime = dt?.START_TIME; // 시작시간
+  const normalOffTime = dt?.NORMAL_OFF_TIME; // 정규퇴근시간
+  const closingDate = dt?.CLOSING_DATE; // 종료일자
+  const closingTime = dt?.CLOSING_TIME; // 종료일시
+
+  const confirmNDSdate = dt?.CONFIRM_NDS_DATE;
+  const confirmNDSTime = dt?.CONFIRM_NDS_TIME;
+  const confrimNDEDate = dt?.CONFIRM_NDE_DATE;
+  const confrimNDETime = dt?.CONFIRM_NDE_TIME;
+
+  const planSDateTime = // @@ '연장'인 경우, 연장시작시간 가져오는 로직으로 수정 필요!!! (현재는 정규퇴근시간으로 보여줌.)
+    ndType !== 'OT'
+      ? Util.convertDateTime(ndDate, startTime)
+      : ndDate !== closingDate && normalOffTime < closingTime
+        ? Util.convertDateTime(closingDate, normalOffTime)
+        : Util.convertDateTime(ndDate, normalOffTime);
+  const planEDateTime = Util.convertDateTime(closingDate, closingTime);
+  const confirmSDateTime =
+    ndType !== 'OT'
+      ? Util.convertDateTime(confirmNDSdate, confirmNDSTime)
+      : confirmNDSdate !== confrimNDEDate && normalOffTime < confrimNDETime
+        ? Util.convertDateTime(confrimNDEDate, normalOffTime)
+        : Util.convertDateTime(confirmNDSdate, normalOffTime);
+  const confirmEDateTime = Util.convertDateTime(confrimNDEDate, confrimNDETime);
+
   const detailTitle = route?.params?.RQ_TYPE_NAME
     ? trMsg('MOBILE_000027', '{value1} 상세', {
         value1: route?.params?.RQ_TYPE_NAME,
@@ -385,13 +412,7 @@ const OVT010301 = ({ navigation }) => {
               title={trMsg('MOBILE_000583', '예정시간')}
               children={
                 <Text style={styles.dateTimeText}>
-                  {Util.convertDateTime(
-                    dt?.ND_DATE,
-                    dt?.ND_TYPE !== 'OT' ? dt?.START_TIME : dt?.NORMAL_OFF_TIME,
-                    //@@ ND_TYPE = 'OT' 인 경우 연장시작시간 가져오는 로직으로 수정 필요!!!
-                  )}
-                  {'~'}
-                  {Util.convertDateTime(dt?.CLOSING_DATE, dt?.CLOSING_TIME)}
+                  {planSDateTime} ~ {planEDateTime}
                 </Text>
               }
             />
@@ -419,17 +440,7 @@ const OVT010301 = ({ navigation }) => {
                   <View>
                     <View style={styles.dateTimevIew}>
                       <Text style={{ fontWeight: '700' }}>
-                        {Util.convertDateTime(
-                          dt?.CONFIRM_NDS_DATE,
-                          dt?.ND_TYPE === 'OT'
-                            ? dt?.NORMAL_OFF_TIME
-                            : dt?.CONFIRM_NDS_TIME,
-                        )}
-                        {'~'}
-                        {Util.convertDateTime(
-                          dt?.CONFIRM_NDE_DATE,
-                          dt?.CONFIRM_NDE_TIME,
-                        )}
+                        {confirmSDateTime} ~ {confirmEDateTime}
                       </Text>
                     </View>
                     <View style={styles.totalTimeView}>

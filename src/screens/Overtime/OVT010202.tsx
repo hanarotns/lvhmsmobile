@@ -63,6 +63,33 @@ const OVT010202 = () => {
   const [accumulatedHours, setAccumulatedHours] = useState({});
   const [otHours, setOtHours] = useState({});
 
+  const ndType = route?.params?.ND_TYPE;
+  const ndDate = route?.params?.ND_DATE; // 시작일자
+  const startTime = route?.params?.START_TIME; // 시작시간
+  const normalOffTime = route?.params?.NORMAL_OFF_TIME; // 정규퇴근시간
+  const closingDate = route?.params?.CLOSING_DATE; // 종료일자
+  const closingTime = route?.params?.CLOSING_TIME; // 종료일시
+
+  const confirmNDSdate = route?.params?.CONFIRM_NDS_DATE;
+  const confirmNDSTime = route?.params?.CONFIRM_NDS_TIME;
+  const confrimNDEDate = route?.params?.CONFIRM_NDE_DATE;
+  const confrimNDETime = route?.params?.CONFIRM_NDE_TIME;
+
+  const planSDateTime = // @@ '연장'인 경우, 연장시작시간 가져오는 로직으로 수정 필요!!! (현재는 정규퇴근시간으로 보여줌.)
+    ndType !== 'OT'
+      ? Util.convertDateTime(ndDate, startTime)
+      : ndDate !== closingDate && normalOffTime < closingTime
+        ? Util.convertDateTime(closingDate, normalOffTime)
+        : Util.convertDateTime(ndDate, normalOffTime);
+  const planEDateTime = Util.convertDateTime(closingDate, closingTime);
+  const confirmSDateTime =
+    ndType !== 'OT'
+      ? Util.convertDateTime(confirmNDSdate, confirmNDSTime)
+      : confirmNDSdate !== confrimNDEDate && normalOffTime < confrimNDETime
+        ? Util.convertDateTime(confrimNDEDate, normalOffTime)
+        : Util.convertDateTime(confirmNDSdate, normalOffTime);
+  const confirmEDateTime = Util.convertDateTime(confrimNDEDate, confrimNDETime);
+
   useEffect(() => {
     mount();
   }, []);
@@ -227,18 +254,7 @@ const OVT010202 = () => {
               title={trMsg('MOBILE_000583', '예정시간')}
               children={
                 <Text style={styles.dateTimeText}>
-                  {Util.convertDateTime(
-                    route?.params?.ND_DATE,
-                    route?.params?.ND_TYPE !== 'OT'
-                      ? route?.params?.START_TIME
-                      : route?.params?.NORMAL_OFF_TIME,
-                    //@@ ND_TYPE = 'OT' 인 경우 연장시작시간 가져오는 로직으로 수정 필요!!!
-                  )}
-                  {' ~ '}
-                  {Util.convertDateTime(
-                    route?.params?.CLOSING_DATE,
-                    route?.params?.CLOSING_TIME,
-                  )}
+                  {planSDateTime} ~ {planEDateTime}
                 </Text>
               }
             />
