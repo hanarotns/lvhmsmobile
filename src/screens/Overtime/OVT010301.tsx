@@ -421,7 +421,9 @@ const OVT010301 = ({ navigation }) => {
                       <Text style={{ fontWeight: '700' }}>
                         {Util.convertDateTime(
                           dt?.CONFIRM_NDS_DATE,
-                          dt?.CONFIRM_NDS_TIME,
+                          dt?.ND_TYPE === 'OT'
+                            ? dt?.NORMAL_OFF_TIME
+                            : dt?.CONFIRM_NDS_TIME,
                         )}
                         {'~'}
                         {Util.convertDateTime(
