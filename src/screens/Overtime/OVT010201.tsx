@@ -92,7 +92,7 @@ const OVT010201 = () => {
       } else if (['1', '3'].includes(res2?.OT_LEVEL)) {
         includedType = ['DU'];
       } else if (res2?.OT_LEVEL == '2') {
-        includedType = ['OT', 'XX', 'HO']; // @@ 하나로에이 재택, 추가연장 없음 하드코딩
+        includedType = ['OT', 'XX', 'HO', 'HM']; // @@ 추가연장 제외 하드코딩
       }
       res3 = res3?.filter((e: object) => {
         return includedType.includes(e?.HQCODE);
