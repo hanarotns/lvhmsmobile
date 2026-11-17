@@ -49,6 +49,7 @@ import * as IntentLauncher from 'expo-intent-launcher';
 import * as Location from 'expo-location';
 import * as WLOAction from '../WorkLog/Action';
 import * as Action from './Action';
+import AttendancePermissionStatus from './AttendancePermissionStatus';
 import BeaconAttendanceScreen from './BeaconAttendanceScreen';
 import LaborNoticeScreen from './LaborNoticeScreen';
 import LaborNoticeScreenNEW from './LaborNoticeScreen_NEW';
@@ -891,25 +892,28 @@ const MYH010101 = ({ navigation }) => {
     return (
       <View>
         <View style={LVStyles.row}>
-          {/* profileType === 'sec' 일용직 보안 출입을 의미 */}
-          {profileType === 'sec' ? (
-            <View>
-              {!Util.isEmpty(empInfo?.VENDOR_NAME) && (
-                <Text style={styles.vendorName}>{empInfo?.VENDOR_NAME}</Text>
-              )}
+          <View>
+            <AttendancePermissionStatus isFocused={isFocused} />
+            {/* profileType === 'sec' 일용직 보안 출입을 의미 */}
+            {profileType === 'sec' ? (
+              <View>
+                {!Util.isEmpty(empInfo?.VENDOR_NAME) && (
+                  <Text style={styles.vendorName}>{empInfo?.VENDOR_NAME}</Text>
+                )}
+                <Text style={styles.greetingText}>
+                  {trMsg('MOBILE_000073', '{value1}님\n안녕하세요.', {
+                    value1: empInfo?.EMP_NAME_LC,
+                  })}
+                </Text>
+              </View>
+            ) : (
               <Text style={styles.greetingText}>
                 {trMsg('MOBILE_000073', '{value1}님\n안녕하세요.', {
                   value1: empInfo?.EMP_NAME_LC,
                 })}
               </Text>
-            </View>
-          ) : (
-            <Text style={styles.greetingText}>
-              {trMsg('MOBILE_000073', '{value1}님\n안녕하세요.', {
-                value1: empInfo?.EMP_NAME_LC,
-              })}
-            </Text>
-          )}
+            )}
+          </View>
           {profileType === 'sec' ? (
             <View style={{ ...styles.profileImg, ...styles.securityIconBack }}>
               <Icon name='shield-check' size={50} color='#27A7FFCC' />

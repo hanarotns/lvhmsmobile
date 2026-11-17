@@ -8,11 +8,15 @@ import ExpoBeacon from '@/modules/expo-beacon';
 const HUMAN_RESPONSE_FLOOR_MS = 1000;
 const RETRY_DELAY_MS = 2000;
 
+export const ANDROID_BLUETOOTH_PERMISSIONS = [
+  PermissionsAndroid.PERMISSIONS.BLUETOOTH_SCAN,
+  PermissionsAndroid.PERMISSIONS.BLUETOOTH_CONNECT,
+] as const;
+
 const getRequiredPermissions = (): Permission[] =>
   Number(Platform.Version) >= 31
     ? [
-        PermissionsAndroid.PERMISSIONS.BLUETOOTH_SCAN,
-        PermissionsAndroid.PERMISSIONS.BLUETOOTH_CONNECT,
+        ...ANDROID_BLUETOOTH_PERMISSIONS,
         PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
       ]
     : [PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION];
