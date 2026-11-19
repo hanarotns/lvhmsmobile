@@ -1,6 +1,12 @@
 import { getLanguage, trMsg, useLanguageVersion } from '@/src/i18n';
-import React, { useEffect, useRef, useState } from 'react';
-import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  FlatList,
+  RefreshControl,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 
 import { useEmpStore } from '@/src/stores/empStore';
 import { useLoginStore } from '@/src/stores/loginStore';
@@ -16,9 +22,7 @@ import {
   LVNoData,
   LVProfileImage,
   LVStyles,
-  RefreshControl,
   SafeAreaView,
-  ScrollView,
   Text,
 } from '@/src/components';
 import { Util } from '@/src/lib';
@@ -53,12 +57,9 @@ const APR010101 = () => {
   const [refreshing, setRefreshing] = useState(false);
 
   const [page, setPage] = useState(1);
-  const [hasMore, setHasMore] = useState(true);
-  const [loadingMore, setLoadingMore] = useState(false);
 
   const [stats, setStats] = useState({});
   const [list, setList] = useState([]);
-  const [filteredList, setFilteredList] = useState([]);
   const [selectedCards, setSelectedCards] = useState<string[]>(['pending']);
   const [apprFilter, setApprFilter] = useState([]);
   const [selectedApprType, setSelectedApprType] = useState('ALL');
@@ -66,7 +67,36 @@ const APR010101 = () => {
   const [fromDate, setFromDate] = useState<Date>(new Date());
   const [toDate, setToDate] = useState<Date>(new Date());
 
-  const isFirstRender = useRef(true);
+  const filteredList = useMemo(
+    () =>
+      list.filter((e) => {
+        const matchesCard = selectedCards.some((card) => {
+          switch (card) {
+            case 'complete':
+              return ['A', 'R'].includes(e.AP_STATUS);
+            case 'pending':
+              return e.AP_STATUS === 'S' && e.STEP === 'M';
+            case 'progress':
+              return e.AP_STATUS === 'S' && e.STEP === 'I';
+            default:
+              return false;
+          }
+        });
+
+        return (
+          matchesCard &&
+          (selectedApprType === 'ALL' || e.RQ_TYPE === selectedApprType)
+        );
+      }),
+    [selectedCards, selectedApprType, list],
+  );
+  const listRef = useRef<FlatList>(null);
+  const visibleList = useMemo(
+    () => filteredList.slice(0, page * PAGE_SIZE),
+    [filteredList, page],
+  );
+  const hasMore = visibleList.length < filteredList.length;
+
   const bottomSheetRef = useRef<BottomSheetModal>(null);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
 
@@ -78,11 +108,16 @@ const APR010101 = () => {
     }
   };
   const toggleCard = (key: string) => {
+    setPage(1);
     setSelectedCards([key]);
     // @@ 임시로
     // setSelectedCards((prev) =>
     //   prev.includes(key) ? prev.filter((item) => item !== key) : [...prev, key],
     // );
+  };
+  const handleApprTypeChange = (type: string) => {
+    setPage(1);
+    setSelectedApprType(type);
   };
 
   useEffect(() => {
@@ -107,38 +142,17 @@ const APR010101 = () => {
   );
 
   useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
-    }
-
-    getList();
-  }, [selectedCards]);
-
-  useEffect(() => {
-    const res = list?.filter((e) => {
-      if (selectedApprType === 'ALL') {
-        return true;
-      } else {
-        return e.RQ_TYPE === selectedApprType;
-      }
-    });
-    setFilteredList(res);
-  }, [selectedApprType, list]);
+    listRef.current?.scrollToOffset({ offset: 0, animated: false });
+  }, [filteredList]);
 
   const mount = async () => {
     setLoading(true);
-
-    const dateS = selectedDate.add(-3, 'month').toDate();
-    const dateE = selectedDate.toDate();
-    setFromDate(dateS);
-    setToDate(dateE);
 
     // 결재 타입 조회
     let resOfApprType = await COMAction.getCode('code', 'PC0001', {
       GCODE: 'RQ_TYPE',
     });
-    setSelectedApprType('ALL');
+    handleApprTypeChange('ALL');
     resOfApprType = resOfApprType.filter((e) => {
       return sortedArr.includes(e?.HQCODE); // @@  모바일에서 사용되는 문서종류만 하드코딩
     });
@@ -149,58 +163,25 @@ const APR010101 = () => {
     setApprFilter([allFilter, ...resOfApprType]);
 
     // 통계리스트 조회
-    const payload1 = {
-      S_RQ_TYPE_MULTI: sortedArr,
-      S_ADD_DATE_FROM: selectedDate.add(-3, 'month').format('YYYYMMDD'),
-      S_ADD_DATE_TO: selectedDate.format('YYYYMMDD'),
-    };
-    const res1 = await Action.getInfoM(payload1);
+    const dateS = selectedDate.add(-3, 'month').toDate();
+    const dateE = selectedDate.toDate();
+    setFromDate(dateS);
+    setToDate(dateE);
+    await getDashboard(dateS, dateE);
 
-    await getList(dateS, dateE, 1);
-    setStats(res1);
     setLoading(false);
   };
 
   const handelResearch = async () => {
     setLoading(true);
-    await getList(fromDate, toDate, 1);
+    await getDashboard(fromDate, toDate);
     setLoading(false);
   };
 
-  const getList = async (fDate?: Date, tDate?: Date, nextPage = 1) => {
-    if (loadingMore) return;
-
-    const isMore = nextPage > 1;
-
-    if (isMore) {
-      setLoadingMore(true);
-    } else {
-      setLoading(true);
-      setPage(1);
-      setHasMore(true);
-    }
-
-    let commonInfo = {
-      APPR_STATUS_CHECK: 'PENDING',
-    };
-    if (selectedCards.includes('complete')) {
-      commonInfo = {
-        APPR_STATUS_CHECK: 'COMPLETE',
-      };
-    }
-    if (selectedCards.includes('pending')) {
-      commonInfo = {
-        APPR_STATUS_CHECK: 'PENDING',
-      };
-    }
-    if (selectedCards.includes('progress')) {
-      commonInfo = {
-        APPR_STATUS_CHECK: 'PROGRESS',
-      };
-    }
+  const getDashboard = async (fDate?: Date, tDate?: Date) => {
+    setLoading(true);
 
     const payload2 = {
-      ...commonInfo,
       S_RQ_TYPE_MULTI: sortedArr,
       S_ADD_DATE_FROM: fDate
         ? dayjs(fDate).format('YYYYMMDD')
@@ -208,111 +189,87 @@ const APR010101 = () => {
       S_ADD_DATE_TO: tDate
         ? dayjs(tDate).format('YYYYMMDD')
         : selectedDate.format('YYYYMMDD'),
-      PAGE_NO_FROM: (nextPage - 1) * PAGE_SIZE + 1,
-      PAGE_NO_TO: nextPage * PAGE_SIZE,
       S_COMPANY_CODE: empInfo?.COMPANY_CODE,
       SS_EMP_ID: empInfo?.EMP_ID,
       SS_COMPANY_CODE: empInfo?.COMPANY_CODE,
       ADMIN_AUTH_CHK: 'N',
     };
 
-    const res2 = await Action.getListM(payload2);
-
-    if (isMore) {
-      setList((prev) => [...prev, ...res2]);
-      setFilteredList((prev) => [...prev, ...res2]);
-    } else {
-      setList(res2);
-      setFilteredList(res2);
-      setSelectedApprType('ALL');
-    }
-
-    setPage(nextPage);
-    setHasMore(res2?.length === PAGE_SIZE);
+    const res = await Action.getDashboardM(payload2);
+    setStats(res?.[0]);
+    setPage(1);
+    setList(res ?? []);
 
     setLoading(false);
-    setLoadingMore(false);
   };
 
-  const handleRefresh = () => {
+  const handleRefresh = async () => {
     setRefreshing(true);
-    setTimeout(() => {
-      mount();
+    try {
+      await mount();
+    } finally {
       setRefreshing(false);
-    }, 1000);
+    }
   };
 
   return (
     <SafeAreaView edges={['bottom']} style={LVStyles.safeAreaView}>
-      <ScrollView
+      <FlatList
+        ref={listRef}
+        style={{ flex: 1 }}
+        data={visibleList}
+        keyExtractor={(item, index) => `${item?.JOB_NO}_${index}`}
         contentContainerStyle={{ flexGrow: 1 }}
+        initialNumToRender={10}
+        maxToRenderPerBatch={10}
+        windowSize={5}
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />
         }
-        onScroll={({ nativeEvent }) => {
-          const { layoutMeasurement, contentOffset, contentSize } = nativeEvent;
-
-          const isBottom =
-            layoutMeasurement.height + contentOffset.y >=
-            contentSize.height - 30;
-
-          if (isBottom && hasMore && !loading && !loadingMore) {
-            getList(fromDate, toDate, page + 1);
+        onEndReached={() => {
+          if (hasMore && !loading) {
+            setPage((current) => current + 1);
           }
         }}
-        scrollEventThrottle={16}
-      >
-        <View style={LVStyles.header}>
-          <Text style={LVStyles.headerText}>
-            {empInfo?.EMP_NAME_LC}
-            {trMsg('MOBILE_000238', '님 결재 현황입니다.')}
-          </Text>
-          <LayoutOfStats
-            stats={stats}
-            toggleCard={toggleCard}
-            selectedCards={selectedCards}
+        onEndReachedThreshold={0.2}
+        ListHeaderComponent={
+          <View style={[LVStyles.header, styles.listHeader]}>
+            <Text style={LVStyles.headerText}>
+              {empInfo?.EMP_NAME_LC}
+              {trMsg('MOBILE_000238', '님 결재 현황입니다.')}
+            </Text>
+            <LayoutOfStats
+              stats={stats}
+              toggleCard={toggleCard}
+              selectedCards={selectedCards}
+            />
+            <LVFilter
+              apprFilter={apprFilter}
+              selectedApprType={selectedApprType}
+              setSelectedApprType={handleApprTypeChange}
+              filteredList={filteredList}
+            />
+          </View>
+        }
+        renderItem={({ item: e }) => (
+          <LVCard
+            category='docuPreview'
+            onPress={() => {
+              if (['ND', 'NC'].includes(e.RQ_TYPE)) {
+                movingScreen.navigate('OVT010301', e);
+              } else if (['VA'].includes(e.RQ_TYPE)) {
+                movingScreen.navigate('LEA010301', e);
+              } else if (['VS'].includes(e.RQ_TYPE)) {
+                movingScreen.navigate('LEA020301', e);
+              } else if (['CT'].includes(e.RQ_TYPE)) {
+                movingScreen.navigate('ETC010403', e);
+              }
+            }}
+            contents={<DocuPreviewContent elem={e} />}
           />
-          <LVFilter
-            apprFilter={apprFilter}
-            selectedApprType={selectedApprType}
-            setSelectedApprType={setSelectedApprType}
-            filteredList={filteredList}
-          />
-        </View>
-        <View style={LVStyles.body}>
-          {!Util.isEmpty(filteredList) ? (
-            <View>
-              {filteredList?.map((e, i) => (
-                <LVCard
-                  key={`${e?.JOB_NO}_${i}`}
-                  category='docuPreview'
-                  onPress={() => {
-                    if (['ND', 'NC'].includes(e.RQ_TYPE)) {
-                      movingScreen.navigate('OVT010301', e);
-                    } else if (['VA'].includes(e.RQ_TYPE)) {
-                      movingScreen.navigate('LEA010301', e);
-                    } else if (['VS'].includes(e.RQ_TYPE)) {
-                      movingScreen.navigate('LEA020301', e);
-                    } else if (['CT'].includes(e.RQ_TYPE)) {
-                      movingScreen.navigate('ETC010403', e);
-                    }
-                  }}
-                  contents={<DocuPreviewContent elem={e} key={i} />}
-                />
-              ))}
-              {loadingMore && (
-                <View style={styles.loadingMoreView}>
-                  <Text style={styles.loadingMoreText}>
-                    {trMsg('MOBILE_000289', '불러오는 중...')}
-                  </Text>
-                </View>
-              )}
-            </View>
-          ) : (
-            <LVNoData />
-          )}
-        </View>
-      </ScrollView>
+        )}
+        ListEmptyComponent={<LVNoData />}
+      />
       <View style={LVStyles.filterIconButtonView}>
         <TouchableOpacity
           style={LVStyles.filterIconButton}
@@ -345,7 +302,7 @@ const LayoutOfStats = (props: any) => {
         category='stat'
         label={trMsg('MOBILE_000379', '완료 문서')}
         onPress={() => toggleCard('complete')}
-        value={stats?.COMPLETE_APPR_CNT}
+        value={stats?.END_CNT}
         cardStyle={{
           backgroundColor: '#F7F8FB',
           height: 112,
@@ -358,7 +315,7 @@ const LayoutOfStats = (props: any) => {
         category='stat'
         label={trMsg('MOBILE_000201', '결재할 문서')}
         onPress={() => toggleCard('pending')}
-        value={stats?.PENDING_APPR_CNT}
+        value={stats?.MY_CNT}
         cardStyle={{
           backgroundColor: '#EEF8FF',
           height: 112,
@@ -371,7 +328,7 @@ const LayoutOfStats = (props: any) => {
         category='stat'
         label={trMsg('MOBILE_000452', '진행 문서')}
         onPress={() => toggleCard('progress')}
-        value={stats?.PROGRESS_APPR_CNT}
+        value={stats?.IN_CNT}
         cardStyle={{
           backgroundColor: '#EBEFF5',
           height: 112,
@@ -413,9 +370,7 @@ const DocuPreviewContent = (props: any) => {
           }}
         >
           <Text style={styles.mainText}>
-            {elem?.EXEC_DATE
-              ? `${Util.convertDateTime(elem?.EXEC_DATE)} (${dayjs(elem?.EXEC_DATE).locale(dateLocale).format('ddd')})`
-              : `${Util.convertDateTime(elem?.RQ_DATE)} (${dayjs(elem?.RQ_DATE).locale(dateLocale).format('ddd')})`}
+            {`${Util.convertDateTime(elem?.RQ_DATE)} (${dayjs(elem?.RQ_DATE).locale(dateLocale).format('ddd')})`}
           </Text>
           <Text style={styles.flagText}>
             {elem?.VA_TYPE &&
@@ -449,6 +404,10 @@ const allFilter = {
 };
 
 const styles = StyleSheet.create({
+  listHeader: {
+    borderBottomWidth: 1,
+    borderBottomColor: '#F1F1F1',
+  },
   labelText: {
     fontWeight: '600',
     color: '#939DAA',
@@ -468,14 +427,6 @@ const styles = StyleSheet.create({
     color: '#939DAA',
   },
   flagText: {
-    fontWeight: '600',
-  },
-  loadingMoreView: {
-    paddingVertical: 20,
-    alignItems: 'center',
-  },
-  loadingMoreText: {
-    color: '#939DAA',
     fontWeight: '600',
   },
 });

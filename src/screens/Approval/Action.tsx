@@ -26,7 +26,20 @@ const getListM = async (body: object) => {
   return result.PORU010104G1;
 };
 
+const getDashboardM = async (body: object) => {
+  const result = await Fetch.request('PORU010104SVC', 'getDashboardM', {
+    body: JSON.stringify({
+      PORU010104F1: body,
+    }),
+  });
+  if (result.TYPE === -1) {
+    Util.toastMsg(result.MSG, 'error');
+  }
+  return result.PORU010104G1;
+};
+
 export {
+  getDashboardM,
   // 통계, 리스트 조회
   getInfoM,
   getListM,
