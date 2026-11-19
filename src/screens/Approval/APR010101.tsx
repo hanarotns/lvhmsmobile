@@ -1,4 +1,4 @@
-import { trMsg, useLanguageVersion, getLanguage } from '@/src/i18n';
+import { getLanguage, trMsg, useLanguageVersion } from '@/src/i18n';
 import React, { useEffect, useRef, useState } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 
@@ -264,7 +264,8 @@ const APR010101 = () => {
       >
         <View style={LVStyles.header}>
           <Text style={LVStyles.headerText}>
-            {empInfo?.EMP_NAME_LC}{trMsg('MOBILE_000238', '님 결재 현황입니다.')}
+            {empInfo?.EMP_NAME_LC}
+            {trMsg('MOBILE_000238', '님 결재 현황입니다.')}
           </Text>
           <LayoutOfStats
             stats={stats}
@@ -301,7 +302,9 @@ const APR010101 = () => {
               ))}
               {loadingMore && (
                 <View style={styles.loadingMoreView}>
-                  <Text style={styles.loadingMoreText}>{trMsg('MOBILE_000289', '불러오는 중...')}</Text>
+                  <Text style={styles.loadingMoreText}>
+                    {trMsg('MOBILE_000289', '불러오는 중...')}
+                  </Text>
                 </View>
               )}
             </View>
@@ -440,7 +443,9 @@ const sortedArr = ['VA', 'ND', 'NC', 'VS', 'CT'];
 
 const allFilter = {
   HQCODE: 'ALL',
-  get HQNAME() { return trMsg('MOBILE_000560', '전체'); },
+  get HQNAME() {
+    return trMsg('MOBILE_000560', '전체');
+  },
 };
 
 const styles = StyleSheet.create({
