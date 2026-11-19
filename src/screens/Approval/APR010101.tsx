@@ -140,7 +140,7 @@ const APR010101 = () => {
     });
     setSelectedApprType('ALL');
     resOfApprType = resOfApprType.filter((e) => {
-      return sortedArr.includes(e?.HQCODE); // @@ 연차, 연장 관련만 하드코딩
+      return sortedArr.includes(e?.HQCODE); // @@  모바일에서 사용되는 문서종류만 하드코딩
     });
 
     const sorted = resOfApprType.sort(
