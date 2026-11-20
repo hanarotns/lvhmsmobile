@@ -262,8 +262,10 @@ const ApproverPicker = ({
     .map(({ name: departmentName }) => departmentName)
     .join(' › ');
   const isOrganization = tab === 'organization';
-  const selectedSelf = selected !== null &&
-    selected.EMP_ID === employeeId && selected.COMPANY_CODE === company;
+  const selectedSelf =
+    selected !== null &&
+    selected.EMP_ID === employeeId &&
+    selected.COMPANY_CODE === company;
   const searchName = () => {
     const term = name.trim();
     if (company && term) void loadPeople({ name: term });
