@@ -4680,6 +4680,34 @@
       "EN": "Use {value1}",
       "PARAMETERS": ["value1"],
       "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000669",
+      "KO": "이름 검색",
+      "EN": "Search by name",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000670",
+      "KO": "조직에서 찾기",
+      "EN": "Browse organization",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000671",
+      "KO": "이 조직 인원 보기",
+      "EN": "View people in this department",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000672",
+      "KO": "뒤로",
+      "EN": "Back",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
     }
   ],
   "defaults": {

@@ -37,9 +37,70 @@ const deleteM = async (body: object) => {
   return result;
 };
 
+type OrganizationQuery = { BASE_MONTH: number; COMPANY_CODE: string };
+
+type Organization = {
+  ORG_CODE: string;
+  ORG_NAME_LC: string;
+  PARENTS_ORG_CODE: string;
+  LEVEL: number;
+};
+
+type OrganizationEmployee = {
+  EMP_ID: string;
+  NAME_LOC: string;
+  COMPANY_CODE?: string;
+  DEPT_CODE: string;
+  DEPT_NAME: string;
+  JOB_LEVEL_NAME?: string;
+  JOB_TITLE_NAME?: string;
+};
+
+const get = async (body: OrganizationQuery): Promise<Organization[]> => {
+  const result = await Fetch.request('POR040105SVC', 'get', {
+    body: JSON.stringify({
+      POR040105F1: { ...body, INCLUDE_CHILD: 'Y' },
+      pageId: 'POR040105V',
+    }),
+  });
+  if (result?.TYPE === -1 || !Array.isArray(result?.POR040105G1)) {
+    throw new Error('Could not load organization');
+  }
+  return result.POR040105G1;
+};
+
+const getDetail = async (
+  body: OrganizationQuery & {
+    ORG_CODE: string;
+    ORG_NAME: string;
+    LEVEL: number;
+  },
+): Promise<OrganizationEmployee[]> => {
+  const result = await Fetch.request('PORX010700SVC', 'getDetail', {
+    logResponse: false,
+    body: JSON.stringify({
+      PORX010700F1: {
+        ...body,
+        S_DEPT_CODE: body.ORG_CODE,
+        EMP_TYPE: 'CURRENT',
+        EMP_COUNT: body.ORG_NAME,
+        INCLUDE_CHILD: 'Y',
+        INCLUDE_LEAVE: 'N',
+        INCLUDE_DISPATCH: 'N',
+      },
+    }),
+  });
+  if (result?.TYPE === -1 || !Array.isArray(result?.PORX010700G1)) {
+    throw new Error('Could not load organization employees');
+  }
+  return result.PORX010700G1;
+};
+
 export {
   // 개인별 결재선 삭제
   deleteM,
+  get,
+  getDetail,
   // (개인별 결재선 추가를 위한) 멤버 리스트 조회
   // getUserList,
   // 개인별 결재선 리스트 조회

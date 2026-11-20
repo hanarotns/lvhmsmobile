@@ -1,24 +1,14 @@
 import { trMsg, useLanguageVersion } from '@/src/i18n';
-import React, {
-  forwardRef,
-  useEffect,
-  useImperativeHandle,
-  useRef,
-  useState,
-} from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 
 import { useEmpStore } from '@/src/stores/empStore';
-import { useLoginStore } from '@/src/stores/loginStore';
-import { useSessionStore } from '@/src/stores/sessionStore';
 
 import {
   Icon,
   LVButton,
   LVConfirmIndicator,
   LVLoadingIndicator,
-  LVModal,
-  LVNoData,
   LVSelectBox,
   LVStyles,
   RefreshControl,
@@ -32,27 +22,33 @@ import { Input } from '@ui-kitten/components';
 import 'dayjs/locale/ko';
 import * as COMAction from '../Common/Action'; // API통신 (공통)
 import * as Action from './Action';
+import ApproverPicker, { type Approver } from './ApproverPicker';
+
+type ApprovalRole = { HQCODE: string; HQNAME: string };
+type ApprovalLineMember = Approver & {
+  rowKey: number;
+  H_COMPANY_CODE: string;
+  AP_DEPT_CODE: string;
+  AP_DEPT_NAME: string;
+  AP_EMP_ID: string;
+  AP_EMP_NAME: string;
+  AP_TYPE: string;
+};
 
 const PAL010201 = () => {
   useLanguageVersion();
   const movingScreen = useNavigation();
-  const loginInfo = useLoginStore((state) => state.loginInfo);
-  const setLoginInfo = useLoginStore((state) => state.setLoginInfo);
-  const sessionInfo = useSessionStore((state) => state.sessionInfo);
-  const setSessionInfo = useSessionStore((state) => state.setSessionInfo);
   const empInfo = useEmpStore((state) => state.empInfo);
-  const setEmpInfo = useEmpStore((state) => state.setEmpInfo);
 
   const [loading, setLoading] = useState(true);
   const [confirming, setConfirming] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
 
-  const [approvalLine, setApprovalLine] = useState({});
-  const [approvalLineDt, setApprovalLineDt] = useState([]);
-  const [apprRoleList, setApprRoleList] = useState([]);
+  const [approvalLine, setApprovalLine] = useState({ AP_NAME: '' });
+  const [approvalLineDt, setApprovalLineDt] = useState<ApprovalLineMember[]>([]);
+  const [apprRoleList, setApprRoleList] = useState<ApprovalRole[]>([]);
   const [isVisibleApprovalModal, setIsVisibleApprovalModal] = useState(false);
-
-  const approvalLineRef = useRef<any>(null);
+  const nextRowKey = useRef(0);
 
   useEffect(() => {
     mount();
@@ -64,8 +60,8 @@ const PAL010201 = () => {
     const resOfApprRole = await COMAction.getCode('code', 'PC0001', {
       GCODE: 'AP_TYPE',
     });
-    const res = resOfApprRole?.filter((e) => ['AP', 'RE'].includes(e.HQCODE));
-    setApprRoleList(res);
+    const res = resOfApprRole?.filter((e: ApprovalRole) => ['AP', 'RE'].includes(e.HQCODE));
+    setApprRoleList(res ?? []);
     setLoading(false);
   };
 
@@ -89,8 +85,8 @@ const PAL010201 = () => {
     if (!isCheck) {
       return;
     }
-    const approvalLineDtAdd = approvalLineDt?.map((e, i) => ({
-      ...e,
+    const approvalLineDtAdd = approvalLineDt.map(({ rowKey, ...member }, i) => ({
+      ...member,
       LINE_NO: i + 1,
     }));
     setLoading(true);
@@ -128,85 +124,23 @@ const PAL010201 = () => {
     }, 1000);
   };
 
-  const ContentsOfApproval = forwardRef((props: any, ref) => {
-    const [name, setName] = useState('');
-    const [userList, setUserList] = useState([]);
-    const [selectedAppr, setSelectedAppr] = useState({});
-    useImperativeHandle(ref, () => ({
-      getSelectedValues: () => ({
-        selectedAppr,
-      }),
-    }));
-
-    const handleSearch = async () => {
-      const res = await COMAction.getPopup('PP0004', {
-        EMP_NAME: name,
-        COMPANY_CODE: empInfo?.COMPANY_CODE,
-        USER_LANG: sessionInfo?.USER_LANG,
-      });
-      setUserList(res);
-    };
-
-    return (
-      <View>
-        <View style={[LVStyles.row]}>
-          <Input
-            placeholder={trMsg('MOBILE_000396', '이름으로 검색하세요.')}
-            placeholderTextColor='#939DAA'
-            value={name}
-            onChangeText={(value) => {
-              setName(value);
-            }}
-            style={{ backgroundColor: '#FFF', flex: 1 }}
-            textStyle={{ color: '#373747', fontSize: 14 }}
-          />
-          <TouchableOpacity
-            onPress={handleSearch}
-            style={styles.searchIconButton}
-          >
-            <Icon name='file-search-outline' color='#27A7FF' />
-          </TouchableOpacity>
-        </View>
-        <View style={styles.approvalView}>
-          {!Util.isEmpty(userList) &&
-            userList?.map((e, i) => (
-              <TouchableOpacity
-                onPress={() => {
-                  setSelectedAppr({
-                    ...e,
-                    index: i,
-                    COMPANY_CODE: empInfo?.COMPANY_CODE,
-                    H_COMPANY_CODE: empInfo?.COMPANY_CODE,
-                    AP_DEPT_CODE: e?.DEPT_CODE,
-                    AP_DEPT_NAME: e?.DEPT_NAME,
-                    AP_EMP_ID: e?.EMP_ID,
-                    AP_EMP_NAME: e?.EMP_NAME,
-                    AP_TYPE: e?.AP_TYPE || 'AP',
-                  });
-                }}
-                style={{ marginBottom: 8 }}
-              >
-                <View
-                  style={{
-                    ...styles.userListView,
-                    backgroundColor:
-                      selectedAppr?.index === i ? '#27A7FF17' : 'transparent',
-                    borderColor:
-                      selectedAppr?.index === i ? '#27A7FF' : 'lightgray',
-                  }}
-                >
-                  <Text style={{ fontSize: 16 }}>{`${e?.DEPT_NAME}`}</Text>
-                  <Text
-                    style={styles.empText}
-                  >{`${e?.EMP_NAME} ${e?.POSITION_NAME}`}</Text>
-                </View>
-              </TouchableOpacity>
-            ))}
-          {Util.isEmpty(userList) && <LVNoData />}
-        </View>
-      </View>
-    );
-  });
+  const handleSelectApprover = (person: Approver) => {
+    const rowKey = nextRowKey.current++;
+    setApprovalLineDt((prev) => [
+      ...prev,
+      {
+        ...person,
+        rowKey,
+        H_COMPANY_CODE: empInfo?.COMPANY_CODE,
+        AP_DEPT_CODE: person.DEPT_CODE,
+        AP_DEPT_NAME: person.DEPT_NAME,
+        AP_EMP_ID: person.EMP_ID,
+        AP_EMP_NAME: person.EMP_NAME,
+        AP_TYPE: person.AP_TYPE || 'AP',
+      },
+    ]);
+    setIsVisibleApprovalModal(false);
+  };
 
   return (
     <SafeAreaView edges={['bottom']} style={LVStyles.safeAreaView}>
@@ -238,6 +172,8 @@ const PAL010201 = () => {
             <View style={[LVStyles.row, { paddingRight: 16 }]}>
               <Text style={styles.approvalLineLabel}>{trMsg('MOBILE_000198', '결재자 지정')}</Text>
               <TouchableOpacity
+                accessibilityRole='button'
+                accessibilityLabel={trMsg('MOBILE_000198', '결재자 지정')}
                 onPress={() => {
                   setIsVisibleApprovalModal(true);
                 }}
@@ -248,9 +184,10 @@ const PAL010201 = () => {
             <View style={{ padding: 8, flex: 1 }}>
               {approvalLineDt.map((e, i) => (
                 <PersonalForm
+                  key={e.rowKey}
                   elem={{ ...e, index: i + 1 }}
                   apprRoleList={apprRoleList}
-                  onSelect={(value) => handleChangeApprovalType(i, value)}
+                  onSelect={(value: string) => handleChangeApprovalType(i, value)}
                   onDelete={() => handleDeleteApprovalLine(i)}
                 />
               ))}
@@ -266,28 +203,9 @@ const PAL010201 = () => {
         </View>
       </View>
       {isVisibleApprovalModal && (
-        <LVModal
-          title={trMsg('MOBILE_000199', '결재자를 선택하세요')}
-          buttonText={trMsg('MOBILE_000552', '선택')}
-          contents={<ContentsOfApproval ref={approvalLineRef} />}
-          onVisible={setIsVisibleApprovalModal}
-          onOk={() => {
-            // 1. 자식에서 선택값 가져오기
-            const { selectedAppr } =
-              approvalLineRef.current.getSelectedValues();
-            if (selectedAppr?.EMP_ID === empInfo?.EMP_ID) {
-              Util.toastMsg(trMsg('MOBILE_000232', '나를 결재자로 추가할 수 없습니다.'), 'info');
-              return;
-            }
-            if (Util.isEmpty(selectedAppr)) {
-              Util.toastMsg(trMsg('MOBILE_000321', '선택된 결재자가 없습니다.'), 'info');
-              return;
-            }
-            // 2. approvalLineDt에 추가
-            setApprovalLineDt((prev) => [...prev, selectedAppr]);
-            // 3. 모달 닫기
-            setIsVisibleApprovalModal(false);
-          }}
+        <ApproverPicker
+          onCancel={() => setIsVisibleApprovalModal(false)}
+          onSelect={handleSelectApprover}
         />
       )}
       {loading && <LVLoadingIndicator />}
@@ -314,7 +232,7 @@ const PersonalForm = (props: any) => {
       <View style={styles.personalFormSubView}>
         <View style={{ flex: 1, width: '100%', justifyContent: 'center' }}>
           <LVSelectBox
-            value={'AP'} //@@ 확인 필요
+            value={elem.AP_TYPE}
             onChange={(value: string) => {
               onSelect(value);
             }}
@@ -332,34 +250,6 @@ const PersonalForm = (props: any) => {
 };
 
 const styles = StyleSheet.create({
-  searchIconButton: {
-    marginLeft: 8,
-    padding: 4,
-    aspectRatio: 1,
-    borderWidth: 2,
-    borderColor: '#27A7FF',
-    borderRadius: 4,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  approvalView: {
-    display: 'flex',
-    marginTop: 10,
-  },
-  userListView: {
-    display: 'flex',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginHorizontal: 8,
-    paddingVertical: 8,
-    paddingHorizontal: 16,
-    borderRadius: 8,
-    borderWidth: 1,
-  },
-  empText: {
-    fontSize: 16,
-    fontWeight: '600',
-  },
   approvalLineLabel: {
     color: '#6A727B',
     fontWeight: '600',

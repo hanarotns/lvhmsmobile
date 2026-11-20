@@ -4365,6 +4365,30 @@
       "MSG_ID": "MOBILE_000668",
       "existing": false,
       "candidates": []
+    },
+    {
+      "source": "이름 검색",
+      "MSG_ID": "MOBILE_000669",
+      "existing": false,
+      "candidates": []
+    },
+    {
+      "source": "조직에서 찾기",
+      "MSG_ID": "MOBILE_000670",
+      "existing": false,
+      "candidates": []
+    },
+    {
+      "source": "이 조직 인원 보기",
+      "MSG_ID": "MOBILE_000671",
+      "existing": false,
+      "candidates": []
+    },
+    {
+      "source": "뒤로",
+      "MSG_ID": "MOBILE_000672",
+      "existing": false,
+      "candidates": []
     }
   ],
   "migration": {
