@@ -133,7 +133,7 @@ const ApproverPicker = ({
   const fetchDepartmentPeople = async (
     department: Department,
   ): Promise<Approver[]> => {
-    const rows = await Action.getDetail({
+    const rows = await Action.getEmpList({
       BASE_MONTH: baseMonth,
       COMPANY_CODE: company,
       ORG_CODE: department.code,

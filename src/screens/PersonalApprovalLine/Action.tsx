@@ -69,14 +69,14 @@ const get = async (body: OrganizationQuery): Promise<Organization[]> => {
   return result.POR040105G1;
 };
 
-const getDetail = async (
+const getEmpList = async (
   body: OrganizationQuery & {
     ORG_CODE: string;
     ORG_NAME: string;
     LEVEL: number;
   },
 ): Promise<OrganizationEmployee[]> => {
-  const result = await Fetch.request('PORX010700SVC', 'getDetail', {
+  const result = await Fetch.request('PORX010700SVC', 'getEmpList', {
     logResponse: false,
     body: JSON.stringify({
       PORX010700F1: {
@@ -100,7 +100,7 @@ export {
   // 개인별 결재선 삭제
   deleteM,
   get,
-  getDetail,
+  getEmpList,
   // (개인별 결재선 추가를 위한) 멤버 리스트 조회
   // getUserList,
   // 개인별 결재선 리스트 조회
