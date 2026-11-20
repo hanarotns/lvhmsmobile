@@ -4708,6 +4708,13 @@
       "EN": "Back",
       "PARAMETERS": [],
       "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000673",
+      "KO": "신청일",
+      "EN": "Request date",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
     }
   ],
   "defaults": {

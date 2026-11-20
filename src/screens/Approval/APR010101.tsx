@@ -367,19 +367,11 @@ const DocuPreviewContent = (props: any) => {
             ...LVStyles.row,
             flex: 0.7,
             gap: 8,
+            alignItems: 'flex-end',
           }}
         >
           <Text style={styles.mainText}>
             {`${Util.convertDateTime(elem?.RQ_DATE)} (${dayjs(elem?.RQ_DATE).locale(dateLocale).format('ddd')})`}
-          </Text>
-          <Text style={styles.flagText}>
-            {elem?.VA_TYPE &&
-              (['OD', 'OM', 'OA', 'VO', 'VOM', 'VOD'].includes(elem?.VA_TYPE)
-                ? trMsg('MOBILE_000548', '공가')
-                : trMsg('MOBILE_000646', '연차'))}
-          </Text>
-          <Text numberOfLines={1} ellipsizeMode='tail' style={styles.labelText}>
-            {elem?.REASON}
           </Text>
         </View>
         <View style={{ ...LVStyles.row, flex: 0.3, gap: 8 }}>
@@ -416,6 +408,14 @@ const styles = StyleSheet.create({
   mainText: {
     fontWeight: '700',
     fontSize: 16,
+  },
+  requestDate: {
+    gap: 2,
+  },
+  requestDateLabel: {
+    fontSize: 12,
+    fontWeight: '500',
+    color: '#939DAA',
   },
   profileImg: {
     width: 32,

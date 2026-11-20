@@ -4389,6 +4389,12 @@
       "MSG_ID": "MOBILE_000672",
       "existing": false,
       "candidates": []
+    },
+    {
+      "source": "신청일",
+      "MSG_ID": "MOBILE_000673",
+      "existing": false,
+      "candidates": []
     }
   ],
   "migration": {
