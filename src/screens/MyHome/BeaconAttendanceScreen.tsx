@@ -97,14 +97,18 @@ const TONE_ICON: Record<Tone, string> = {
 
 const ACCESS_RESULT_CONFIG = {
   success: {
-    get label() { return trMsg('MOBILE_000144', '최근 출입'); },
+    get label() {
+      return trMsg('MOBILE_000144', '최근 출입');
+    },
     icon: 'check',
     color: '#16B364',
     backgroundColor: '#ECFDF3',
   },
 
   fail: {
-    get label() { return trMsg('MOBILE_000349', '실패'); },
+    get label() {
+      return trMsg('MOBILE_000349', '실패');
+    },
     icon: 'close',
     color: '#F04438',
     backgroundColor: '#FEF3F2',
@@ -181,7 +185,12 @@ const BeaconAttendanceScreen = ({
         console.log('@@ result', result);
         const list = Array.isArray(result) ? result : result?.data;
         if (!Array.isArray(list))
-          throw new Error(trMsg('MOBILE_000530', '비콘 UUID 조회 응답 형식이 올바르지 않습니다.'));
+          throw new Error(
+            trMsg(
+              'MOBILE_000530',
+              '비콘 UUID 조회 응답 형식이 올바르지 않습니다.',
+            ),
+          );
         const uuids = [
           ...new Set(
             list.map((item: any) =>
@@ -200,7 +209,10 @@ const BeaconAttendanceScreen = ({
       } catch (e) {
         console.error('[BEACON] UUID 목록 조회 실패:', e);
         if (!cancelled)
-          Util.toastMsg(trMsg('MOBILE_000300', '비콘 목록을 불러오지 못했습니다.'), 'error');
+          Util.toastMsg(
+            trMsg('MOBILE_000300', '비콘 목록을 불러오지 못했습니다.'),
+            'error',
+          );
       } finally {
         if (!cancelled) setBeaconListLoaded(true);
       }
@@ -254,7 +266,10 @@ const BeaconAttendanceScreen = ({
       !Util.isEmpty(result) &&
       currentRecord?.WA_LOG_DATETIME === result?.WA_LOG_DATETIME
     ) {
-      Util.toastMsg(trMsg('MOBILE_000461', '출입 가능한 비콘이 확인되지 않았습니다.'), 'error');
+      Util.toastMsg(
+        trMsg('MOBILE_000461', '출입 가능한 비콘이 확인되지 않았습니다.'),
+        'error',
+      );
       return;
     }
 
@@ -423,7 +438,9 @@ const BeaconAttendanceScreen = ({
 
       <View style={styles.card}>
         <View style={styles.cardTitle}>
-          <Text style={styles.cardTitleText}>{trMsg('MOBILE_000133', '전자 출입증')}</Text>
+          <Text style={styles.cardTitleText}>
+            {trMsg('MOBILE_000133', '전자 출입증')}
+          </Text>
         </View>
 
         {/* Beacon Radar */}
