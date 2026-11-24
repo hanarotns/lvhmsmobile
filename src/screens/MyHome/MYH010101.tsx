@@ -892,7 +892,7 @@ const MYH010101 = ({ navigation }) => {
     return (
       <View>
         <View style={LVStyles.row}>
-          <View>
+          <View style={styles.greetingContent}>
             <AttendancePermissionStatus isFocused={isFocused} />
             {/* profileType === 'sec' 일용직 보안 출입을 의미 */}
             {profileType === 'sec' ? (
@@ -1453,10 +1453,16 @@ const styles = StyleSheet.create({
     paddingVertical: 24,
     paddingHorizontal: 32,
   },
+  greetingContent: {
+    flex: 1,
+    minWidth: 0,
+    marginRight: 16,
+  },
   profileImg: {
     width: 100,
     height: 100,
     borderRadius: 50,
+    flexShrink: 0,
   },
   vendorName: {
     fontWeight: '700',
