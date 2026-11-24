@@ -1,4 +1,4 @@
-import { trMsg, useLanguageVersion, getLanguage } from '@/src/i18n';
+import { getLanguage, trMsg, useLanguageVersion } from '@/src/i18n';
 import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -57,7 +57,9 @@ const LEA020301 = ({ navigation }) => {
   const [isVisibleModal, setIsVisibleModal] = useState(false);
 
   const detailTitle = route?.params?.RQ_TYPE_NAME
-    ? trMsg('MOBILE_000027', '{value1} 상세', { value1: route?.params?.RQ_TYPE_NAME })
+    ? trMsg('MOBILE_000027', '{value1} 상세', {
+        value1: route?.params?.RQ_TYPE_NAME,
+      })
     : '';
 
   useLayoutEffect(() => {
@@ -368,7 +370,9 @@ const LEA020301 = ({ navigation }) => {
                     {Util.isEmpty(dt?.CGRQ_JOB_NO) && (
                       <View style={styles.totalCntView}>
                         <Text style={styles.totalCntText}>
-                          {trMsg('MOBILE_000021', '총 {value1} 일', { value1: dt?.PERIOD || '0' })}
+                          {trMsg('MOBILE_000021', '총 {value1} 일', {
+                            value1: dt?.PERIOD || '0',
+                          })}
                         </Text>
                       </View>
                     )}
@@ -395,7 +399,9 @@ const LEA020301 = ({ navigation }) => {
                       ))}
                       <View style={styles.totalCntView}>
                         <Text style={styles.totalCntText}>
-                          {trMsg('MOBILE_000021', '총 {value1} 일', { value1: dt?.PERIOD || '0' })}
+                          {trMsg('MOBILE_000021', '총 {value1} 일', {
+                            value1: dt?.PERIOD || '0',
+                          })}
                         </Text>
                       </View>
                     </View>
@@ -539,86 +545,152 @@ const ContentsOfRefusal = (props: any) => {
 
 const customVaType = {
   VY: {
-    get HQNAME_01() { return trMsg('MOBILE_000646', '연차'); },
-    get HQNAME_02() { return trMsg('MOBILE_000503', '종일'); },
-    get HQNAME_03() { return trMsg('MOBILE_000646', '연차'); },
+    get HQNAME_01() {
+      return trMsg('MOBILE_000646', '연차');
+    },
+    get HQNAME_02() {
+      return trMsg('MOBILE_000503', '종일');
+    },
+    get HQNAME_03() {
+      return trMsg('MOBILE_000646', '연차');
+    },
     DAY_01: 1,
     DAY_02: 1,
   },
   VM: {
-    get HQNAME_01() { return trMsg('MOBILE_000648', '반차'); },
-    get HQNAME_02() { return trMsg('MOBILE_000501', '오전'); },
-    get HQNAME_03() { return trMsg('MOBILE_000506', '오전반차'); },
+    get HQNAME_01() {
+      return trMsg('MOBILE_000648', '반차');
+    },
+    get HQNAME_02() {
+      return trMsg('MOBILE_000501', '오전');
+    },
+    get HQNAME_03() {
+      return trMsg('MOBILE_000506', '오전반차');
+    },
     DAY_01: 0.5,
     DAY_02: 0.5,
   },
   VA: {
-    get HQNAME_01() { return trMsg('MOBILE_000648', '반차'); },
-    get HQNAME_02() { return trMsg('MOBILE_000502', '오후'); },
-    get HQNAME_03() { return trMsg('MOBILE_000507', '오후반차'); },
+    get HQNAME_01() {
+      return trMsg('MOBILE_000648', '반차');
+    },
+    get HQNAME_02() {
+      return trMsg('MOBILE_000502', '오후');
+    },
+    get HQNAME_03() {
+      return trMsg('MOBILE_000507', '오후반차');
+    },
     DAY_01: 0.5,
     DAY_02: 0.5,
   },
   VH: {
     HQNAME_01: '',
-    get HQNAME_02() { return trMsg('MOBILE_000505', '보건'); },
-    get HQNAME_03() { return trMsg('MOBILE_000505', '보건'); },
+    get HQNAME_02() {
+      return trMsg('MOBILE_000505', '보건');
+    },
+    get HQNAME_03() {
+      return trMsg('MOBILE_000505', '보건');
+    },
     DAY_01: 1,
     DAY_02: 0,
   },
   VE: {
     HQNAME_01: '',
-    get HQNAME_02() { return trMsg('MOBILE_000647', '조퇴'); },
-    get HQNAME_03() { return trMsg('MOBILE_000647', '조퇴'); },
+    get HQNAME_02() {
+      return trMsg('MOBILE_000647', '조퇴');
+    },
+    get HQNAME_03() {
+      return trMsg('MOBILE_000647', '조퇴');
+    },
     DAY_01: 0,
     DAY_02: 0,
   },
   AA: {
     HQNAME_01: '',
-    get HQNAME_02() { return trMsg('MOBILE_000647', '조퇴'); },
-    get HQNAME_03() { return trMsg('MOBILE_000647', '조퇴'); },
+    get HQNAME_02() {
+      return trMsg('MOBILE_000647', '조퇴');
+    },
+    get HQNAME_03() {
+      return trMsg('MOBILE_000647', '조퇴');
+    },
     DAY_01: 0,
     DAY_02: 0,
   },
   VO: {
-    get HQNAME_01() { return trMsg('MOBILE_000504', '대휴'); },
-    get HQNAME_02() { return trMsg('MOBILE_000503', '종일'); },
-    get HQNAME_03() { return trMsg('MOBILE_000508', '대체휴가'); },
+    get HQNAME_01() {
+      return trMsg('MOBILE_000504', '대휴');
+    },
+    get HQNAME_02() {
+      return trMsg('MOBILE_000503', '종일');
+    },
+    get HQNAME_03() {
+      return trMsg('MOBILE_000508', '대체휴가');
+    },
     DAY_01: 1,
     DAY_02: 0,
   },
   VOM: {
-    get HQNAME_01() { return trMsg('MOBILE_000504', '대휴'); },
-    get HQNAME_02() { return trMsg('MOBILE_000501', '오전'); },
-    get HQNAME_03() { return trMsg('MOBILE_000510', '오전대체휴가'); },
+    get HQNAME_01() {
+      return trMsg('MOBILE_000504', '대휴');
+    },
+    get HQNAME_02() {
+      return trMsg('MOBILE_000501', '오전');
+    },
+    get HQNAME_03() {
+      return trMsg('MOBILE_000510', '오전대체휴가');
+    },
     DAY_01: 0.5,
     DAY_02: 0,
   },
   VOD: {
-    get HQNAME_01() { return trMsg('MOBILE_000504', '대휴'); },
-    get HQNAME_02() { return trMsg('MOBILE_000502', '오후'); },
-    get HQNAME_03() { return trMsg('MOBILE_000512', '오후대체휴가'); },
+    get HQNAME_01() {
+      return trMsg('MOBILE_000504', '대휴');
+    },
+    get HQNAME_02() {
+      return trMsg('MOBILE_000502', '오후');
+    },
+    get HQNAME_03() {
+      return trMsg('MOBILE_000512', '오후대체휴가');
+    },
     DAY_01: 0.5,
     DAY_02: 0,
   },
   OD: {
-    get HQNAME_01() { return trMsg('MOBILE_000548', '공가'); },
-    get HQNAME_02() { return trMsg('MOBILE_000503', '종일'); },
-    get HQNAME_03() { return trMsg('MOBILE_000548', '공가'); },
+    get HQNAME_01() {
+      return trMsg('MOBILE_000548', '공가');
+    },
+    get HQNAME_02() {
+      return trMsg('MOBILE_000503', '종일');
+    },
+    get HQNAME_03() {
+      return trMsg('MOBILE_000548', '공가');
+    },
     DAY_01: 1,
     DAY_02: 0,
   },
   OM: {
-    get HQNAME_01() { return trMsg('MOBILE_000548', '공가'); },
-    get HQNAME_02() { return trMsg('MOBILE_000501', '오전'); },
-    get HQNAME_03() { return trMsg('MOBILE_000509', '오전공가'); },
+    get HQNAME_01() {
+      return trMsg('MOBILE_000548', '공가');
+    },
+    get HQNAME_02() {
+      return trMsg('MOBILE_000501', '오전');
+    },
+    get HQNAME_03() {
+      return trMsg('MOBILE_000509', '오전공가');
+    },
     DAY_01: 0.5,
     DAY_02: 0,
   },
   OA: {
-    get HQNAME_01() { return trMsg('MOBILE_000548', '공가'); },
-    get HQNAME_02() { return trMsg('MOBILE_000502', '오후'); },
-    get HQNAME_03() { return trMsg('MOBILE_000511', '오후공가'); },
+    get HQNAME_01() {
+      return trMsg('MOBILE_000548', '공가');
+    },
+    get HQNAME_02() {
+      return trMsg('MOBILE_000502', '오후');
+    },
+    get HQNAME_03() {
+      return trMsg('MOBILE_000511', '오후공가');
+    },
     DAY_01: 0.5,
     DAY_02: 0,
   },

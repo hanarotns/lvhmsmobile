@@ -1,4 +1,4 @@
-import { trMsg, useLanguageVersion, getLanguage } from '@/src/i18n';
+import { getLanguage, trMsg, useLanguageVersion } from '@/src/i18n';
 import React, { useEffect, useRef, useState } from 'react';
 import { Alert, StyleSheet, TouchableOpacity, View } from 'react-native';
 
@@ -147,7 +147,10 @@ const LEA020101 = () => {
     } else {
       Alert.alert(
         trMsg('MOBILE_000030', '기초데이터 미설정'),
-        trMsg('MOBILE_000113', '연차부여일이 미설정되었습니다.\n인사팀에 문의하세요.'),
+        trMsg(
+          'MOBILE_000113',
+          '연차부여일이 미설정되었습니다.\n인사팀에 문의하세요.',
+        ),
         [{ text: trMsg('MOBILE_000549', '확인') }],
       );
     }
@@ -187,7 +190,8 @@ const LEA020101 = () => {
       >
         <View style={LVStyles.header}>
           <Text style={LVStyles.headerText}>
-            {empInfo?.EMP_NAME_LC}{trMsg('MOBILE_000240', '님 연차예정 현황입니다.')}
+            {empInfo?.EMP_NAME_LC}
+            {trMsg('MOBILE_000240', '님 연차예정 현황입니다.')}
           </Text>
           <LVMovingDateOfArrow
             selectedDate={selectedDate}
@@ -315,13 +319,18 @@ const DocuPreviewContent = (props: any) => {
           <View style={{ width: 8 }} />
           <Text numberOfLines={1} style={styles.mainText}>
             {Util.convertDateTime(elem?.VA_START)} (
-            {dayjs(elem?.VA_START).locale(dateLocale).format('ddd')}) {trMsg('MOBILE_000369', '연차예정 ')}
+            {dayjs(elem?.VA_START).locale(dateLocale).format('ddd')}){' '}
+            {trMsg('MOBILE_000369', '연차예정 ')}
           </Text>
           <View style={{ ...LVStyles.row, gap: 8 }}>
             <Text style={styles.labelText}></Text>
           </View>
           <Text numberOfLines={1} style={styles.mainText}>
-            {elem?.CNT > 1 ? trMsg('MOBILE_000380', '외 {value1} 건', { value1: elem?.CNT - 1 }) : ``}
+            {elem?.CNT > 1
+              ? trMsg('MOBILE_000380', '외 {value1} 건', {
+                  value1: elem?.CNT - 1,
+                })
+              : ``}
           </Text>
         </View>
         <Text
