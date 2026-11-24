@@ -529,6 +529,18 @@ const ContentsOfInfo = forwardRef((props: any, ref) => {
               );
               return;
             }
+            const isWeekendAndHoliday = !!calDispList[day.dateString];
+            if (isWeekendAndHoliday) {
+              Alert.alert(
+                trMsg('MOBILE_000547', '알림'),
+                trMsg(
+                  'MOBILE_000674',
+                  '공휴일과 주말을 제외한 평일만 선택할 수 있습니다.',
+                ),
+                [{ text: trMsg('MOBILE_000549', '확인') }],
+              );
+              return;
+            }
             if (
               route?.params?.APPLY_S_DATE > YYYYMMDD ||
               route?.params?.APPLY_E_DATE < YYYYMMDD

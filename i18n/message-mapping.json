@@ -4395,6 +4395,12 @@
       "MSG_ID": "MOBILE_000673",
       "existing": false,
       "candidates": []
+    },
+    {
+      "source": "공휴일과 주말을 제외한 평일만 선택할 수 있습니다.",
+      "MSG_ID": "MOBILE_000674",
+      "existing": false,
+      "candidates": []
     }
   ],
   "migration": {

@@ -4715,6 +4715,13 @@
       "EN": "Request date",
       "PARAMETERS": [],
       "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000674",
+      "KO": "공휴일과 주말을 제외한 평일만 선택할 수 있습니다.",
+      "EN": "Only weekdays excluding public holidays can be selected.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
     }
   ],
   "defaults": {
