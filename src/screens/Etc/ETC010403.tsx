@@ -123,7 +123,11 @@ const ETC010403 = () => {
     if (dt?.PE_TYPE === 'PE') {
       Alert.alert(
         trMsg('MOBILE_000547', '알림'),
-        trMsg('MOBILE_000425', `재직증명서는 1회만 다운로드 가능하며,\n다운로드 후 재다운로드가 불가합니다`), [{ text: trMsg('MOBILE_000549', '확인') }],
+        trMsg(
+          'MOBILE_000425',
+          `재직증명서는 1회만 다운로드 가능하며,\n다운로드 후 재다운로드가 불가합니다`,
+        ),
+        [{ text: trMsg('MOBILE_000549', '확인') }],
       );
     }
   };
@@ -384,7 +388,9 @@ const ETC010403 = () => {
                 title={trMsg('MOBILE_000078', '개인정보 표시 여부')}
                 children={
                   <Text style={{ fontWeight: '700' }}>
-                    {dt?.INFO_OPEN_YN === 'Y' ? trMsg('MOBILE_000148', '표시') : trMsg('MOBILE_000091', '미표시')}
+                    {dt?.INFO_OPEN_YN === 'Y'
+                      ? trMsg('MOBILE_000148', '표시')
+                      : trMsg('MOBILE_000091', '미표시')}
                   </Text>
                 }
               />
@@ -415,7 +421,10 @@ const ETC010403 = () => {
                     onPress={() => {
                       Alert.alert(
                         trMsg('MOBILE_000138', '주의'),
-                        trMsg('MOBILE_000319', `서버 환경에 따라 시간이 소요될 수 있습니다.\n지금 진행하시겠습니까?`),
+                        trMsg(
+                          'MOBILE_000319',
+                          `서버 환경에 따라 시간이 소요될 수 있습니다.\n지금 진행하시겠습니까?`,
+                        ),
                         [
                           {
                             text: trMsg('MOBILE_000005', '아니오'),
@@ -447,11 +456,19 @@ const ETC010403 = () => {
                             : fileList?.[0]?.FILE_NAME}
                         </Text>
                         {!!(fileList.length > 1) && (
-                          <Text> {trMsg('MOBILE_000116', '외')} {fileList?.length - 1}{trMsg('MOBILE_000565', '건')}</Text>
+                          <Text>
+                            {' '}
+                            {trMsg('MOBILE_000116', '외')}{' '}
+                            {fileList?.length - 1}
+                            {trMsg('MOBILE_000565', '건')}
+                          </Text>
                         )}
                       </View>
                       {dt?.PRINT_COUNT !== 0 ? (
-                        <LVChip category='simple' title={trMsg('MOBILE_000460', '출력완료')} />
+                        <LVChip
+                          category='simple'
+                          title={trMsg('MOBILE_000460', '출력완료')}
+                        />
                       ) : (
                         <TouchableOpacity
                           onPress={() => handlePreView()}
