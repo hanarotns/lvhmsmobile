@@ -1,5 +1,5 @@
 import { trMsg, useLanguageVersion } from '@/src/i18n';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { Alert, StyleSheet, TouchableOpacity, View } from 'react-native';
 
 import { useEmpStore } from '@/src/stores/empStore';
@@ -35,7 +35,7 @@ type RootStackParamList = {
 };
 type DetailScreenRouteProp = RouteProp<RootStackParamList, 'DetailScreen'>;
 
-const ETC010403 = () => {
+const ETC010403 = ({ navigation }) => {
   useLanguageVersion();
   const movingScreen = useNavigation();
   const route = useRoute<DetailScreenRouteProp>();
@@ -62,6 +62,20 @@ const ETC010403 = () => {
 
   const isMyRequest = !!dt?.EMP_ID && dt.EMP_ID === empInfo?.EMP_ID;
   const isApprovalCompleted = !!dt?.AP_STATUS && dt?.AP_STATUS === 'A';
+
+  const detailTitle = route?.params?.RQ_TYPE_NAME
+    ? trMsg('MOBILE_000027', '{value1} 상세', {
+        value1: route?.params?.RQ_TYPE_NAME,
+      })
+    : '';
+
+  useLayoutEffect(() => {
+    if (detailTitle) {
+      navigation.setOptions({
+        title: detailTitle,
+      });
+    }
+  }, [navigation, detailTitle]);
 
   useEffect(() => {
     mount();
