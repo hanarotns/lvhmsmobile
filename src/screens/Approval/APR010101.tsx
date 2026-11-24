@@ -370,9 +370,9 @@ const DocuPreviewContent = (props: any) => {
             alignItems: 'flex-end',
           }}
         >
-          <Text style={styles.mainText}>
-            {`${Util.convertDateTime(elem?.RQ_DATE)} (${dayjs(elem?.RQ_DATE).locale(dateLocale).format('ddd')})`}
-          </Text>
+          <Text
+            style={styles.logText}
+          >{`${Util.convertDateTime(elem?.RQ_DATE)} (${elem?.COMPANY_CODE})`}</Text>
         </View>
         <View style={{ ...LVStyles.row, flex: 0.3, gap: 8 }}>
           <LVProfileImage
@@ -407,6 +407,11 @@ const styles = StyleSheet.create({
   },
   mainText: {
     fontWeight: '700',
+    fontSize: 16,
+  },
+  logText: {
+    fontWeight: '600',
+    color: '#939DAA',
     fontSize: 16,
   },
   requestDate: {
