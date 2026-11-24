@@ -30,6 +30,7 @@ import { Input } from '@ui-kitten/components';
 import dayjs from 'dayjs';
 import 'dayjs/locale/ko';
 import * as COMAction from '../Common/Action'; // API통신 (공통)
+import { getApproverActions } from '../Common/approval';
 import * as Action from './Action';
 type RootStackParamList = {
   DetailScreen: undefined;
@@ -309,6 +310,11 @@ const LEA010301 = ({ navigation }) => {
     }, 1000);
   };
 
+  const { isNextApprover, canRecallForApprover } = getApproverActions(
+    dt?.APPR_LINE_DISP,
+    empInfo?.EMP_ID,
+  );
+
   return (
     <SafeAreaView edges={['bottom']} style={LVStyles.safeAreaView}>
       <View style={{ flex: 1 }}>
@@ -570,10 +576,11 @@ const LEA010301 = ({ navigation }) => {
         )}
         {dt?.EMP_ID &&
           dt?.AP_STATUS !== 'A' &&
-          dt?.EMP_ID !== empInfo?.EMP_ID && (
+          dt?.EMP_ID !== empInfo?.EMP_ID &&
+          (isNextApprover || canRecallForApprover) && (
             // 결재자 사용
             <View style={LVStyles.bottomButtonView}>
-              {dt?.LAST_ID === empInfo?.EMP_ID && (
+              {canRecallForApprover && (
                 <LVButton
                   title={trMsg('MOBILE_000555', '회수')}
                   onPress={handleRecallForApprover}
@@ -581,21 +588,21 @@ const LEA010301 = ({ navigation }) => {
                   textStyle={LVStyles.whiteBgButtonText}
                 />
               )}
-              {dt?.NEXT_ID === empInfo?.EMP_ID && (
-                <LVButton
-                  title={trMsg('MOBILE_000551', '반려')}
-                  onPress={() => {
-                    setIsVisibleModal(true);
-                  }}
-                  buttonStyle={LVStyles.grayBgButton}
-                />
-              )}
-              {dt?.NEXT_ID === empInfo?.EMP_ID && (
-                <LVButton
-                  title={trMsg('MOBILE_000561', '결재')}
-                  onPress={handleApproveForApprover}
-                  buttonStyle={LVStyles.defaultButton}
-                />
+              {isNextApprover && (
+                <>
+                  <LVButton
+                    title={trMsg('MOBILE_000551', '반려')}
+                    onPress={() => {
+                      setIsVisibleModal(true);
+                    }}
+                    buttonStyle={LVStyles.grayBgButton}
+                  />
+                  <LVButton
+                    title={trMsg('MOBILE_000561', '결재')}
+                    onPress={handleApproveForApprover}
+                    buttonStyle={LVStyles.defaultButton}
+                  />
+                </>
               )}
             </View>
           )}

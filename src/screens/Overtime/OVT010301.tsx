@@ -26,6 +26,7 @@ import { Util } from '@/src/lib';
 import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import { Input } from '@ui-kitten/components';
 import * as COMAction from '../Common/Action'; // API통신 (공통)
+import { getApproverActions } from '../Common/approval';
 import * as Action from './Action';
 
 type RootStackParamList = {
@@ -369,6 +370,11 @@ const OVT010301 = ({ navigation }) => {
     }, 1000);
   };
 
+  const { isNextApprover, canRecallForApprover } = getApproverActions(
+    dt?.APPR_LINE_DISP,
+    empInfo?.EMP_ID,
+  );
+
   return (
     <SafeAreaView edges={['bottom']} style={LVStyles.safeAreaView}>
       <View style={{ flex: 1 }}>
@@ -600,10 +606,11 @@ const OVT010301 = ({ navigation }) => {
           (dt?.CONFIRM_JOB_NO
             ? dt?.CONFIRM_P_STATUS !== 'A'
             : dt?.AP_STATUS !== 'A') &&
-          dt?.EMP_ID !== empInfo?.EMP_ID && (
+          dt?.EMP_ID !== empInfo?.EMP_ID &&
+          (isNextApprover || canRecallForApprover) && (
             // 결재자 사용
             <View style={LVStyles.bottomButtonView}>
-              {dt?.LAST_ID === empInfo?.EMP_ID && (
+              {canRecallForApprover && (
                 <LVButton
                   title={trMsg('MOBILE_000555', '회수')}
                   onPress={handleRecallForApprover}
@@ -611,7 +618,7 @@ const OVT010301 = ({ navigation }) => {
                   textStyle={LVStyles.whiteBgButtonText}
                 />
               )}
-              {dt?.NEXT_ID === empInfo?.EMP_ID && (
+              {isNextApprover && (
                 <LVButton
                   title={trMsg('MOBILE_000551', '반려')}
                   onPress={() => {
@@ -620,7 +627,7 @@ const OVT010301 = ({ navigation }) => {
                   buttonStyle={LVStyles.grayBgButton}
                 />
               )}
-              {dt?.NEXT_ID === empInfo?.EMP_ID && (
+              {isNextApprover && (
                 <LVButton
                   title={trMsg('MOBILE_000561', '결재')}
                   onPress={handleApproveForApprover}

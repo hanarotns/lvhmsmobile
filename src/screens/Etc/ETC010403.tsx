@@ -28,6 +28,7 @@ import { Fetch, Util } from '@/src/lib';
 import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import 'dayjs/locale/ko';
 import * as COMAction from '../Common/Action'; // API통신 (공통)
+import { getApproverActions } from '../Common/approval';
 import * as Action from './Action';
 
 type RootStackParamList = {
@@ -326,6 +327,11 @@ const ETC010403 = ({ navigation }) => {
     }, 1000);
   };
 
+  const { isNextApprover, canRecallForApprover } = getApproverActions(
+    dt?.APPR_LINE,
+    empInfo?.EMP_ID,
+  );
+
   return (
     <SafeAreaView edges={['bottom']} style={LVStyles.safeAreaView}>
       <View style={{ flex: 1 }}>
@@ -525,35 +531,37 @@ const ETC010403 = ({ navigation }) => {
             )}
           </View>
         )}
-        {!isMyRequest && !isApprovalCompleted && (
-          // 결재자 사용
-          <View style={LVStyles.bottomButtonView}>
-            {dt?.LAST_ID === empInfo?.EMP_ID && (
-              <LVButton
-                title={trMsg('MOBILE_000555', '회수')}
-                onPress={handleRecallForApprover}
-                buttonStyle={LVStyles.whiteBgButton}
-                textStyle={LVStyles.whiteBgButtonText}
-              />
-            )}
-            {dt?.NEXT_ID === empInfo?.EMP_ID && (
-              <LVButton
-                title={trMsg('MOBILE_000551', '반려')}
-                onPress={() => {
-                  setIsVisibleModal(true);
-                }}
-                buttonStyle={LVStyles.grayBgButton}
-              />
-            )}
-            {dt?.NEXT_ID === empInfo?.EMP_ID && (
-              <LVButton
-                title={trMsg('MOBILE_000561', '결재')}
-                onPress={handleApproveForApprover}
-                buttonStyle={LVStyles.defaultButton}
-              />
-            )}
-          </View>
-        )}
+        {!isMyRequest &&
+          !isApprovalCompleted &&
+          (isNextApprover || canRecallForApprover) && (
+            // 결재자 사용
+            <View style={LVStyles.bottomButtonView}>
+              {canRecallForApprover && (
+                <LVButton
+                  title={trMsg('MOBILE_000555', '회수')}
+                  onPress={handleRecallForApprover}
+                  buttonStyle={LVStyles.whiteBgButton}
+                  textStyle={LVStyles.whiteBgButtonText}
+                />
+              )}
+              {isNextApprover && (
+                <LVButton
+                  title={trMsg('MOBILE_000551', '반려')}
+                  onPress={() => {
+                    setIsVisibleModal(true);
+                  }}
+                  buttonStyle={LVStyles.grayBgButton}
+                />
+              )}
+              {isNextApprover && (
+                <LVButton
+                  title={trMsg('MOBILE_000561', '결재')}
+                  onPress={handleApproveForApprover}
+                  buttonStyle={LVStyles.defaultButton}
+                />
+              )}
+            </View>
+          )}
       </View>
       {isVisibleModal && (
         <LVModal
