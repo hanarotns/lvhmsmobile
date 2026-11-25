@@ -39,6 +39,11 @@ import {
   withPreventDoubleClick,
 } from '@/src/components';
 import { Fetch, Util } from '@/src/lib';
+import type { AttendancePosition } from '@/src/lib/attendanceLocation';
+import {
+  getAttendanceAddress,
+  getAttendancePosition,
+} from '@/src/lib/attendanceLocation';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { Input } from '@ui-kitten/components';
 import dayjs from 'dayjs';
@@ -78,7 +83,7 @@ const MYH010101 = ({ navigation }) => {
 
   const [todayInfo, setTodayInfo] = useState({});
   const [nearestOffice, setNearestOffice] = useState({});
-  const [position, setPosition] = useState({});
+  const [position, setPosition] = useState<AttendancePosition | null>(null);
   const [address, setAdress] = useState({});
   const [checkType, setCheckType] = useState('');
   const [isVisibleModal, setIsVisibleModal] = useState(false);
@@ -221,7 +226,7 @@ const MYH010101 = ({ navigation }) => {
   // 비콘 해제 후에는 아래 GPS effect가 새 위치를 조회한다.
   useEffect(() => {
     setNearestOffice({});
-    setPosition({});
+    setPosition(null);
   }, [beaconKey]);
 
   // 출퇴근 저장에 사용할 위치: 비콘 우선, 없으면 GPS.
@@ -388,7 +393,6 @@ const MYH010101 = ({ navigation }) => {
       setCoverLoading(false);
       // GPS는 비콘 스캔이 끝난 후 필요할 때만 조회한다.
       if (gpsAllowed()) {
-        await checkAboutLocation();
         await getLatLon();
       }
     }
@@ -505,21 +509,15 @@ const MYH010101 = ({ navigation }) => {
     gpsRequestRef.current = true;
     beginTrackerLoading();
     const epoch = gpsEpochRef.current;
+    const isCurrentRequest = () =>
+      gpsAllowed() && epoch === gpsEpochRef.current;
     try {
-      let position = await Location.getLastKnownPositionAsync({
-        maxAge: 30000,
-      });
-      if (!position) {
-        position = await Location.getCurrentPositionAsync({
-          accuracy: Location.Accuracy.Balanced,
-        });
+      if (!(await checkAboutLocation()) || !isCurrentRequest()) {
+        finishTrackerLoading();
+        return;
       }
-      const latLon = {
-        lat: position?.coords?.latitude,
-        lon: position?.coords?.longitude,
-        timestamp: position?.timestamp,
-      };
-      if (gpsAllowed() && epoch === gpsEpochRef.current) setPosition(latLon);
+      const latLon = await getAttendancePosition(isCurrentRequest);
+      if (latLon && isCurrentRequest()) setPosition(latLon);
     } catch (e) {
       console.error('[HOME] GPS 조회 실패:', e);
       finishTrackerLoading();
@@ -535,14 +533,16 @@ const MYH010101 = ({ navigation }) => {
     try {
       const locationService = await checkLocationService();
       if (!locationService) {
-        return;
+        return false;
       }
       const locationPermission = await checkLoactionPermission();
       if (!locationPermission) {
-        return;
+        return false;
       }
+      return true;
     } catch (e) {
       console.log('위치 조회 에러:', e);
+      return false;
     }
   };
 
@@ -637,30 +637,21 @@ const MYH010101 = ({ navigation }) => {
    * 가장 가까운 사무소 조회
    */
   const getNearOfficeM = async () => {
-    if (!gpsAllowed()) return;
+    if (!position || !gpsAllowed()) return;
     const epoch = gpsEpochRef.current;
     try {
       const payload = {
-        WA_LAT: position?.lat,
-        WA_LON: position?.lon,
+        WA_LAT: position.lat,
+        WA_LON: position.lon,
+        GPS_PROVIDER: position.provider,
         // 참고 데이터
         device: {
           date: dayjs(new Date()).format('YYYYMMDDHHmmss'),
-          timestamp: position?.timestamp,
+          timestamp: position.timestamp,
         },
       };
       if (!gpsAllowed() || epoch !== gpsEpochRef.current) return;
-      const reverseGeoInfo = await Location.reverseGeocodeAsync({
-        latitude: position?.lat,
-        longitude: position?.lon,
-      });
-      const tempAddress = [
-        reverseGeoInfo?.[0]?.region,
-        reverseGeoInfo?.[0]?.city,
-        reverseGeoInfo?.[0]?.district,
-      ]
-        .filter(Boolean)
-        .join(' ');
+      const tempAddress = await getAttendanceAddress(position);
       if (!gpsAllowed() || epoch !== gpsEpochRef.current) return;
       setAdress(tempAddress);
       const result = await WLOAction.getNearOfficeM(payload);
