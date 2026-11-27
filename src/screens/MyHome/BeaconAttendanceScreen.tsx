@@ -1,14 +1,15 @@
 import { trMsg, useLanguageVersion } from '@/src/i18n';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Platform, StyleSheet, View } from 'react-native';
+import { Animated, StyleSheet, View } from 'react-native';
 
 import { Icon, LVButton, LVColors, Text } from '@/src/components';
 import { Util } from '@/src/lib';
-import { useIsFocused } from '@react-navigation/native';
 
-import type { BeaconScanStatus } from '@/src/beacon/useBeaconScanner';
-import { useBeaconScanner } from '@/src/beacon/useBeaconScanner';
+import type {
+  BeaconScanStatus,
+  MatchedBeacon,
+} from '@/src/beacon/useBeaconScanner';
 import dayjs from 'dayjs';
 import 'dayjs/locale/ko';
 import * as WLOAction from '../WorkLog/Action';
@@ -28,6 +29,17 @@ interface EmployeeInfo {
 interface BeaconAttendanceScreenProps {
   empInfo: EmployeeInfo;
   setLoading: (loading: boolean) => void;
+  matchedBeacon: MatchedBeacon | null;
+  beaconStatus: BeaconScanStatus;
+  locationStatus: 'BEACON' | 'GPS' | 'NONE';
+  locationLoading: boolean;
+  attendanceOffice: {
+    ET_AREA_CODE?: string;
+    ET_AREA_NAME?: string;
+    ET_SEQ_NO?: string | number | null;
+    ET_STATUS?: string;
+    SAVE_TYPE?: string;
+  };
 }
 
 type Tone = 'searching' | 'detected' | 'problem';
@@ -45,16 +57,6 @@ interface LastAccessRecordProps {
  * Beacon Config
  * ============================================================================
  */
-
-const TONE_BY_STATUS: Record<BeaconScanStatus, Tone> = {
-  idle: 'searching',
-  'requesting-permission': 'searching',
-  scanning: 'searching',
-  detected: 'detected',
-  'permission-denied': 'problem',
-  'bluetooth-off': 'problem',
-  error: 'problem',
-};
 
 const TONE_COLOR: Record<
   Tone,
@@ -134,29 +136,17 @@ const RING_INNER = 116;
 const BeaconAttendanceScreen = ({
   empInfo,
   setLoading,
+  matchedBeacon,
+  beaconStatus,
+  locationStatus,
+  locationLoading,
+  attendanceOffice,
 }: BeaconAttendanceScreenProps) => {
   useLanguageVersion();
   const [currentRecord, setCurrentRecord] = useState<{
     WA_LOG_DATETIME?: string;
     WAT_AREA_NAME?: string;
   }>({});
-  const [beaconUuids, setBeaconUuids] = useState<string[]>([]);
-  const [beaconListLoaded, setBeaconListLoaded] = useState(false);
-  const [beaconListValid, setBeaconListValid] = useState(false);
-
-  const isFocused = useIsFocused();
-
-  const { status, matchedBeacon, error, startScan, stopScan } =
-    useBeaconScanner(beaconUuids);
-
-  /**
-   * 스캔 시작 시각
-   *
-   * status가 변경될 때마다
-   * startScan 이후 몇 ms가 지났는지 확인하기 위해 사용
-   */
-  const scanStartedAtRef = useRef<number | null>(null);
-
   useEffect(() => {
     void mount();
   }, []);
@@ -167,64 +157,14 @@ const BeaconAttendanceScreen = ({
     setCurrentRecord(result ?? {});
   };
 
-  // TODO: getBeaconListM은 실제 서버 API 이름으로 교체하고 응답 구조를 확인해야 한다.
-  useEffect(() => {
-    if (!isFocused) return;
-    let cancelled = false;
-    setBeaconListLoaded(false);
-    setBeaconListValid(false);
-    setBeaconUuids([]);
-
-    const loadBeaconUuids = async () => {
-      try {
-        const result = await (WLOAction as any).getBeaconListM({
-          COMPANY_CODE: empInfo?.COMPANY_CODE,
-        });
-        // 예상 응답: [{ UUID: '...' }] 또는 { data: [{ UUID: '...' }] }
-
-        console.log('@@ result', result);
-        const list = Array.isArray(result) ? result : result?.data;
-        if (!Array.isArray(list))
-          throw new Error(
-            trMsg(
-              'MOBILE_000530',
-              '비콘 UUID 조회 응답 형식이 올바르지 않습니다.',
-            ),
-          );
-        const uuids = [
-          ...new Set(
-            list.map((item: any) =>
-              String(item.UUID ?? '')
-                .trim()
-                .toLowerCase(),
-            ),
-          ),
-        ].filter((uuid) =>
-          /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(uuid),
-        );
-        if (!cancelled) {
-          setBeaconUuids(uuids);
-          setBeaconListValid(true);
-        }
-      } catch (e) {
-        console.error('[BEACON] UUID 목록 조회 실패:', e);
-        if (!cancelled)
-          Util.toastMsg(
-            trMsg('MOBILE_000300', '비콘 목록을 불러오지 못했습니다.'),
-            'error',
-          );
-      } finally {
-        if (!cancelled) setBeaconListLoaded(true);
-      }
-    };
-
-    void loadBeaconUuids();
-    return () => {
-      cancelled = true;
-    };
-  }, [isFocused, empInfo?.COMPANY_CODE]);
+  // 위치 확인은 부모 화면에서 비콘 우선, 미감지 시 GPS 순서로 처리한다.
+  const isDetected =
+    !locationLoading &&
+    (!!matchedBeacon ||
+      (locationStatus === 'GPS' && attendanceOffice?.ET_STATUS === 'Y'));
 
   const handleSave = async () => {
+    if (!isDetected) return;
     const deviceInfo = await AsyncStorage.getItem('deviceInfo');
     const deviceId = await AsyncStorage.getItem('deviceId');
     const commonInfo = {
@@ -239,184 +179,58 @@ const BeaconAttendanceScreen = ({
       MOBILE_INFO: deviceInfo,
       MOBILE_TOKEN: deviceId,
     };
-    if (!matchedBeacon) {
-      console.log('');
-      console.log('📭 [BEACON] matchedBeacon = null');
-      return;
-    }
-    const payload = [
-      {
-        ...commonInfo,
-        UUID: matchedBeacon.uuid,
-        MAJOR: matchedBeacon.major,
-        MINOR: matchedBeacon.minor,
-      },
-    ];
     setLoading(true);
     try {
-      await WLOAction.saveBeaconM(payload);
+      const locationInfo = matchedBeacon
+        ? {
+            UUID: matchedBeacon.uuid,
+            MAJOR: matchedBeacon.major,
+            MINOR: matchedBeacon.minor,
+          }
+        : {
+            WAT_AREA: attendanceOffice.ET_AREA_CODE,
+            WAT_AREA_NAME: attendanceOffice.ET_AREA_NAME,
+            WAT_AREA_SEQ: attendanceOffice.ET_SEQ_NO,
+            WAT_STATUS: attendanceOffice.ET_STATUS,
+            SAVE_TYPE: 'APP',
+            OOO_REASON: '',
+          };
+      const saved = await WLOAction.saveBeaconM([
+        { ...commonInfo, ...locationInfo },
+      ]);
+      if (saved?.TYPE === -1) return;
+      const result = await WLOAction.getCurrentBeaconRecordM({});
+
+      if (
+        matchedBeacon &&
+        !Util.isEmpty(currentRecord) &&
+        !Util.isEmpty(result) &&
+        currentRecord?.WA_LOG_DATETIME === result?.WA_LOG_DATETIME
+      ) {
+        Util.toastMsg(
+          trMsg('MOBILE_000461', '출입 가능한 비콘이 확인되지 않았습니다.'),
+          'error',
+        );
+        return;
+      }
+
+      setCurrentRecord(result ?? {});
     } finally {
       setLoading(false);
     }
-    const payload2 = {};
-    const result = await WLOAction.getCurrentBeaconRecordM(payload2);
-
-    if (
-      !Util.isEmpty(currentRecord) &&
-      !Util.isEmpty(result) &&
-      currentRecord?.WA_LOG_DATETIME === result?.WA_LOG_DATETIME
-    ) {
-      Util.toastMsg(
-        trMsg('MOBILE_000461', '출입 가능한 비콘이 확인되지 않았습니다.'),
-        'error',
-      );
-      return;
-    }
-
-    setCurrentRecord(result);
   };
 
-  /**
-   * ============================================================================
-   * 화면 활성화 여부에 따라 비콘 스캔 시작/종료
-   * ============================================================================
-   */
-  useEffect(() => {
-    if (
-      isFocused &&
-      beaconListLoaded &&
-      beaconListValid &&
-      (beaconUuids.length > 0 || Platform.OS === 'android')
-    ) {
-      scanStartedAtRef.current = Date.now();
-
-      console.log('');
-      console.log('========================================');
-      console.log('🚀 [BEACON] START SCAN');
-      console.log('TIME:', new Date().toISOString());
-      console.log('========================================');
-
-      void startScan();
-    } else {
-      console.log('');
-      console.log('========================================');
-      console.log('🛑 [BEACON] STOP SCAN');
-      console.log('TIME:', new Date().toISOString());
-      console.log('========================================');
-
-      scanStartedAtRef.current = null;
-
-      stopScan();
-    }
-  }, [
-    isFocused,
-    beaconListLoaded,
-    beaconListValid,
-    beaconUuids,
-    startScan,
-    stopScan,
-  ]);
-
-  /**
-   * ============================================================================
-   * Beacon Status 변화 확인
-   * ============================================================================
-   *
-   * 예상 흐름
-   *
-   * requesting-permission
-   *        ↓
-   * scanning
-   *        ↓
-   * detected
-   *        ↓
-   * (비콘 신호가 10초 이상 사라짐)
-   *        ↓
-   * scanning
-   */
-  useEffect(() => {
-    const now = Date.now();
-
-    const elapsed = scanStartedAtRef.current
-      ? now - scanStartedAtRef.current
-      : 0;
-
-    console.log('');
-    console.log('----------------------------------------');
-    console.log('📡 [BEACON STATUS]');
-    console.log('STATUS  :', status);
-    console.log('ELAPSED :', `${elapsed}ms`);
-    console.log('TIME    :', new Date(now).toISOString());
-    console.log('----------------------------------------');
-  }, [status]);
-
-  /**
-   * ============================================================================
-   * 감지된 Beacon 정보 확인
-   * ============================================================================
-   *
-   * matchedBeacon은 동일한 비콘이라도
-   * RSSI 변경에 따라 주기적으로 갱신될 수 있음.
-   */
-  useEffect(() => {
-    if (!matchedBeacon) {
-      console.log('');
-      console.log('📭 [BEACON] matchedBeacon = null');
-
-      return;
-    }
-
-    const now = Date.now();
-
-    const elapsed = scanStartedAtRef.current
-      ? now - scanStartedAtRef.current
-      : 0;
-
-    console.log('');
-    console.log('========================================');
-    console.log('✅ [BEACON DETECTED]');
-    console.log('UUID    :', matchedBeacon.uuid);
-    console.log('MAJOR   :', matchedBeacon.major);
-    console.log('MINOR   :', matchedBeacon.minor);
-    console.log('RSSI    :', matchedBeacon.rssi);
-    console.log('ELAPSED :', `${elapsed}ms`);
-    console.log('TIME    :', new Date(now).toISOString());
-    console.log('========================================');
-  }, [matchedBeacon]);
-
-  /**
-   * ============================================================================
-   * Beacon Error 확인
-   * ============================================================================
-   */
-  useEffect(() => {
-    if (!error) {
-      return;
-    }
-
-    const now = Date.now();
-
-    const elapsed = scanStartedAtRef.current
-      ? now - scanStartedAtRef.current
-      : 0;
-
-    console.log('');
-    console.log('========================================');
-    console.log('❌ [BEACON ERROR]');
-    console.log('ERROR   :', error);
-    console.log('ELAPSED :', `${elapsed}ms`);
-    console.log('TIME    :', new Date(now).toISOString());
-    console.log('========================================');
-  }, [error]);
-
-  /**
-   * ============================================================================
-   * UI 상태
-   * ============================================================================
-   */
-  const tone = TONE_BY_STATUS[status];
-
-  const isDetected = tone === 'detected';
+  const hasBeaconError =
+    beaconStatus === 'permission-denied' ||
+    beaconStatus === 'bluetooth-off' ||
+    beaconStatus === 'error';
+  const tone: Tone = locationLoading
+    ? 'searching'
+    : isDetected
+      ? 'detected'
+      : hasBeaconError
+        ? 'problem'
+        : 'searching';
 
   /**
    * TODO
@@ -446,7 +260,7 @@ const BeaconAttendanceScreen = ({
         {/* Beacon Radar */}
 
         <View style={styles.radarArea}>
-          <BeaconRadar tone={tone} />
+          <BeaconRadar tone={tone} isGps={locationStatus === 'GPS'} />
         </View>
 
         {/* 출입 버튼 */}
@@ -564,7 +378,7 @@ const LastAccessRecord = ({
  * ============================================================================
  */
 
-const BeaconRadar = ({ tone }: { tone: Tone }) => {
+const BeaconRadar = ({ tone, isGps }: { tone: Tone; isGps: boolean }) => {
   const ring1 = useRef(new Animated.Value(0)).current;
   const ring2 = useRef(new Animated.Value(0)).current;
 
@@ -734,7 +548,11 @@ const BeaconRadar = ({ tone }: { tone: Tone }) => {
           },
         ]}
       >
-        <Icon name={TONE_ICON[tone]} size={42} color={colors.icon} />
+        <Icon
+          name={isGps ? 'map-marker' : TONE_ICON[tone]}
+          size={42}
+          color={colors.icon}
+        />
       </View>
     </View>
   );

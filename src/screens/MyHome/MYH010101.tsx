@@ -97,7 +97,12 @@ const MYH010101 = ({ navigation }) => {
   const [beaconList, setBeaconList] = useState<any[]>([]);
   const [beaconUuids, setBeaconUuids] = useState<string[]>([]);
   const [beaconLoading, setBeaconLoading] = useState(true);
-  const { matchedBeacon, startScan, stopScan } = useBeaconScanner(beaconUuids);
+  const {
+    status: beaconStatus,
+    matchedBeacon,
+    startScan,
+    stopScan,
+  } = useBeaconScanner(beaconUuids);
   // 비콘 목록 조회 및 최초 스캔 유예 중에는 GPS 조회를 보류한다.
   const [beaconScanReady, setBeaconScanReady] = useState(false);
   const [trackerLoading, setTrackerLoading] = useState(true);
@@ -200,10 +205,10 @@ const MYH010101 = ({ navigation }) => {
     setOffsiteInfo({
       WAT_AREA_NAME: registeredBeacon?.BEACON_NAME,
     });
-    if (registeredBeacon) {
+    if (registeredBeacon && !beaconLoading) {
       finishTrackerLoading();
     }
-  }, [beaconKey]);
+  }, [beaconKey, beaconLoading]);
 
   useEffect(() => {
     beaconScanReadyRef.current = false;
@@ -1220,6 +1225,15 @@ const MYH010101 = ({ navigation }) => {
                   <BeaconAttendanceScreen
                     empInfo={empInfo}
                     setLoading={setLoading}
+                    matchedBeacon={registeredBeacon ? matchedBeacon : null}
+                    beaconStatus={beaconStatus}
+                    locationStatus={trackerStatus}
+                    attendanceOffice={attendanceOffice}
+                    locationLoading={
+                      trackerLoading ||
+                      beaconLoading ||
+                      (!registeredBeacon && !beaconScanReady)
+                    }
                   />
                 </View>
               )}

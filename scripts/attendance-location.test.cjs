@@ -215,3 +215,185 @@ test('주소 조회 중 비콘이 감지되면 getMobileDistance를 호출하지
   });
   await getNearOffice();
 });
+
+// 일용직 화면도 부모의 위치 상태를 사용하며 별도 BLE 스캔은 실행하지 않는다.
+const dayBeacon = { uuid: 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee', major: 1, minor: 2, rssi: -60 };
+const dayOffice = { ET_AREA_CODE: 'GPS-OFFICE', ET_AREA_NAME: 'GPS 근무지', ET_SEQ_NO: 3, ET_STATUS: 'Y', SAVE_TYPE: 'GPS' };
+
+function renderDayAttendance(props, saveResult = { TYPE: 1 }) {
+  const saves = [];
+  const loading = [];
+  const records = [];
+  const storedRecords = [];
+  const React = require('react');
+  const imports = {
+    react: {
+      ...React,
+      useState: initial => [initial, record => storedRecords.push(record)],
+      useEffect: () => {},
+    },
+    'react-native': { StyleSheet: { create: value => value }, View: 'View' },
+    '@/src/components': { Icon: 'Icon', LVButton: 'LVButton', LVColors: {}, Text: 'Text' },
+    '@/src/i18n': { trMsg: (_, fallback) => fallback, useLanguageVersion() {} },
+    '@/src/lib': { Util: { isEmpty: value => !value || Object.keys(value).length === 0 } },
+    '@react-native-async-storage/async-storage': { getItem: async key => key },
+    dayjs: require('dayjs'),
+    'dayjs/locale/ko': {},
+    '../WorkLog/Action': {
+      saveM: async payload => { saves.push({ api: 'saveM', payload }); return saveResult; },
+      saveBeaconM: async payload => { saves.push({ api: 'saveBeaconM', payload }); return saveResult; },
+      getCurrentBeaconRecordM: async payload => {
+        records.push(payload);
+        return { WA_LOG_DATETIME: '20261126120000', WAT_AREA_NAME: '근무지' };
+      },
+    },
+  };
+  const source = fs.readFileSync(path.join(root, 'src/screens/MyHome/BeaconAttendanceScreen.tsx'), 'utf8');
+  const module = { exports: {} };
+  const compiled = ts.transpileModule(source, {
+    compilerOptions: {
+      module: ts.ModuleKind.CommonJS,
+      jsx: ts.JsxEmit.React,
+      esModuleInterop: true,
+    },
+  }).outputText;
+  new Function('require', 'module', 'exports', compiled)(name => {
+    assert.ok(name in imports, `Unexpected import: ${name}`);
+    return imports[name];
+  }, module, module.exports);
+  const elements = [];
+  function visit(node) {
+    if (Array.isArray(node)) return node.forEach(visit);
+    if (!node || typeof node !== 'object') return;
+    elements.push(node);
+    visit(node.props?.children);
+  }
+  visit(module.exports.default({
+    empInfo: { COMPANY_CODE: 'COMPANY', EMP_ID: 'EMPLOYEE' },
+    setLoading: value => loading.push(value),
+    matchedBeacon: null,
+    beaconStatus: 'scanning',
+    attendanceOffice: {},
+    ...props,
+  }));
+  return {
+    saves, loading, records, storedRecords,
+    button: elements.find(node => node.type === 'LVButton'),
+    radar: elements.find(node => node.type?.name === 'BeaconRadar'),
+  };
+}
+
+for (const locationStatus of ['BEACON', 'GPS', 'NONE']) {
+  test(`일용직: ${locationStatus} 상태라도 위치 확인 중에는 출입을 허용하지 않는다`, () => {
+    const { button, radar } = renderDayAttendance({ locationStatus, locationLoading: true });
+    assert.equal(button.props.disabled, true);
+    assert.equal(radar.props.tone, 'searching');
+  });
+}
+
+test('일용직: 비콘 미감지 후 GPS 근무지가 확인되면 위치 표시와 출입 버튼을 전환한다', () => {
+  const { button, radar } = renderDayAttendance({ locationStatus: 'GPS', locationLoading: false, attendanceOffice: dayOffice });
+  assert.equal(button.props.disabled, false);
+  assert.equal(radar.props.isGps, true);
+  assert.equal(radar.props.tone, 'detected');
+});
+
+test('일용직: GPS에서 비콘이 다시 감지되면 비콘 표시로 전환한다', () => {
+  const { button, radar } = renderDayAttendance({ locationStatus: 'BEACON', locationLoading: false, matchedBeacon: dayBeacon });
+  assert.equal(button.props.disabled, false);
+  assert.equal(radar.props.isGps, false);
+  assert.equal(radar.props.tone, 'detected');
+});
+
+test('일용직: 비콘과 GPS 근무지가 모두 없으면 탐색 애니메이션을 유지하고 출입을 허용하지 않는다', () => {
+  const { button, radar } = renderDayAttendance({ locationStatus: 'NONE', locationLoading: false });
+  assert.equal(button.props.disabled, true);
+  assert.equal(radar.props.tone, 'searching');
+});
+
+for (const beaconStatus of ['permission-denied', 'bluetooth-off', 'error']) {
+  test(`일용직: 실제 비콘 오류(${beaconStatus})이고 GPS 근무지도 없으면 오류 표시를 유지한다`, () => {
+    const { button, radar } = renderDayAttendance({
+      beaconStatus, locationStatus: 'NONE', locationLoading: false,
+    });
+    assert.equal(button.props.disabled, true);
+    assert.equal(radar.props.tone, 'problem');
+  });
+
+  test(`일용직: 비콘 오류(${beaconStatus})여도 GPS 근무지가 확인되면 출입할 수 있다`, () => {
+    const { button, radar } = renderDayAttendance({
+      beaconStatus, locationStatus: 'GPS', locationLoading: false, attendanceOffice: dayOffice,
+    });
+    assert.equal(button.props.disabled, false);
+    assert.equal(radar.props.tone, 'detected');
+    assert.equal(radar.props.isGps, true);
+  });
+}
+
+
+test('일용직: 비콘 출입은 기존 saveBeaconM에 비콘 정보를 전송한다', async () => {
+  const env = renderDayAttendance({
+    locationStatus: 'BEACON', locationLoading: false, matchedBeacon: dayBeacon, attendanceOffice: dayOffice,
+  });
+  await env.button.props.onPress();
+  assert.equal(env.saves.length, 1);
+  assert.equal(env.saves[0].api, 'saveBeaconM');
+  assert.equal(env.saves[0].payload[0].UUID, dayBeacon.uuid);
+  assert.equal(env.saves[0].payload[0].MAJOR, 1);
+  assert.equal(env.saves[0].payload[0].MINOR, 2);
+  assert.deepEqual(env.loading, [true, false]);
+  assert.equal(env.records.length, 1);
+  assert.equal(env.storedRecords[0].WAT_AREA_NAME, '근무지');
+});
+
+test('일용직: GPS 출입도 saveBeaconM에 확인된 근무지를 배열로 전송하고 최근 출입을 갱신한다', async () => {
+  const env = renderDayAttendance({ locationStatus: 'GPS', locationLoading: false, attendanceOffice: dayOffice });
+  await env.button.props.onPress();
+  assert.equal(env.saves.length, 1);
+  const { api, payload: rows } = env.saves[0];
+  assert.equal(api, 'saveBeaconM');
+  assert.ok(Array.isArray(rows));
+  assert.equal(rows.length, 1);
+  const [payload] = rows;
+  assert.equal(payload.EMP_ID, 'EMPLOYEE');
+  assert.equal(payload.WAT_AREA, dayOffice.ET_AREA_CODE);
+  assert.equal(payload.WAT_AREA_NAME, dayOffice.ET_AREA_NAME);
+  assert.equal(payload.WAT_AREA_SEQ, 3);
+  assert.equal(payload.WAT_STATUS, 'Y');
+  assert.equal(payload.SAVE_TYPE, 'GPS');
+  assert.equal(payload.MOBILE_INFO, 'deviceInfo');
+  assert.equal(payload.MOBILE_TOKEN, 'deviceId');
+  assert.equal('UUID' in payload, false);
+  assert.equal('MAJOR' in payload, false);
+  assert.equal('MINOR' in payload, false);
+  assert.deepEqual(env.loading, [true, false]);
+  assert.equal(env.records.length, 1);
+  assert.equal(env.storedRecords[0].WAT_AREA_NAME, '근무지');
+});
+
+for (const props of [
+  { locationStatus: 'GPS', locationLoading: true, attendanceOffice: dayOffice },
+  { locationStatus: 'GPS', locationLoading: false, attendanceOffice: { ET_STATUS: 'N' } },
+  { locationStatus: 'GPS', locationLoading: false },
+  { locationStatus: 'NONE', locationLoading: false, attendanceOffice: dayOffice },
+]) {
+  test(`일용직: 미확정 위치로는 저장 API를 호출하지 않는다 (${JSON.stringify(props)})`, async () => {
+    const env = renderDayAttendance(props);
+    assert.equal(env.button.props.disabled, true);
+    await env.button.props.onPress();
+    assert.deepEqual(env.saves, []);
+    assert.deepEqual(env.records, []);
+  });
+}
+
+test('일용직: GPS 출입 저장 실패 시 최근 출입을 성공으로 갱신하지 않는다', async () => {
+  const env = renderDayAttendance({
+    locationStatus: 'GPS', locationLoading: false, attendanceOffice: dayOffice,
+  }, { TYPE: -1 });
+  await env.button.props.onPress();
+  assert.equal(env.saves.length, 1);
+  assert.equal(env.saves[0].api, 'saveBeaconM');
+  assert.deepEqual(env.records, []);
+  assert.deepEqual(env.storedRecords, []);
+  assert.deepEqual(env.loading, [true, false]);
+});
