@@ -1,6 +1,7 @@
 import { trMsg, useLanguageVersion } from '@/src/i18n';
 import { createStackNavigator } from '@react-navigation/stack';
 import React from 'react';
+import { checkActiveSession } from '../lib/session';
 
 import Home from '../screens/MyHome';
 import WRK010101 from '../screens/MyHome/WRK010101';
@@ -51,6 +52,7 @@ export const HomeNavigator = (props) => {
   useLanguageVersion();
   return (
   <Stack.Navigator
+    screenListeners={{ focus: () => { void checkActiveSession(); } }}
     screenOptions={{
       headerShown: true,
       headerRight: () => <LVHeaderInfo />,

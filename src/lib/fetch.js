@@ -1,6 +1,7 @@
 import { trMsg } from '@/src/i18n';
 import env from '@/src/lib/env';
 import Util from '@/src/lib/util';
+import { captureSessionContext, handleSessionResponse } from './session';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import CookieManager from '@react-native-cookies/cookies';
 import _ from 'lodash';
@@ -15,6 +16,7 @@ const settingUrl = async () => {
 settingUrl();
 
 const request = async (code, method, config, toastYN) => {
+  const sessionContext = captureSessionContext();
   fetchURL = await AsyncStorage.getItem('url');
   try {
     //    await Cookie.clear();
@@ -41,7 +43,14 @@ const request = async (code, method, config, toastYN) => {
     }
 
     const response = await fetch(`${fetchURL}/api/${code}/${method}`, options);
-    const responseJson = await response.json();
+    let responseJson;
+    try {
+      responseJson = await response.json();
+    } catch (error) {
+      await handleSessionResponse(response.status, null, sessionContext);
+      throw error;
+    }
+    if (await handleSessionResponse(response.status, responseJson, sessionContext)) return;
     const logResponse =
       method === 'getInitNewPortal' ? '로그인API는 길어서 생략' : responseJson;
     console.log(

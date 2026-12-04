@@ -97,7 +97,7 @@ const checkIsToken = async () => {
   if (result) {
     global.gCookie = result;
     const token = await AsyncStorage.getItem('token');
-    if (token !== null || token !== undefined) {
+    if (token) {
       global.gToken = token;
       return true;
     }

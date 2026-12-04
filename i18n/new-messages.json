@@ -4722,6 +4722,13 @@
       "EN": "Only weekdays excluding public holidays can be selected.",
       "PARAMETERS": [],
       "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000675",
+      "KO": "로그인 유지시간이 만료되어 로그인 화면으로 이동합니다. 다시 로그인해주세요.",
+      "EN": "Your session has expired. You will be taken to the login screen. Please sign in again.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
     }
   ],
   "defaults": {

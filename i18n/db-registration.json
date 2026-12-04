@@ -19,10 +19,10 @@
     "CHANGE_USER_ID",
     "CHANGE_USER_NAME"
   ],
-  "sourceMessageCount": 674,
+  "sourceMessageCount": 675,
   "splitMessageCount": 9,
-  "messageCount": 685,
-  "rowCount": 1370,
+  "messageCount": 686,
+  "rowCount": 1372,
   "rows": [
     {
       "MSG_ID": "MOBILE_000001",
@@ -27411,6 +27411,46 @@
       "MSG_TYPE": "L",
       "KEYWORD": "모바일사용",
       "MSG_CONTENTS": "Only weekdays excluding public holidays can be selected.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000675",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "로그인 유지시간이 만료되어 로그인 화면으로 이동합니다. 다시 로그인해주세요.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000675",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Your session has expired. You will be taken to the login screen. Please sign in again.",
       "MSG_TOOLTIP": null,
       "REMARKS": null,
       "STATUS": "C",

@@ -1,4 +1,6 @@
 import React from 'react';
+import { AppState } from 'react-native';
+import { checkActiveSession } from '../lib/session';
 import { applyPortalInitialization } from '@/src/i18n/portalSession';
 import { createSignInTranslator, getSavedSignInLanguage } from '@/src/i18n/signInLanguage';
 
@@ -26,6 +28,16 @@ export default function RootNavigator() {
   const [loading, setLoading] = React.useState(true);
 
   const isLoggedIn = !Util.isEmpty(sessionInfo);
+
+  React.useEffect(() => {
+    if (!isLoggedIn) return;
+    let previous = AppState.currentState;
+    const subscription = AppState.addEventListener('change', next => {
+      if (previous !== 'active' && next === 'active') void checkActiveSession();
+      previous = next;
+    });
+    return () => subscription.remove();
+  }, [isLoggedIn]);
 
   React.useLayoutEffect(() => {
     const setStorageValue = async (field) => {
