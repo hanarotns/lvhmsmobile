@@ -265,22 +265,34 @@ const ACC010201 = () => {
       label: trMsg('MOBILE_000112', '연장근로수당'),
       value: 'TRANSPORTATION',
       subContent: [
-        trMsg('MOBILE_000515', '{value1} 원 X {value2} 시간 X 1.5 배', { value1: Util.formatNumber(salary?.HOURLY_PAY), value2: salary?.OT_HOURS }),
+        trMsg('MOBILE_000515', '{value1} 원 X {value2} 시간 X 1.5 배', {
+          value1: Util.formatNumber(salary?.HOURLY_PAY),
+          value2: salary?.OT_HOURS,
+        }),
       ],
     },
     {
       label: trMsg('MOBILE_000110', '야간근로수당'),
       value: 'OT_NW_SAL',
       subContent: [
-        trMsg('MOBILE_000520', '{value1} 원 X {value2} 시간 X 0.5 배', { value1: Util.formatNumber(salary?.HOURLY_PAY), value2: salary?.OT_NW_HOURS }),
+        trMsg('MOBILE_000520', '{value1} 원 X {value2} 시간 X 0.5 배', {
+          value1: Util.formatNumber(salary?.HOURLY_PAY),
+          value2: salary?.OT_NW_HOURS,
+        }),
       ],
     },
     {
       label: trMsg('MOBILE_000155', '휴일근로(특근)수당'),
       value: 'OT_HO_SAL',
       subContent: [
-        trMsg('MOBILE_000515', '{value1} 원 X {value2} 시간 X 1.5 배', { value1: Util.formatNumber(salary?.HOURLY_PAY), value2: salary?.OT_HO_HOURS1 }),
-        trMsg('MOBILE_000521', '{value1} 원 X {value2} 시간 X 2.0 배', { value1: Util.formatNumber(salary?.HOURLY_PAY), value2: salary?.OT_HO_HOURS2 }),
+        trMsg('MOBILE_000515', '{value1} 원 X {value2} 시간 X 1.5 배', {
+          value1: Util.formatNumber(salary?.HOURLY_PAY),
+          value2: salary?.OT_HO_HOURS1,
+        }),
+        trMsg('MOBILE_000521', '{value1} 원 X {value2} 시간 X 2.0 배', {
+          value1: Util.formatNumber(salary?.HOURLY_PAY),
+          value2: salary?.OT_HO_HOURS2,
+        }),
       ],
     },
     {
@@ -301,8 +313,10 @@ const ACC010201 = () => {
           setSelectedDate={setSelectedDate}
           gap='month'
           content={
-            trMsg('MOBILE_000072', '{value1}년 {value2}월', { value1: selectedDate.format('YYYY'), value2: selectedDate.format('MM') }) ||
-            '-'
+            trMsg('MOBILE_000072', '{value1}년 {value2}월', {
+              value1: selectedDate.format('YYYY'),
+              value2: selectedDate.format('MM'),
+            }) || '-'
           }
         />
       </View>
@@ -321,7 +335,9 @@ const ACC010201 = () => {
         </View>
         {/* @@ 임의로 10일로 데이터 고정 */}
         <View style={[LVStyles.row, { marginTop: 8 }]}>
-          <Text style={styles.text}>{trMsg('MOBILE_000220', '급여지급(예정)일')}</Text>
+          <Text style={styles.text}>
+            {trMsg('MOBILE_000220', '급여지급(예정)일')}
+          </Text>
           <Text style={styles.text}>
             {!Util.isEmpty(salary)
               ? `${Util.convertDateTime(salary?.SALARY_PAYDAY)}`
@@ -329,13 +345,17 @@ const ACC010201 = () => {
           </Text>
         </View>
         <View style={[LVStyles.row, { marginTop: 8 }]}>
-          <Text style={styles.text}>{trMsg('MOBILE_000443', '지급합계액')}</Text>
+          <Text style={styles.text}>
+            {trMsg('MOBILE_000443', '지급합계액')}
+          </Text>
           <Text style={[styles.text]}>
             {!Util.isEmpty(salary) ? Util.formatNumber(salary?.TOTAL_SAL) : '-'}
           </Text>
         </View>
         <View style={[LVStyles.row, { marginTop: 8 }]}>
-          <Text style={styles.text}>{trMsg('MOBILE_000210', '공제합계액')}</Text>
+          <Text style={styles.text}>
+            {trMsg('MOBILE_000210', '공제합계액')}
+          </Text>
           <Text style={[styles.text]}>
             {!Util.isEmpty(salary)
               ? Util.formatNumber(salary?.TOTAL_TAX + salary?.TOTAL_DEDUCTION)
@@ -343,7 +363,9 @@ const ACC010201 = () => {
           </Text>
         </View>
         <View style={[LVStyles.row, { marginTop: 8 }]}>
-          <Text style={styles.text}>{trMsg('MOBILE_000454', '차인지급액')}</Text>
+          <Text style={styles.text}>
+            {trMsg('MOBILE_000454', '차인지급액')}
+          </Text>
           <Text style={[styles.text]}>
             {!Util.isEmpty(salary) ? Util.formatNumber(salary?.SALARY) : '-'}
           </Text>

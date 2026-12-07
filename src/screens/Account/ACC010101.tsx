@@ -42,7 +42,10 @@ const ACC010101 = () => {
     };
     const result1 = await ETCAction.checkPw(payload1);
     if (result1.TYPE !== 1) {
-      Util.toastMsg(trMsg('MOBILE_000037', '비밀번호가 일치하지 않습니다.'), 'error');
+      Util.toastMsg(
+        trMsg('MOBILE_000037', '비밀번호가 일치하지 않습니다.'),
+        'error',
+      );
       return;
     } else {
       movingScreen.dispatch(StackActions.replace('ACC010201'));
@@ -53,7 +56,11 @@ const ACC010101 = () => {
     <View style={styles.basicView}>
       <ScrollView>
         <Text style={styles.hdText}>
-          {trMsg('MOBILE_000219', '급여리스트 확인을 위한 \n{value1}님의 비밀번호를 인증하세요', { value1: empInfo?.EMP_NAME_LC })}
+          {trMsg(
+            'MOBILE_000219',
+            '급여리스트 확인을 위한 \n{value1}님의 비밀번호를 인증하세요',
+            { value1: empInfo?.EMP_NAME_LC },
+          )}
         </Text>
         <View style={{ height: 16 }} />
         <TextField
