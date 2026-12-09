@@ -52,6 +52,7 @@ const OVT010101 = () => {
 
   const [selectedDate, setSelectedDate] = useState(dayjs(new Date()));
   const [stats, setStats] = useState({});
+  const [showStats, setShowStats] = useState(false);
   const [list, setList] = useState([]);
   const [filteredList, setFilteredList] = useState([]);
   const [apprFilter, setApprFilter] = useState([]);
@@ -133,6 +134,13 @@ const OVT010101 = () => {
       // AUTH_PORAM: 'Y',
     };
 
+    const payloadOtTotTimeDispYn = {};
+
+    const resOtTotTimeDispYn = await Action.getOtTotTimeDispYn(
+      payloadOtTotTimeDispYn,
+    );
+    setShowStats(resOtTotTimeDispYn?.OT_TOT_TIME_DISP_YN !== 'N');
+
     const res1 = await Action.getInfoM(payload1);
     setStats(res1);
     const res2 = await Action.getListM(payload2);
@@ -198,7 +206,7 @@ const OVT010101 = () => {
               }) || '-'
             }
           />
-          <LayoutOfStats stats={stats} />
+          {showStats && <LayoutOfStats stats={stats} />}
           <LVButton
             title={trMsg('MOBILE_000041', '시간외 예정 신청하기')}
             onPress={() => {
