@@ -257,7 +257,7 @@ const APR010101 = () => {
             onPress={() => {
               if (['ND', 'NC'].includes(e.RQ_TYPE)) {
                 movingScreen.navigate('OVT010301', e);
-              } else if (['VA'].includes(e.RQ_TYPE)) {
+              } else if (['VA', 'VU'].includes(e.RQ_TYPE)) {
                 movingScreen.navigate('LEA010301', e);
               } else if (['VS'].includes(e.RQ_TYPE)) {
                 movingScreen.navigate('LEA020301', e);
@@ -386,7 +386,7 @@ const DocuPreviewContent = (props: any) => {
   );
 };
 
-const sortedArr = ['VA', 'ND', 'NC', 'VS', 'CT'];
+const sortedArr = ['VA', 'ND', 'NC', 'VU', 'VS', 'CT'];
 
 const allFilter = {
   HQCODE: 'ALL',
