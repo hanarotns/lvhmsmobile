@@ -1,5 +1,5 @@
-import { applyPortalInitialization } from '@/src/i18n/portalSession';
 import type { Language } from '@/src/i18n/core';
+import { applyPortalInitialization } from '@/src/i18n/portalSession';
 import { useSignInLanguage } from '@/src/i18n/signInLanguage';
 import React, { useEffect, useState } from 'react';
 import {
@@ -121,7 +121,10 @@ const SignIn = ({ navigation }) => {
       );
     }
     Action.signIn(loginInfo, {
-      invalidCredentials: trMsg('MOBILE_000534', '아이디와 비밀번호를 확인해주세요.'),
+      invalidCredentials: trMsg(
+        'MOBILE_000534',
+        '아이디와 비밀번호를 확인해주세요.',
+      ),
       networkTitle: trMsg('MOBILE_000127', '인터넷 연결 확인'),
       confirm: trMsg('MOBILE_000549', '확인'),
       notice: trMsg('MOBILE_000547', '알림'),
