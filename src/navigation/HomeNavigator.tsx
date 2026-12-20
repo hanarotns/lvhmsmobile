@@ -106,7 +106,7 @@ export const HomeNavigator = (props) => {
     <Stack.Screen
       name='ETC010501'
       component={ETC010501}
-      options={{ title: trMsg('MOBILE_000130', '입사기록카드') }}
+      options={{ title: trMsg('MOBILE_000130', '개인프로필') }}
     />
     <Stack.Screen
       name='WLO010101'

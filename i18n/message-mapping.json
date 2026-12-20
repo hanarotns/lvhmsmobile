@@ -1152,7 +1152,7 @@
       "candidates": []
     },
     {
-      "source": "입사기록카드",
+      "source": "개인프로필",
       "MSG_ID": "MOBILE_000130",
       "existing": false,
       "candidates": []
@@ -5020,7 +5020,7 @@
           {
             "file": "src/navigation/HomeNavigator.tsx",
             "line": 104,
-            "text": "입사기록카드",
+            "text": "개인프로필",
             "MSG_ID": "MOBILE_000130",
             "existing": false
           },
@@ -7659,7 +7659,7 @@
           {
             "file": "src/screens/Etc/ETC010101.tsx",
             "line": 160,
-            "text": "입사기록카드",
+            "text": "개인프로필",
             "MSG_ID": "MOBILE_000130",
             "existing": false
           },

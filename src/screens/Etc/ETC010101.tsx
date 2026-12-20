@@ -159,7 +159,7 @@ const ETC010101 = () => {
               style={styles.menuButton}
             >
               <Icon name='view-grid-outline' color='#373747' />
-              <Text style={styles.menuText}>{trMsg('MOBILE_000130', '입사기록카드')}</Text>
+              <Text style={styles.menuText}>{trMsg('MOBILE_000130', '개인프로필')}</Text>
             </TouchableOpacity>
             <Divider />
           </View>
