@@ -291,16 +291,17 @@ const SignIn = ({ navigation }) => {
             </View>
           </View>
         </KeyboardAwareScrollView>
-        {visibleTerms &&
-          Terms({
-            onConfirm,
-            english: language === 'EN',
-            title: trMsg('MOBILE_000355', '약관동의'),
-            useTitle: trMsg('MOBILE_000123', '이용약관'),
-            privacyTitle: trMsg('MOBILE_000079', '개인정보이용'),
-            locationTitle: trMsg('MOBILE_000120', '위치기반서비스이용 동의'),
-            confirmLabel: trMsg('MOBILE_000549', '확인'),
-          })}
+        {visibleTerms && (
+          <Terms
+            onConfirm={onConfirm}
+            english={language === 'EN'}
+            title={trMsg('MOBILE_000355', '약관동의')}
+            useTitle={trMsg('MOBILE_000123', '이용약관')}
+            privacyTitle={trMsg('MOBILE_000079', '개인정보이용')}
+            locationTitle={trMsg('MOBILE_000120', '위치기반서비스이용 동의')}
+            confirmLabel={trMsg('MOBILE_000549', '확인')}
+          />
+        )}
       </SafeAreaView>
       {visibleServerChange && (
         <LVModal
