@@ -43,7 +43,6 @@ const OVT010301 = ({ navigation }) => {
   const sessionInfo = useSessionStore((state) => state.sessionInfo);
   const setSessionInfo = useSessionStore((state) => state.setSessionInfo);
   const empInfo = useEmpStore((state) => state.empInfo);
-  const showStats = empInfo?.OT_TOT_TIME_DISP_YN === 'Y';
   const setEmpInfo = useEmpStore((state) => state.setEmpInfo);
   const setLeaveRefresh = useRefreshStore((state) => state.setLeaveRefresh);
 
@@ -375,6 +374,9 @@ const OVT010301 = ({ navigation }) => {
     dt?.APPR_LINE_DISP,
     empInfo?.EMP_ID,
   );
+  const showStats =
+    empInfo?.OT_TOT_TIME_DISP_YN === 'Y' ||
+    Boolean(dt?.EMP_ID && empInfo?.EMP_ID && dt?.EMP_ID !== empInfo?.EMP_ID);
 
   return (
     <SafeAreaView edges={['bottom']} style={LVStyles.safeAreaView}>

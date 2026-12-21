@@ -61,10 +61,10 @@ test('결재선 숫자 순서로 판정하고 SP와 차기 결재자는 결재�
 });
 
 // 실제 상세 화면을 렌더링하되 네이티브 UI, 저장소와 API를 대체한다.
-function renderButtons(screen, employeeId, detail) {
+function renderScreen(screen, employeeId, detail, overtimeFlag) {
   let stateIndex = 0;
   const store = {
-    empInfo: { EMP_ID: employeeId },
+    empInfo: { EMP_ID: employeeId, OT_TOT_TIME_DISP_YN: overtimeFlag },
     setLeaveRefresh() {},
   };
   const react = {
@@ -99,14 +99,16 @@ function renderButtons(screen, employeeId, detail) {
   };
   const Screen = loadModule(`src/screens/${screen}.tsx`, imports).default;
   const buttons = [];
+  const formTitles = [];
   function visit(node) {
     if (Array.isArray(node)) return node.forEach(visit);
     if (!node || typeof node !== 'object') return;
     if (node.type === 'LVButton') buttons.push(node.props.title);
+    if (node.type === 'LVFormOfContents') formTitles.push(node.props.title);
     visit(node.props?.children);
   }
   visit(Screen({ navigation: {} }));
-  return buttons;
+  return { buttons, formTitles };
 }
 
 for (const [type, screen] of [
@@ -124,7 +126,7 @@ for (const [type, screen] of [
       LAST_ID: 'unrelated', NEXT_ID: 'unrelated',
       ...(type === 'NC' ? { CONFIRM_JOB_NO: 'NC001', CONFIRM_P_STATUS: 'S' } : {}),
     };
-    const buttons = (employee, overrides) => renderButtons(screen, employee, { ...detail, ...overrides });
+    const buttons = (employee, overrides) => renderScreen(screen, employee, { ...detail, ...overrides }).buttons;
     assert.deepEqual(buttons('next'), ['반려', '결재']);
     assert.deepEqual(buttons('last'), ['회수']);
     for (const employee of ['earlier', 'later', 'unrelated']) {
@@ -138,3 +140,33 @@ for (const [type, screen] of [
     assert.deepEqual(buttons('sp-only', { APPR_LINE: sample, APPR_LINE_DISP: sample }), []);
   });
 }
+
+test('시간외 상세: 상신자와 로그인 사원이 다르면 결재선·표시 설정과 무관하게 주·월 누적을 확인한다', () => {
+  const detail = { EMP_ID: 'submitter', AP_STATUS: 'S', APPR_LINE_DISP: lines };
+  const totals = (employee, flag, overrides) =>
+    renderScreen('Overtime/OVT010301', employee, { ...detail, ...overrides }, flag)
+      .formTitles.filter(title => ['주누적', '월누적'].includes(title));
+
+  for (const flag of ['N', undefined]) {
+    for (const employee of ['next', 'last', 'earlier', 'later', 'unrelated']) {
+      assert.deepEqual(totals(employee, flag), ['주누적', '월누적']);
+      assert.deepEqual(totals(employee, flag, { AP_STATUS: 'A' }), ['주누적', '월누적']);
+    }
+    for (const employee of ['submitter', undefined]) {
+      assert.deepEqual(totals(employee, flag), []);
+    }
+    assert.deepEqual(totals('submitter', flag, {
+      APPR_LINE_DISP: [line(1, 'AP', 'C', 'submitter')],
+    }), []);
+    for (const type of ['SP', 'RF']) {
+      assert.deepEqual(totals('viewer', flag, {
+        APPR_LINE_DISP: [line(1, type, 'C', 'viewer')],
+      }), ['주누적', '월누적']);
+    }
+    assert.deepEqual(totals('next', flag, { APPR_LINE_DISP: undefined }), ['주누적', '월누적']);
+    assert.deepEqual(totals('unrelated', flag, { APPR_LINE_DISP: [] }), ['주누적', '월누적']);
+    assert.deepEqual(totals('next', flag, { EMP_ID: undefined }), []);
+  }
+  assert.deepEqual(totals('submitter', 'Y'), ['주누적', '월누적']);
+  assert.deepEqual(totals('unrelated', 'Y'), ['주누적', '월누적']);
+});
