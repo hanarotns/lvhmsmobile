@@ -37,6 +37,7 @@ const OVT010201 = () => {
   const sessionInfo = useSessionStore((state) => state.sessionInfo);
   const setSessionInfo = useSessionStore((state) => state.setSessionInfo);
   const empInfo = useEmpStore((state) => state.empInfo);
+  const showStats = empInfo?.OT_TOT_TIME_DISP_YN === 'Y';
   const setEmpInfo = useEmpStore((state) => state.setEmpInfo);
   const setLeaveRefresh = useRefreshStore((state) => state.setLeaveRefresh);
 
@@ -273,26 +274,30 @@ const OVT010201 = () => {
                 <LVDateTimePicker date={toDateTime} setDate={setToDateTime} />
               }
             />
-            <LVFormOfContents
-              title={trMsg('MOBILE_000052', '주누적')}
-              children={
-                <Text>
-                  {trMsg('MOBILE_000001', '총 {value1} 시간', {
-                    value1: accumulatedHours?.NC_WEEK_HOUR || '0',
-                  })}
-                </Text>
-              }
-            />
-            <LVFormOfContents
-              title={trMsg('MOBILE_000046', '월누적')}
-              children={
-                <Text>
-                  {trMsg('MOBILE_000001', '총 {value1} 시간', {
-                    value1: accumulatedHours?.NC_MONTH_HOUR || '0',
-                  })}
-                </Text>
-              }
-            />
+            {showStats && (
+              <>
+                <LVFormOfContents
+                  title={trMsg('MOBILE_000052', '주누적')}
+                  children={
+                    <Text>
+                      {trMsg('MOBILE_000001', '총 {value1} 시간', {
+                        value1: accumulatedHours?.NC_WEEK_HOUR || '0',
+                      })}
+                    </Text>
+                  }
+                />
+                <LVFormOfContents
+                  title={trMsg('MOBILE_000046', '월누적')}
+                  children={
+                    <Text>
+                      {trMsg('MOBILE_000001', '총 {value1} 시간', {
+                        value1: accumulatedHours?.NC_MONTH_HOUR || '0',
+                      })}
+                    </Text>
+                  }
+                />
+              </>
+            )}
             <LVFormOfContents
               title={trMsg('MOBILE_000556', '내용')}
               children={

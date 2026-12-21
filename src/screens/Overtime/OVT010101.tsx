@@ -44,6 +44,7 @@ const OVT010101 = () => {
   const sessionInfo = useSessionStore((state) => state.sessionInfo);
   const setSessionInfo = useSessionStore((state) => state.setSessionInfo);
   const empInfo = useEmpStore((state) => state.empInfo);
+  const showStats = empInfo?.OT_TOT_TIME_DISP_YN === 'Y';
   const setEmpInfo = useEmpStore((state) => state.setEmpInfo);
   const { leaveRefresh, setLeaveRefresh } = useRefreshStore();
 
@@ -52,7 +53,6 @@ const OVT010101 = () => {
 
   const [selectedDate, setSelectedDate] = useState(dayjs(new Date()));
   const [stats, setStats] = useState({});
-  const [showStats, setShowStats] = useState(false);
   const [list, setList] = useState([]);
   const [filteredList, setFilteredList] = useState([]);
   const [apprFilter, setApprFilter] = useState([]);
@@ -133,13 +133,6 @@ const OVT010101 = () => {
       // AUTH_PORGA: 'Y',
       // AUTH_PORAM: 'Y',
     };
-
-    const payloadOtTotTimeDispYn = {};
-
-    const resOtTotTimeDispYn = await Action.getOtTotTimeDispYn(
-      payloadOtTotTimeDispYn,
-    );
-    setShowStats(resOtTotTimeDispYn?.OT_TOT_TIME_DISP_YN !== 'N');
 
     const res1 = await Action.getInfoM(payload1);
     setStats(res1);

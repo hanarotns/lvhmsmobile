@@ -2,18 +2,6 @@ import { trMsg } from '@/src/i18n';
 import { Fetch, Util } from '@/src/lib';
 import { Alert } from 'react-native';
 
-const getOtTotTimeDispYn = async (body: object) => {
-  const result = await Fetch.request('PORU010301SVC', 'getOtTotTimeDispYn', {
-    body: JSON.stringify({
-      PORU010301F1: body,
-    }),
-  });
-  if (result.TYPE === -1) {
-    Util.toastMsg(result.MSG, 'error');
-  }
-  return result.PORU010301F1;
-};
-
 const getInfoM = async (body: object) => {
   const result = await Fetch.request('PORU010301SVC', 'getInfoM', {
     body: JSON.stringify({
@@ -339,7 +327,6 @@ export {
   // 통계, 리스트 조회
   getInfoM,
   getListM,
-  getOtTotTimeDispYn,
   getUserWSEInfo,
   recall,
   recallForApprover,
