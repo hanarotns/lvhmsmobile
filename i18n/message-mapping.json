@@ -1198,7 +1198,7 @@
       "candidates": []
     },
     {
-      "source": "전자 출입증",
+      "source": "보안 전자 출입증",
       "MSG_ID": "MOBILE_000133",
       "existing": false,
       "candidates": []
@@ -1307,7 +1307,7 @@
       "candidates": []
     },
     {
-      "source": "출입하기",
+      "source": "진입/진출하기",
       "MSG_ID": "MOBILE_000146",
       "existing": false,
       "candidates": []
@@ -4405,6 +4405,30 @@
     {
       "source": "로그인 유지시간이 만료되어 로그인 화면으로 이동합니다. 다시 로그인해주세요.",
       "MSG_ID": "MOBILE_000675",
+      "existing": false,
+      "candidates": []
+    },
+    {
+      "source": "오늘 진입/진출 기록",
+      "MSG_ID": "MOBILE_000676",
+      "existing": false,
+      "candidates": []
+    },
+    {
+      "source": "진입",
+      "MSG_ID": "MOBILE_000677",
+      "existing": false,
+      "candidates": []
+    },
+    {
+      "source": "진출",
+      "MSG_ID": "MOBILE_000678",
+      "existing": false,
+      "candidates": []
+    },
+    {
+      "source": "기록 전",
+      "MSG_ID": "MOBILE_000679",
       "existing": false,
       "candidates": []
     }
@@ -8597,14 +8621,14 @@
           {
             "file": "src/screens/MyHome/BeaconAttendanceScreen.tsx",
             "line": 424,
-            "text": "전자 출입증",
+            "text": "보안 전자 출입증",
             "MSG_ID": "MOBILE_000133",
             "existing": false
           },
           {
             "file": "src/screens/MyHome/BeaconAttendanceScreen.tsx",
             "line": 437,
-            "text": "출입하기",
+            "text": "진입/진출하기",
             "MSG_ID": "MOBILE_000146",
             "existing": false
           }

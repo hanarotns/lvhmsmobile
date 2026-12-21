@@ -1,5 +1,10 @@
 # Welcome to your Expo app 👋
 
+## 프로젝트 문서
+
+- [API 정리](API.md): 인증·세션, 업무별 엔드포인트, 요청·반환 구조, 파일 API
+- [다국어 처리](I18N.md)
+
 This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
 
 ## Get started

@@ -81,3 +81,112 @@ ORDER BY MSG_LANG;
 -- 적용 SQL: 0001의 UPDATE문 사용
 -- DB 실행: 이 작업에서는 실행하지 않음
 -- ============================================================================
+
+-- ============================================================================
+-- 0005. 일용직 진입·진출 기록 카드에 조회 데이터 연결
+-- 변경 파일:
+--   src/screens/MyHome/BeaconAttendanceScreen.tsx: WA_START_DATE/TIME 및 WAST_AREA_NAME을
+--     진입 기록에, WA_END_DATE/TIME 및 WAET_AREA_NAME을 진출 기록에 연결
+--     유효한 일자·시간은 HH:mm으로 표시하고 미기록은 '기록 전' 유지
+--     저장 후 갱신 여부를 진입·진출 날짜와 시간으로 비교하도록 변경
+--   scripts/attendance-location.test.cjs: 일용직 조회 API 모의 응답 갱신 및
+--     진입·진출 표시, 미기록, 자정, 다음 날 진출, 저장 후 갱신 검증 추가
+-- DB 변경: 없음
+-- DB 실행: 이 작업에서는 실행하지 않음
+-- ============================================================================
+
+-- ============================================================================
+-- 0006. 진입·진출 시간 글씨 축소 및 일자 표시 추가
+-- 변경 파일:
+--   src/screens/MyHome/TodayAccessRecord.tsx: 시간 글씨를 28에서 22로 축소하고
+--     시간 아래에 11 크기의 일자 표시 추가
+--   src/screens/MyHome/BeaconAttendanceScreen.tsx: 각 기록의 일자를 YYYY-MM-DD로 전달
+--   scripts/attendance-location.test.cjs: 진입·진출 및 다음 날 진출 일자 검증 갱신
+-- DB 변경: 없음
+-- DB 실행: 이 작업에서는 실행하지 않음
+-- ============================================================================
+
+-- ============================================================================
+-- 0007. 일용직 진입·진출 조회 응답 필드를 MIN/MAX 기준으로 변경
+-- 변경 파일:
+--   src/screens/MyHome/BeaconAttendanceScreen.tsx: 진입은 MIN_WA_LOG_DATE,
+--     MIN_WA_LOG_TIME, MIN_WAT_AREA_NAME, 진출은 MAX_WA_LOG_DATE,
+--     MAX_WA_LOG_TIME, MAX_WAT_AREA_NAME으로 연결 및 저장 후 갱신 비교 변경
+--     조회 요청의 WA_START_DATE와 시간·일자·장소 표시 형식은 유지
+--   scripts/attendance-location.test.cjs: 조회 응답 및 검증 데이터를 새 필드로 갱신
+-- DB 변경: 없음
+-- DB 실행: 이 작업에서는 실행하지 않음
+-- ============================================================================
+
+-- ============================================================================
+-- 0008. 비콘 출입 미확인 판정을 MIN/MAX_WA_LOG_DATETIME 기준으로 변경
+-- 변경 파일:
+--   src/screens/MyHome/BeaconAttendanceScreen.tsx: 저장 전후의 MIN_WA_LOG_DATETIME과
+--     MAX_WA_LOG_DATETIME이 모두 같은 경우 출입 미확인 메시지를 표시하도록 변경
+--   scripts/attendance-location.test.cjs: DATETIME 응답 추가 및 초 단위 변경 검증
+-- DB 변경: 없음
+-- DB 실행: 이 작업에서는 실행하지 않음
+-- ============================================================================
+
+-- ============================================================================
+-- 0009. 보안 전자 출입증 및 진입/진출하기 KO/EN 문구 변경
+-- 변경 파일:
+--   i18n/db-changes.sql: 변경된 문구의 KO/EN UPDATE 4건 및 확인 SELECT 추가
+-- 메시지:
+--   MOBILE_000133 KO: 전자 출입증 → 보안 전자 출입증
+--   MOBILE_000133 EN: Digital Access Pass → Secure Digital Access Pass
+--   MOBILE_000146 KO: 출입하기 → 진입/진출하기
+--   MOBILE_000146 EN: Enter → Enter/Exit
+-- 기존 문구가 일치하는 행만 변경합니다. 각 UPDATE의 기대 반영 행수는 1행입니다.
+-- 신규 메시지 MOBILE_000676~000679는 이 UPDATE 대상에 포함하지 않습니다.
+-- 신규 등록은 db-registration.sql의 해당 INSERT문을 사용합니다.
+-- DB 실행: 이 작업에서는 실행하지 않음
+-- 적용 기록(환경/실행자/일시):
+-- ============================================================================
+
+UPDATE G1EADM.ADMSY011
+SET MSG_CONTENTS = '보안 전자 출입증',
+    STATUS = 'R',
+    CHANGE_DATE = TRUNC(CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP), 'HH24'),
+    CHANGE_USER_ID = 'shpark93',
+    CHANGE_USER_NAME = '박소희'
+WHERE MSG_ID = 'MOBILE_000133'
+  AND MSG_LANG = 'KO'
+  AND MSG_CONTENTS = '전자 출입증';
+
+UPDATE G1EADM.ADMSY011
+SET MSG_CONTENTS = 'Secure Digital Access Pass',
+    STATUS = 'R',
+    CHANGE_DATE = TRUNC(CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP), 'HH24'),
+    CHANGE_USER_ID = 'shpark93',
+    CHANGE_USER_NAME = '박소희'
+WHERE MSG_ID = 'MOBILE_000133'
+  AND MSG_LANG = 'EN'
+  AND MSG_CONTENTS = 'Digital Access Pass';
+
+UPDATE G1EADM.ADMSY011
+SET MSG_CONTENTS = '진입/진출하기',
+    STATUS = 'R',
+    CHANGE_DATE = TRUNC(CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP), 'HH24'),
+    CHANGE_USER_ID = 'shpark93',
+    CHANGE_USER_NAME = '박소희'
+WHERE MSG_ID = 'MOBILE_000146'
+  AND MSG_LANG = 'KO'
+  AND MSG_CONTENTS = '출입하기';
+
+UPDATE G1EADM.ADMSY011
+SET MSG_CONTENTS = 'Enter/Exit',
+    STATUS = 'R',
+    CHANGE_DATE = TRUNC(CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP), 'HH24'),
+    CHANGE_USER_ID = 'shpark93',
+    CHANGE_USER_NAME = '박소희'
+WHERE MSG_ID = 'MOBILE_000146'
+  AND MSG_LANG = 'EN'
+  AND MSG_CONTENTS = 'Enter';
+
+-- 적용 전후 확인: 메시지별 KO/EN 각 1행, 총 4행이어야 합니다.
+SELECT MSG_ID, MSG_LANG, MSG_CONTENTS, STATUS, CHANGE_DATE, CHANGE_USER_ID, CHANGE_USER_NAME
+FROM G1EADM.ADMSY011
+WHERE MSG_ID IN ('MOBILE_000133', 'MOBILE_000146')
+  AND MSG_LANG IN ('KO', 'EN')
+ORDER BY MSG_ID, MSG_LANG;

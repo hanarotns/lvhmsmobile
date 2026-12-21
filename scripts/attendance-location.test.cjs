@@ -220,31 +220,43 @@ test('주소 조회 중 비콘이 감지되면 getMobileDistance를 호출하지
 const dayBeacon = { uuid: 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee', major: 1, minor: 2, rssi: -60 };
 const dayOffice = { ET_AREA_CODE: 'GPS-OFFICE', ET_AREA_NAME: 'GPS 근무지', ET_SEQ_NO: 3, ET_STATUS: 'Y', SAVE_TYPE: 'GPS' };
 
-function renderDayAttendance(props, saveResult = { TYPE: 1 }) {
+const dayAttendanceRecord = {
+  MIN_WA_LOG_DATETIME: '20261126085200',
+  MIN_WA_LOG_DATE: '20261126', MIN_WA_LOG_TIME: '0852', MIN_WAT_AREA_NAME: '진입 근무지',
+  MAX_WA_LOG_DATETIME: '20261126180300',
+  MAX_WA_LOG_DATE: '20261126', MAX_WA_LOG_TIME: '1803', MAX_WAT_AREA_NAME: '진출 근무지',
+};
+
+function renderDayAttendance(props, saveResult = { TYPE: 1 }, currentRecord = {}, fetchedRecord = dayAttendanceRecord) {
   const saves = [];
   const loading = [];
   const records = [];
   const storedRecords = [];
+  const toasts = [];
   const React = require('react');
   const imports = {
     react: {
       ...React,
-      useState: initial => [initial, record => storedRecords.push(record)],
+      useState: () => [currentRecord, record => storedRecords.push(record)],
       useEffect: () => {},
     },
     'react-native': { StyleSheet: { create: value => value }, View: 'View' },
     '@/src/components': { Icon: 'Icon', LVButton: 'LVButton', LVColors: {}, Text: 'Text' },
     '@/src/i18n': { trMsg: (_, fallback) => fallback, useLanguageVersion() {} },
-    '@/src/lib': { Util: { isEmpty: value => !value || Object.keys(value).length === 0 } },
+    '@/src/lib': { Util: {
+      isEmpty: value => !value || Object.keys(value).length === 0,
+      toastMsg: (...args) => toasts.push(args),
+    } },
     '@react-native-async-storage/async-storage': { getItem: async key => key },
     dayjs: require('dayjs'),
     'dayjs/locale/ko': {},
+    './TodayAccessRecord': 'TodayAccessRecord',
     '../WorkLog/Action': {
       saveM: async payload => { saves.push({ api: 'saveM', payload }); return saveResult; },
       saveBeaconM: async payload => { saves.push({ api: 'saveBeaconM', payload }); return saveResult; },
-      getCurrentBeaconRecordM: async payload => {
+      getDailyWorkerAttendanceRecords: async payload => {
         records.push(payload);
-        return { WA_LOG_DATETIME: '20261126120000', WAT_AREA_NAME: '근무지' };
+        return fetchedRecord;
       },
     },
   };
@@ -277,10 +289,76 @@ function renderDayAttendance(props, saveResult = { TYPE: 1 }) {
     ...props,
   }));
   return {
-    saves, loading, records, storedRecords,
+    saves, loading, records, storedRecords, toasts,
+    accessRecord: elements.find(node => node.type === 'TodayAccessRecord'),
     button: elements.find(node => node.type === 'LVButton'),
     radar: elements.find(node => node.type?.name === 'BeaconRadar'),
   };
+}
+
+test('일용직: 진입·진출 날짜와 시간을 HH:mm으로 표시하고 각 장소를 구분한다', () => {
+  const { accessRecord } = renderDayAttendance({}, undefined, dayAttendanceRecord);
+  assert.deepEqual(accessRecord.props.entry, { date: '2026-11-26', time: '08:52', centerName: '진입 근무지' });
+  assert.deepEqual(accessRecord.props.exit, { date: '2026-11-26', time: '18:03', centerName: '진출 근무지' });
+});
+
+test('일용직: 진입만 있으면 진출은 기록 전으로 유지한다', () => {
+  const { accessRecord } = renderDayAttendance({}, undefined, {
+    MIN_WA_LOG_DATE: '20261126', MIN_WA_LOG_TIME: '0852', MIN_WAT_AREA_NAME: '진입 근무지',
+    MAX_WA_LOG_DATE: null, MAX_WA_LOG_TIME: null, MAX_WAT_AREA_NAME: null,
+  });
+  assert.deepEqual(accessRecord.props.entry, { date: '2026-11-26', time: '08:52', centerName: '진입 근무지' });
+  assert.equal(accessRecord.props.exit, undefined);
+});
+
+test('일용직: 기록이 없거나 날짜·시간이 불완전하면 기록 전으로 표시한다', () => {
+  for (const record of [
+    {},
+    { MIN_WA_LOG_DATE: '20261126', MAX_WA_LOG_TIME: '1803' },
+    { MIN_WA_LOG_DATE: '20260230', MIN_WA_LOG_TIME: '0852', MAX_WA_LOG_DATE: '20261126', MAX_WA_LOG_TIME: '2460' },
+    { MIN_WA_LOG_DATE: '20261126', MIN_WA_LOG_TIME: '852', MAX_WA_LOG_DATE: '202611', MAX_WA_LOG_TIME: '1803' },
+  ]) {
+    const { accessRecord } = renderDayAttendance({}, undefined, record);
+    assert.equal(accessRecord.props.entry, undefined);
+    assert.equal(accessRecord.props.exit, undefined);
+  }
+});
+
+test('일용직: 자정과 다음 날 진출 시간도 올바르게 표시한다', () => {
+  const { accessRecord } = renderDayAttendance({}, undefined, {
+    MIN_WA_LOG_DATE: '20261126', MIN_WA_LOG_TIME: '0000',
+    MAX_WA_LOG_DATE: '20261127', MAX_WA_LOG_TIME: '0130', MAX_WAT_AREA_NAME: '진출 근무지',
+  });
+  assert.deepEqual(accessRecord.props.entry, { date: '2026-11-26', time: '00:00', centerName: '' });
+  assert.deepEqual(accessRecord.props.exit, { date: '2026-11-27', time: '01:30', centerName: '진출 근무지' });
+});
+
+test('일용직: 비콘 저장 후 진출 기록이 추가되면 새 내역을 반영한다', async () => {
+  const current = { ...dayAttendanceRecord, MAX_WA_LOG_DATETIME: null, MAX_WA_LOG_DATE: null, MAX_WA_LOG_TIME: null };
+  const env = renderDayAttendance({ matchedBeacon: dayBeacon }, undefined, current);
+  await env.button.props.onPress();
+  assert.deepEqual(env.storedRecords, [dayAttendanceRecord]);
+  assert.deepEqual(env.toasts, []);
+  assert.deepEqual(env.loading, [true, false]);
+});
+
+test('일용직: 비콘 저장 후 MIN/MAX_WA_LOG_DATETIME이 그대로면 출입 미확인 메시지를 표시한다', async () => {
+  const env = renderDayAttendance({ matchedBeacon: dayBeacon }, undefined, dayAttendanceRecord);
+  await env.button.props.onPress();
+  assert.deepEqual(env.storedRecords, []);
+  assert.equal(env.toasts[0][0], '출입 가능한 비콘이 확인되지 않았습니다.');
+  assert.deepEqual(env.loading, [true, false]);
+});
+
+for (const field of ['MIN_WA_LOG_DATETIME', 'MAX_WA_LOG_DATETIME']) {
+  test(`일용직: 표시 시간이 같아도 ${field}이 바뀌면 새 기록을 반영한다`, async () => {
+    const updated = { ...dayAttendanceRecord, [field]: dayAttendanceRecord[field].slice(0, -2) + '30' };
+    const env = renderDayAttendance({ matchedBeacon: dayBeacon }, undefined, dayAttendanceRecord, updated);
+    await env.button.props.onPress();
+    assert.deepEqual(env.storedRecords, [updated]);
+    assert.deepEqual(env.toasts, []);
+    assert.deepEqual(env.loading, [true, false]);
+  });
 }
 
 for (const locationStatus of ['BEACON', 'GPS', 'NONE']) {
@@ -343,7 +421,8 @@ test('일용직: 비콘 출입은 기존 saveBeaconM에 비콘 정보를 전송�
   assert.equal(env.saves[0].payload[0].MINOR, 2);
   assert.deepEqual(env.loading, [true, false]);
   assert.equal(env.records.length, 1);
-  assert.equal(env.storedRecords[0].WAT_AREA_NAME, '근무지');
+  assert.deepEqual(env.storedRecords[0], dayAttendanceRecord);
+  assert.match(env.records[0].WA_START_DATE, /^\d{8}$/);
 });
 
 test('일용직: GPS 출입도 saveBeaconM에 확인된 근무지를 배열로 전송하고 최근 출입을 갱신한다', async () => {
@@ -368,7 +447,7 @@ test('일용직: GPS 출입도 saveBeaconM에 확인된 근무지를 배열로 �
   assert.equal('MINOR' in payload, false);
   assert.deepEqual(env.loading, [true, false]);
   assert.equal(env.records.length, 1);
-  assert.equal(env.storedRecords[0].WAT_AREA_NAME, '근무지');
+  assert.deepEqual(env.storedRecords[0], dayAttendanceRecord);
 });
 
 for (const props of [

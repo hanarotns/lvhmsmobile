@@ -62,10 +62,10 @@ const saveBeaconM = async (body: object) => {
   return result;
 };
 
-const getCurrentBeaconRecordM = async (body: object) => {
+const getDailyWorkerAttendanceRecords = async (body: object) => {
   const result = await Fetch.request(
     'PORM020201SVC',
-    'getCurrentBeaconRecordM',
+    'getDailyWorkerAttendanceRecords',
     {
       body: JSON.stringify({
         PORM020201F1: body,
@@ -81,8 +81,8 @@ const getCurrentBeaconRecordM = async (body: object) => {
 export {
   // 등록된 비콘리스트 조회
   getBeaconListM,
-  // 최근 비콘으로 등록된 기록 조회
-  getCurrentBeaconRecordM,
+  // 일용직 진출입 내역 조회
+  getDailyWorkerAttendanceRecords,
   // 특정월의 출퇴근 관련 정보 조회
   getInfoM,
   // 가장 가까운 사무실 조회

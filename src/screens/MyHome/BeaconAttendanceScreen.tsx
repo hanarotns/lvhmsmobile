@@ -13,6 +13,7 @@ import type {
 import dayjs from 'dayjs';
 import 'dayjs/locale/ko';
 import * as WLOAction from '../WorkLog/Action';
+import TodayAccessRecord from './TodayAccessRecord';
 
 /**
  * ============================================================================
@@ -24,6 +25,40 @@ interface EmployeeInfo {
   COMPANY_CODE?: string;
   EMP_ID?: string;
   EMP_NAME_LC?: string;
+}
+
+interface DailyWorkerAttendanceRecord {
+  MIN_WA_LOG_DATETIME?: string | null;
+  MIN_WA_LOG_DATE?: string | null;
+  MIN_WA_LOG_TIME?: string | null;
+  MIN_WAT_AREA_NAME?: string | null;
+  MAX_WA_LOG_DATETIME?: string | null;
+  MAX_WA_LOG_DATE?: string | null;
+  MAX_WA_LOG_TIME?: string | null;
+  MAX_WAT_AREA_NAME?: string | null;
+}
+
+function toAccessRecord(
+  date: string | null | undefined,
+  time: string | null | undefined,
+  centerName: string | null | undefined,
+) {
+  if (!date || !time || !/^\d{8}$/.test(date) || !/^\d{4}$/.test(time)) {
+    return undefined;
+  }
+
+  const dateTime = dayjs(
+    `${date.slice(0, 4)}-${date.slice(4, 6)}-${date.slice(6, 8)}T${time.slice(0, 2)}:${time.slice(2, 4)}:00`,
+  );
+  if (!dateTime.isValid() || dateTime.format('YYYYMMDDHHmm') !== date + time) {
+    return undefined;
+  }
+
+  return {
+    date: dateTime.format('YYYY-MM-DD'),
+    time: dateTime.format('HH:mm'),
+    centerName: centerName ?? '',
+  };
 }
 
 interface BeaconAttendanceScreenProps {
@@ -43,14 +78,6 @@ interface BeaconAttendanceScreenProps {
 }
 
 type Tone = 'searching' | 'detected' | 'problem';
-
-type AccessResult = 'success' | 'fail';
-
-interface LastAccessRecordProps {
-  result: AccessResult;
-  centerName: string;
-  dateTime: string;
-}
 
 /**
  * ============================================================================
@@ -93,32 +120,6 @@ const TONE_ICON: Record<Tone, string> = {
 
 /**
  * ============================================================================
- * Access Result Config
- * ============================================================================
- */
-
-const ACCESS_RESULT_CONFIG = {
-  success: {
-    get label() {
-      return trMsg('MOBILE_000144', '최근 출입');
-    },
-    icon: 'check',
-    color: '#16B364',
-    backgroundColor: '#ECFDF3',
-  },
-
-  fail: {
-    get label() {
-      return trMsg('MOBILE_000349', '실패');
-    },
-    icon: 'close',
-    color: '#F04438',
-    backgroundColor: '#FEF3F2',
-  },
-} as const;
-
-/**
- * ============================================================================
  * Radar Size
  * ============================================================================
  */
@@ -143,17 +144,17 @@ const BeaconAttendanceScreen = ({
   attendanceOffice,
 }: BeaconAttendanceScreenProps) => {
   useLanguageVersion();
-  const [currentRecord, setCurrentRecord] = useState<{
-    WA_LOG_DATETIME?: string;
-    WAT_AREA_NAME?: string;
-  }>({});
+  const [currentRecord, setCurrentRecord] =
+    useState<DailyWorkerAttendanceRecord>({});
   useEffect(() => {
     void mount();
   }, []);
 
   const mount = async () => {
-    const payload = {};
-    const result = await WLOAction.getCurrentBeaconRecordM(payload);
+    const payload = {
+      WORKING_DATE: dayjs(new Date()).format('YYYYMMDD'),
+    };
+    const result = await WLOAction.getDailyWorkerAttendanceRecords(payload);
     setCurrentRecord(result ?? {});
   };
 
@@ -199,13 +200,17 @@ const BeaconAttendanceScreen = ({
         { ...commonInfo, ...locationInfo },
       ]);
       if (saved?.TYPE === -1) return;
-      const result = await WLOAction.getCurrentBeaconRecordM({});
+      const payload = {
+        WORKING_DATE: dayjs(new Date()).format('YYYYMMDD'),
+      };
+      const result = await WLOAction.getDailyWorkerAttendanceRecords(payload);
 
       if (
         matchedBeacon &&
         !Util.isEmpty(currentRecord) &&
         !Util.isEmpty(result) &&
-        currentRecord?.WA_LOG_DATETIME === result?.WA_LOG_DATETIME
+        currentRecord.MIN_WA_LOG_DATETIME === result.MIN_WA_LOG_DATETIME &&
+        currentRecord.MAX_WA_LOG_DATETIME === result.MAX_WA_LOG_DATETIME
       ) {
         Util.toastMsg(
           trMsg('MOBILE_000461', '출입 가능한 비콘이 확인되지 않았습니다.'),
@@ -232,28 +237,16 @@ const BeaconAttendanceScreen = ({
         ? 'problem'
         : 'searching';
 
-  /**
-   * TODO
-   * 추후 API 조회 결과로 변경
-   */
-  const lastAccess = {
-    result: 'success' as AccessResult,
-    centerName: currentRecord?.WAT_AREA_NAME,
-    dateTime: dayjs(currentRecord?.WA_LOG_DATETIME, 'YYYYMMDDHHmmss').format(
-      'YYYY-MM-DD HH:mm:ss',
-    ),
-  };
-
   return (
     <View style={styles.container}>
       {/* ================================================================
-       * 전자 출입증
+       * 보안 전자 출입증
        * ================================================================ */}
 
       <View style={styles.card}>
         <View style={styles.cardTitle}>
           <Text style={styles.cardTitleText}>
-            {trMsg('MOBILE_000133', '전자 출입증')}
+            {trMsg('MOBILE_000133', '보안 전자 출입증')}
           </Text>
         </View>
 
@@ -267,7 +260,7 @@ const BeaconAttendanceScreen = ({
 
         <LVButton
           disabled={!isDetected}
-          title={trMsg('MOBILE_000146', '출입하기')}
+          title={trMsg('MOBILE_000146', '진입/진출하기')}
           onPress={handleSave}
           buttonStyle={{
             width: '85%',
@@ -275,102 +268,23 @@ const BeaconAttendanceScreen = ({
         />
       </View>
 
-      {/* ================================================================
-       * 최근 출입
-       * ================================================================ */}
-      {!Util.isEmpty(currentRecord) && (
-        <LastAccessRecord
-          result={lastAccess.result}
-          centerName={lastAccess.centerName}
-          dateTime={lastAccess.dateTime}
-        />
-      )}
+      <TodayAccessRecord
+        entry={toAccessRecord(
+          currentRecord.MIN_WA_LOG_DATE,
+          currentRecord.MIN_WA_LOG_TIME,
+          currentRecord.MIN_WAT_AREA_NAME,
+        )}
+        exit={toAccessRecord(
+          currentRecord.MAX_WA_LOG_DATE,
+          currentRecord.MAX_WA_LOG_TIME,
+          currentRecord.MAX_WAT_AREA_NAME,
+        )}
+      />
     </View>
   );
 };
 
 export default BeaconAttendanceScreen;
-
-/**
- * ============================================================================
- * Last Access Record
- * ============================================================================
- */
-
-const LastAccessRecord = ({
-  result,
-  centerName,
-  dateTime,
-}: LastAccessRecordProps) => {
-  const config = ACCESS_RESULT_CONFIG[result];
-
-  const animation = useRef(new Animated.Value(0)).current;
-
-  useEffect(() => {
-    animation.setValue(0);
-
-    Animated.spring(animation, {
-      toValue: 1,
-      friction: 6,
-      tension: 70,
-      useNativeDriver: true,
-    }).start();
-  }, [dateTime, animation]);
-
-  const animatedStyle = {
-    opacity: animation,
-    transform: [
-      {
-        translateY: animation.interpolate({
-          inputRange: [0, 1],
-          outputRange: [12, 0],
-        }),
-      },
-      {
-        scale: animation.interpolate({
-          inputRange: [0, 1],
-          outputRange: [1.96, 1],
-        }),
-      },
-    ],
-  };
-
-  return (
-    <Animated.View style={[styles.lastRecordCard, animatedStyle]}>
-      <View
-        style={[
-          styles.lastRecordIcon,
-          {
-            backgroundColor: config.backgroundColor,
-          },
-        ]}
-      >
-        <Icon name={config.icon} size={18} color={config.color} />
-      </View>
-
-      <View style={styles.lastRecordContent}>
-        <View style={styles.lastRecordInfo}>
-          <Text
-            style={[
-              styles.lastRecordLabel,
-              {
-                color: config.color,
-              },
-            ]}
-          >
-            {config.label}
-          </Text>
-
-          <Text style={styles.lastRecordCenter}>{centerName}</Text>
-        </View>
-
-        <View style={styles.lastRecordInfo}>
-          <Text style={styles.lastRecordDate}>{dateTime}</Text>
-        </View>
-      </View>
-    </Animated.View>
-  );
-};
 
 /**
  * ============================================================================
@@ -697,77 +611,5 @@ const styles = StyleSheet.create({
      * Android
      */
     elevation: 2,
-  },
-
-  /**
-   * --------------------------------------------------------------------------
-   * Last Access Record
-   * --------------------------------------------------------------------------
-   */
-
-  lastRecordCard: {
-    width: '100%',
-
-    marginTop: 16,
-
-    paddingVertical: 16,
-    paddingHorizontal: 18,
-
-    flexDirection: 'row',
-    alignItems: 'center',
-
-    backgroundColor: '#FFFFFF',
-
-    borderRadius: 18,
-
-    borderWidth: 1,
-    borderColor: '#EEF0F3',
-  },
-
-  lastRecordIcon: {
-    width: 36,
-    height: 36,
-
-    borderRadius: 18,
-
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-
-  lastRecordContent: {
-    flex: 1,
-
-    marginLeft: 12,
-  },
-
-  lastRecordInfo: {
-    flexDirection: 'row',
-
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-
-  lastRecordLabel: {
-    marginBottom: 4,
-
-    fontSize: 12,
-
-    fontWeight: '600',
-  },
-
-  lastRecordCenter: {
-    fontSize: 14,
-
-    fontWeight: '700',
-
-    color: '#344054',
-  },
-
-  lastRecordDate: {
-    fontSize: 13,
-
-    fontWeight: '500',
-
-    color: '#667085',
   },
 });

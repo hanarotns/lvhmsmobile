@@ -927,8 +927,8 @@
     },
     {
       "MSG_ID": "MOBILE_000133",
-      "KO": "전자 출입증",
-      "EN": "Digital Access Pass",
+      "KO": "보안 전자 출입증",
+      "EN": "Secure Digital Access Pass",
       "PARAMETERS": [],
       "STATUS": "영문 검토 후 DB 등록"
     },
@@ -1018,8 +1018,8 @@
     },
     {
       "MSG_ID": "MOBILE_000146",
-      "KO": "출입하기",
-      "EN": "Enter",
+      "KO": "진입/진출하기",
+      "EN": "Enter/Exit",
       "PARAMETERS": [],
       "STATUS": "영문 검토 후 DB 등록"
     },
@@ -4727,6 +4727,34 @@
       "MSG_ID": "MOBILE_000675",
       "KO": "로그인 유지시간이 만료되어 로그인 화면으로 이동합니다. 다시 로그인해주세요.",
       "EN": "Your session has expired. You will be taken to the login screen. Please sign in again.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000676",
+      "KO": "오늘 진입/진출 기록",
+      "EN": "Today's Entry/Exit Log",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000677",
+      "KO": "진입",
+      "EN": "Entry",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000678",
+      "KO": "진출",
+      "EN": "Exit",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000679",
+      "KO": "기록 전",
+      "EN": "Not recorded",
       "PARAMETERS": [],
       "STATUS": "영문 검토 후 DB 등록"
     }
