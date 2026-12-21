@@ -58,7 +58,7 @@ const TodayAccessRecord = ({ entry, exit }: TodayAccessRecordProps) => {
             {record ? (
               <View style={styles.record}>
                 <Text style={styles.time}>{record.time}</Text>
-                <Text style={styles.date}>{record.date}</Text>
+                {/* <Text style={styles.date}>{record.date}</Text> */}
                 <Text style={styles.centerName} numberOfLines={1}>
                   {record.centerName}
                 </Text>
