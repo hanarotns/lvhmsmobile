@@ -19,10 +19,10 @@
     "CHANGE_USER_ID",
     "CHANGE_USER_NAME"
   ],
-  "sourceMessageCount": 679,
+  "sourceMessageCount": 720,
   "splitMessageCount": 9,
-  "messageCount": 690,
-  "rowCount": 1380,
+  "messageCount": 731,
+  "rowCount": 1462,
   "rows": [
     {
       "MSG_ID": "MOBILE_000001",
@@ -27611,6 +27611,1646 @@
       "MSG_TYPE": "L",
       "KEYWORD": "모바일사용",
       "MSG_CONTENTS": "Not recorded",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000680",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "확정시간 수정사유를 입력하세요.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000680",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Enter a reason for changing the confirmed times.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000681",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "결재 완료 여부와 실제 출퇴근 시간을 확인하세요.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000681",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Check approval status and attendance times.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000682",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "신청자 정보를 확인하세요.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000682",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Check the applicant information.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000683",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "시간외 보상 정보를 불러오지 못했습니다.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000683",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Unable to load overtime compensation information.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000684",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "조회 기간을 확인하세요.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000684",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Check the search date range.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000685",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "님 시간외 보상 현황입니다.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000685",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "'s overtime compensation",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000686",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "총 보상 ",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000686",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Total compensation ",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000687",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "시간외 보상 예정 신청하기",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000687",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Request planned compensatory work",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000688",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "기간 검색",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000688",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Filter by date",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000689",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "시간외 보상",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000689",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Overtime compensation",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000690",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "신청되었습니다.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000690",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Request submitted.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000691",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "조출포함",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000691",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Include early work",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000692",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "시간외 보상 근무 사유를 입력하세요. (최대 150자)",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000692",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Enter the work reason (up to 150 characters).",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000693",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "확정 신청되었습니다.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000693",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Confirmation submitted.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000694",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "신청시간을 계산하고 있습니다.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000694",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Calculating work hours…",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000695",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "신청시간을 계산하지 못했습니다. 다시 불러와 주세요.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000695",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Unable to calculate hours. Reload this request.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000696",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "예정 결재 완료 및 확정 진행 상태를 확인하세요.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000696",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Check approval and confirmation status before submitting.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000697",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "반려내용을 입력하세요.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000697",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Enter the rejection reason.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000698",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "처리되었습니다.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000698",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Completed.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000699",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "선택한 신청을 처리하시겠습니까?",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000699",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Continue with this request?",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000700",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "포함",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000700",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Included",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000701",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "처리하지 못했습니다. 다시 시도해주세요.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000701",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Unable to complete the request. Please try again.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000702",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "시간외 보상 현황",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000702",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Overtime compensation status",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000703",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "시간외 보상 확정 신청하기",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000703",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Confirmed overtime compensation request",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000704",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "시간외 보상 현황 상세",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000704",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Overtime compensation details",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000705",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "시간외 보상 응답을 확인할 수 없습니다.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000705",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Unable to read the overtime compensation response.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000706",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "시간외 보상 요청을 처리하지 못했습니다.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000706",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Unable to process reward overtime.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000707",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "이 신청은 일반 시간외 예정을 이용해야 합니다.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000707",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Use the regular overtime request for this application.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000708",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "신청 가능 여부를 확인할 수 없습니다. 인사팀에 문의하세요.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000708",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Unable to verify eligibility. Please contact HR.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000709",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "보상근무 일자를 확인하세요.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000709",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Check the compensatory work date.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000710",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "시간외 보상 신청을 찾을 수 없습니다.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000710",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "The reward request is no longer available.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000711",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "확정 신청 정보를 확인하세요.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000711",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Check the confirmation request information.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000712",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "계산된 보상시간을 확인할 수 없습니다.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000712",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Unable to read the calculated compensation hours.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000713",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "현재 신청은 수정할 수 없습니다.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000713",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "This request can no longer be edited.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000714",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "현재 상태에서는 처리할 수 없습니다.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000714",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "This action is not available.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000718",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "결재선을 선택하세요.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000718",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Select an approval line.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000719",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "보상근무 일자와 시작일시를 확인하세요.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000719",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Check the work date and start time.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000720",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "종료일시는 시작일시보다 늦어야 합니다.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000720",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "The end must be later than the start.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000721",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "연장근무사유를 입력하세요.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000721",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Enter the reason for the work.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000722",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "평일/휴일",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000722",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Weekday/Holiday",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000723",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "평일",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000723",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Weekday",
       "MSG_TOOLTIP": null,
       "REMARKS": null,
       "STATUS": "C",

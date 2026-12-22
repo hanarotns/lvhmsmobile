@@ -31,6 +31,11 @@ import OVT010101 from '../screens/Overtime/OVT010101';
 import OVT010201 from '../screens/Overtime/OVT010201';
 import OVT010202 from '../screens/Overtime/OVT010202';
 import OVT010301 from '../screens/Overtime/OVT010301';
+// 시간외 보상
+import ROV010101 from '../screens/RewardOvertime/ROV010101';
+import ROV010201 from '../screens/RewardOvertime/ROV010201';
+import ROV010202 from '../screens/RewardOvertime/ROV010202';
+import ROV010301 from '../screens/RewardOvertime/ROV010301';
 // 결재
 import APR010101 from '../screens/Approval/APR010101';
 // 급여
@@ -172,6 +177,34 @@ export const HomeNavigator = (props) => {
       name='OVT010301'
       component={OVT010301}
       options={{ title: trMsg('MOBILE_000104', '시간외 현황 상세') }}
+    />
+    <Stack.Screen
+      name='ROV010101'
+      component={ROV010101}
+      options={{
+        title: trMsg('MOBILE_000702', '시간외 보상 현황'),
+      }}
+    />
+    <Stack.Screen
+      name='ROV010201'
+      component={ROV010201}
+      options={{
+        title: trMsg('MOBILE_000687', '시간외 보상 예정 신청하기'),
+      }}
+    />
+    <Stack.Screen
+      name='ROV010202'
+      component={ROV010202}
+      options={{
+        title: trMsg('MOBILE_000703', '시간외 보상 확정 신청하기'),
+      }}
+    />
+    <Stack.Screen
+      name='ROV010301'
+      component={ROV010301}
+      options={{
+        title: trMsg('MOBILE_000704', '시간외 보상 현황 상세'),
+      }}
     />
     <Stack.Screen
       name='APR010101'

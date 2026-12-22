@@ -12,6 +12,7 @@
     "test:i18n": "node --test scripts/i18n.test.cjs",
     "test:location": "node --test scripts/attendance-location.test.cjs",
     "test:session": "node --test scripts/session-expiry.test.cjs",
+    "test:reward-overtime": "node --test scripts/reward-overtime.test.cjs",
     "i18n:registration": "node scripts/build-i18n-registration.cjs"
   },
   "dependencies": {

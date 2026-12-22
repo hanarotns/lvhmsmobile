@@ -138,6 +138,23 @@ const ETC010101 = () => {
             </TouchableOpacity>
             <Divider />
             <TouchableOpacity
+              onPress={() => {
+                const isCheckMenuPermi = menuInfo.some(
+                  (item) => item.CODE === 'MMROV010101',
+                );
+                if (isCheckMenuPermi) {
+                  movingScreen.navigate('ROV010101');
+                } else {
+                  Alert.alert(trMsg('MOBILE_000547', '알림'), trMsg('MOBILE_000014', '서비스 준비중입니다.'), [{ text: trMsg('MOBILE_000549', '확인') }]);
+                }
+              }}
+              style={styles.menuButton}
+            >
+              <Icon name='view-grid-outline' color='#373747' />
+              <Text style={styles.menuText}>{trMsg('MOBILE_000689', '시간외 보상')}</Text>
+            </TouchableOpacity>
+            <Divider />
+            <TouchableOpacity
               onPress={() => movingScreen.navigate('PAL010101')}
               style={styles.menuButton}
             >

@@ -4590,18 +4590,14 @@
       "MSG_ID": "MOBILE_000656",
       "KO": "{value1} 선택",
       "EN": "Select {value1}",
-      "PARAMETERS": [
-        "value1"
-      ],
+      "PARAMETERS": ["value1"],
       "STATUS": "영문 검토 후 DB 등록"
     },
     {
       "MSG_ID": "MOBILE_000657",
       "KO": "{value1} 추가",
       "EN": "Add {value1}",
-      "PARAMETERS": [
-        "value1"
-      ],
+      "PARAMETERS": ["value1"],
       "STATUS": "영문 검토 후 DB 등록"
     },
     {
@@ -4755,6 +4751,293 @@
       "MSG_ID": "MOBILE_000679",
       "KO": "기록 전",
       "EN": "Not recorded",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000680",
+      "KO": "확정시간 수정사유를 입력하세요.",
+      "EN": "Enter a reason for changing the confirmed times.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000681",
+      "KO": "결재 완료 여부와 실제 출퇴근 시간을 확인하세요.",
+      "EN": "Check approval status and attendance times.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000682",
+      "KO": "신청자 정보를 확인하세요.",
+      "EN": "Check the applicant information.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000683",
+      "KO": "시간외 보상 정보를 불러오지 못했습니다.",
+      "EN": "Unable to load overtime compensation information.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000684",
+      "KO": "조회 기간을 확인하세요.",
+      "EN": "Check the search date range.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000685",
+      "KO": "님 시간외 보상 현황입니다.",
+      "EN": "'s overtime compensation",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000686",
+      "KO": "총 보상 ",
+      "EN": "Total compensation ",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000687",
+      "KO": "시간외 보상 예정 신청하기",
+      "EN": "Request planned compensatory work",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000688",
+      "KO": "기간 검색",
+      "EN": "Filter by date",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000689",
+      "KO": "시간외 보상",
+      "EN": "Overtime compensation",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000690",
+      "KO": "신청되었습니다.",
+      "EN": "Request submitted.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000691",
+      "KO": "조출포함",
+      "EN": "Include early work",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000692",
+      "KO": "시간외 보상 근무 사유를 입력하세요. (최대 150자)",
+      "EN": "Enter the work reason (up to 150 characters).",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000693",
+      "KO": "확정 신청되었습니다.",
+      "EN": "Confirmation submitted.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000694",
+      "KO": "신청시간을 계산하고 있습니다.",
+      "EN": "Calculating work hours…",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000695",
+      "KO": "신청시간을 계산하지 못했습니다. 다시 불러와 주세요.",
+      "EN": "Unable to calculate hours. Reload this request.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000696",
+      "KO": "예정 결재 완료 및 확정 진행 상태를 확인하세요.",
+      "EN": "Check approval and confirmation status before submitting.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000697",
+      "KO": "반려내용을 입력하세요.",
+      "EN": "Enter the rejection reason.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000698",
+      "KO": "처리되었습니다.",
+      "EN": "Completed.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000699",
+      "KO": "선택한 신청을 처리하시겠습니까?",
+      "EN": "Continue with this request?",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000700",
+      "KO": "포함",
+      "EN": "Included",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000701",
+      "KO": "처리하지 못했습니다. 다시 시도해주세요.",
+      "EN": "Unable to complete the request. Please try again.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000702",
+      "KO": "시간외 보상 현황",
+      "EN": "Overtime compensation status",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000703",
+      "KO": "시간외 보상 확정 신청하기",
+      "EN": "Confirmed overtime compensation request",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000704",
+      "KO": "시간외 보상 현황 상세",
+      "EN": "Overtime compensation details",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000705",
+      "KO": "시간외 보상 응답을 확인할 수 없습니다.",
+      "EN": "Unable to read the overtime compensation response.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000706",
+      "KO": "시간외 보상 요청을 처리하지 못했습니다.",
+      "EN": "Unable to process reward overtime.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000707",
+      "KO": "이 신청은 일반 시간외 예정을 이용해야 합니다.",
+      "EN": "Use the regular overtime request for this application.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000708",
+      "KO": "신청 가능 여부를 확인할 수 없습니다. 인사팀에 문의하세요.",
+      "EN": "Unable to verify eligibility. Please contact HR.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000709",
+      "KO": "보상근무 일자를 확인하세요.",
+      "EN": "Check the compensatory work date.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000710",
+      "KO": "시간외 보상 신청을 찾을 수 없습니다.",
+      "EN": "The reward request is no longer available.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000711",
+      "KO": "확정 신청 정보를 확인하세요.",
+      "EN": "Check the confirmation request information.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000712",
+      "KO": "계산된 보상시간을 확인할 수 없습니다.",
+      "EN": "Unable to read the calculated compensation hours.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000713",
+      "KO": "현재 신청은 수정할 수 없습니다.",
+      "EN": "This request can no longer be edited.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000714",
+      "KO": "현재 상태에서는 처리할 수 없습니다.",
+      "EN": "This action is not available.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000718",
+      "KO": "결재선을 선택하세요.",
+      "EN": "Select an approval line.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000719",
+      "KO": "보상근무 일자와 시작일시를 확인하세요.",
+      "EN": "Check the work date and start time.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000720",
+      "KO": "종료일시는 시작일시보다 늦어야 합니다.",
+      "EN": "The end must be later than the start.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000721",
+      "KO": "연장근무사유를 입력하세요.",
+      "EN": "Enter the reason for the work.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000722",
+      "KO": "평일/휴일",
+      "EN": "Weekday/Holiday",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000723",
+      "KO": "평일",
+      "EN": "Weekday",
       "PARAMETERS": [],
       "STATUS": "영문 검토 후 DB 등록"
     }
