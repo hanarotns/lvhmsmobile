@@ -1,10 +1,10 @@
-
+import { getApproverActions } from '../Common/approval';
 import dayjs from 'dayjs';
 import { trMsg, useLanguageVersion } from '@/src/i18n';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
-
+import { Input } from '@ui-kitten/components';
 import {
   LVApplicantInfo,
   LVApprLine,
@@ -14,6 +14,7 @@ import {
   LVConfirmIndicator,
   LVFormOfContents,
   LVLoadingIndicator,
+  LVModal,
   LVStyles,
   RefreshControl,
   SafeAreaView,
@@ -43,8 +44,8 @@ const ROV010301 = () => {
     viewer: { companyCode: String(empInfo?.COMPANY_CODE ?? ''), employeeId: String(empInfo?.EMP_ID ?? '') },
   }, [params, empInfo?.COMPANY_CODE, empInfo?.EMP_ID]);
   const [dt, setDt] = useState<Record<string, any>>();
-
-
+  const [refusalReason, setRefusalReason] = useState('');
+  const [isVisibleModal, setIsVisibleModal] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -168,6 +169,8 @@ const ROV010301 = () => {
       setLeaveRefresh(true);
       setConfirming(true);
       setTimeout(() => {
+        setIsVisibleModal(false);
+        setRefusalReason('');
         setConfirming(false);
         movingScreen.goBack();
       }, 1200);
@@ -215,10 +218,36 @@ const ROV010301 = () => {
     const payload = { ...dt.source.plan, ...scope(dt.source.viewer) };
     void executeAction(() => Action.cancelSchedule(payload));
   };
-
-
-
-
+  const handleRecallForApprover = () => {
+    if (!dt) return;
+    const payload = {
+      ...(kind === 'confirmed' ? dt.source.confirmation : dt.source.plan), ...scope(dt.source.viewer),
+    };
+    void executeAction(() => Action.recallForApprover(kind, [payload]));
+  };
+  const handleApproveForApprover = () => {
+    if (!dt) return;
+    const payload = {
+      ...(kind === 'confirmed' ? dt.source.confirmation : dt.source.plan), ...scope(dt.source.viewer),
+    };
+    void executeAction(() => Action.approveForApprover(kind, [payload]));
+  };
+  const handleRefusalForApprover = () => {
+    if (!refusalReason.trim()) {
+      Util.toastMsg(trMsg('MOBILE_000012', '반려사유를 입력하세요.'), 'info');
+      return;
+    }
+    if (!dt) return;
+    const payload = {
+      ...(kind === 'confirmed' ? dt.source.confirmation : dt.source.plan), ...scope(dt.source.viewer),
+      CANCEL_REMARKS: refusalReason,
+    };
+    void executeAction(() => Action.refusalForApprover(kind, [payload]));
+  };
+  const handleCloseRefusalModal = () => {
+    setIsVisibleModal(false);
+    setRefusalReason('');
+  };
   const handleRefresh = async () => {
     setRefreshing(true);
     try {
@@ -228,7 +257,9 @@ const ROV010301 = () => {
     }
   };
 
-
+  const { isNextApprover, canRecallForApprover } = getApproverActions(
+    dt?.approvalDisplayLine, source.viewer.employeeId,
+  );
   const applicantId = dt?.confirmationId ? dt.source.confirmation.EMP_ID : dt?.source.plan.EMP_ID;
   const approvalStatus = dt?.confirmationId ? dt.confirmationStatus : dt?.planStatus;
   const isApplicant = applicantId === source.viewer.employeeId;
@@ -438,9 +469,39 @@ const ROV010301 = () => {
             />
           </View>
         )}
-
+        {ready && applicantId && approvalStatus !== 'A' && !isApplicant && (isNextApprover || canRecallForApprover) && (
+          <View style={LVStyles.bottomButtonView}>
+            {canRecallForApprover && <LVButton
+              title={trMsg('MOBILE_000555', '회수')}
+              onPress={handleRecallForApprover}
+              disabled={confirming}
+              buttonStyle={LVStyles.whiteBgButton}
+              textStyle={LVStyles.whiteBgButtonText}
+            />}
+            {isNextApprover && <LVButton
+              title={trMsg('MOBILE_000551', '반려')}
+              onPress={() => setIsVisibleModal(true)}
+              disabled={confirming}
+              buttonStyle={LVStyles.grayBgButton}
+            />}
+            {isNextApprover && <LVButton
+              title={trMsg('MOBILE_000561', '결재')}
+              onPress={handleApproveForApprover}
+              disabled={confirming}
+              buttonStyle={LVStyles.defaultButton}
+            />}
+          </View>
+        )}
       </View>
-
+      {isVisibleModal && <LVModal
+        title={trMsg('MOBILE_000551', '반려')}
+        onVisible={handleCloseRefusalModal}
+        onOk={handleRefusalForApprover}
+        contents={<ContentsOfRefusal
+          refusalReason={refusalReason}
+          setRefusalReason={setRefusalReason}
+        />}
+      />}
       {loading && <LVLoadingIndicator />}
       {confirming && <LVConfirmIndicator />}
     </SafeAreaView>
@@ -448,7 +509,27 @@ const ROV010301 = () => {
 };
 export default ROV010301;
 
-
+const ContentsOfRefusal = ({ refusalReason, setRefusalReason }: {
+  refusalReason: string;
+  setRefusalReason: (value: string) => void;
+}) => {
+  useLanguageVersion();
+  return (
+    <View>
+      <Input
+        placeholder={trMsg('MOBILE_000011', '반려내용을 입력하세요')}
+        value={refusalReason}
+        onChangeText={(p) => {
+          setRefusalReason(p);
+        }}
+        size='large'
+        style={{ backgroundColor: '#FFF' }}
+        textStyle={styles.multilineInput}
+        multiline={true}
+      />
+    </View>
+  );
+};
 
 const styles = StyleSheet.create({
   container: {
@@ -487,6 +568,11 @@ const styles = StyleSheet.create({
     borderColor: '#FF9E3C',
     backgroundColor: '#FFF7EF',
     maxWidth: 100,
+  },
+  multilineInput: {
+    color: '#373747',
+    minHeight: 100,
+    textAlignVertical: 'top', // Android에서 상단 정렬
   },
   apprLineView: {
     ...LVStyles.row,

@@ -7280,28 +7280,28 @@
           },
           {
             "file": "src/screens/Approval/APR010101.tsx",
-            "line": 303,
+            "line": 305,
             "text": "완료 문서",
             "MSG_ID": "MOBILE_000379",
             "existing": false
           },
           {
             "file": "src/screens/Approval/APR010101.tsx",
-            "line": 316,
+            "line": 318,
             "text": "결재할 문서",
             "MSG_ID": "MOBILE_000201",
             "existing": false
           },
           {
             "file": "src/screens/Approval/APR010101.tsx",
-            "line": 329,
+            "line": 331,
             "text": "진행 문서",
             "MSG_ID": "MOBILE_000452",
             "existing": false
           },
           {
             "file": "src/screens/Approval/APR010101.tsx",
-            "line": 394,
+            "line": 396,
             "text": "전체",
             "MSG_ID": "MOBILE_000560",
             "existing": false
@@ -12782,266 +12782,308 @@
         "sites": [
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 60,
+            "line": 61,
             "text": "보상근무 일자와 시작일시를 확인하세요.",
             "MSG_ID": "MOBILE_000719",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 76,
+            "line": 77,
             "text": "시간외 보상 신청을 찾을 수 없습니다.",
             "MSG_ID": "MOBILE_000710",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 86,
+            "line": 87,
             "text": "시간외 보상 신청을 찾을 수 없습니다.",
             "MSG_ID": "MOBILE_000710",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 128,
+            "line": 129,
             "text": "계산된 보상시간을 확인할 수 없습니다.",
             "MSG_ID": "MOBILE_000712",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 140,
+            "line": 141,
             "text": "계산된 보상시간을 확인할 수 없습니다.",
             "MSG_ID": "MOBILE_000712",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 143,
+            "line": 144,
             "text": "계산된 보상시간을 확인할 수 없습니다.",
             "MSG_ID": "MOBILE_000712",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 175,
+            "line": 178,
             "text": "처리하지 못했습니다. 다시 시도해주세요.",
             "MSG_ID": "MOBILE_000701",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 251,
+            "line": 237,
+            "text": "반려사유를 입력하세요.",
+            "MSG_ID": "MOBILE_000012",
+            "existing": false
+          },
+          {
+            "file": "src/screens/RewardOvertime/ROV010301.tsx",
+            "line": 282,
             "text": "신청자정보",
             "MSG_ID": "MOBILE_000562",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 265,
+            "line": 296,
             "text": "예정번호",
             "MSG_ID": "MOBILE_000115",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 275,
+            "line": 306,
             "text": "예정시간",
             "MSG_ID": "MOBILE_000583",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 281,
+            "line": 312,
             "text": "확정번호",
             "MSG_ID": "MOBILE_000480",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 295,
+            "line": 326,
             "text": "확정시간",
             "MSG_ID": "MOBILE_000481",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 305,
+            "line": 336,
             "text": "총 {value1} 시간",
             "MSG_ID": "MOBILE_000001",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 314,
+            "line": 345,
             "text": "수정됨",
             "MSG_ID": "MOBILE_000334",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 325,
+            "line": 356,
             "text": "종류",
             "MSG_ID": "MOBILE_000009",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 328,
+            "line": 359,
             "text": "시간외 보상",
             "MSG_ID": "MOBILE_000689",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 336,
+            "line": 367,
             "text": "조출포함",
             "MSG_ID": "MOBILE_000691",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 342,
+            "line": 373,
             "text": "평일/휴일",
             "MSG_ID": "MOBILE_000722",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 344,
+            "line": 375,
             "text": "휴일",
             "MSG_ID": "MOBILE_000645",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 345,
+            "line": 376,
             "text": "평일",
             "MSG_ID": "MOBILE_000723",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 351,
+            "line": 382,
             "text": "주누적",
             "MSG_ID": "MOBILE_000052",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 354,
+            "line": 385,
             "text": "총 {value1} 시간",
             "MSG_ID": "MOBILE_000001",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 357,
+            "line": 388,
             "text": "총 {value1} 시간",
             "MSG_ID": "MOBILE_000001",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 362,
+            "line": 393,
             "text": "월누적",
             "MSG_ID": "MOBILE_000046",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 365,
+            "line": 396,
             "text": "총 {value1} 시간",
             "MSG_ID": "MOBILE_000001",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 368,
+            "line": 399,
             "text": "총 {value1} 시간",
             "MSG_ID": "MOBILE_000001",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 375,
+            "line": 406,
             "text": "내용",
             "MSG_ID": "MOBILE_000556",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 379,
+            "line": 410,
             "text": "비고",
             "MSG_ID": "MOBILE_000566",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 383,
+            "line": 414,
             "text": "결재선",
             "MSG_ID": "MOBILE_000550",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 402,
+            "line": 433,
             "text": "회수",
             "MSG_ID": "MOBILE_000555",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 409,
+            "line": 440,
             "text": "삭제",
             "MSG_ID": "MOBILE_000557",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 415,
+            "line": 446,
             "text": "상신",
             "MSG_ID": "MOBILE_000558",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 425,
+            "line": 456,
             "text": "예정취소",
             "MSG_ID": "MOBILE_000374",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 428,
+            "line": 459,
             "text": "주의",
             "MSG_ID": "MOBILE_000138",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 429,
+            "line": 460,
             "text": "연장예정 취소 후, 해당일자는 재신청 불가합니다.\n취소하시겠습니까?",
             "MSG_ID": "MOBILE_000362",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 431,
+            "line": 462,
             "text": "아니오",
             "MSG_ID": "MOBILE_000005",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 432,
+            "line": 463,
             "text": "예",
             "MSG_ID": "MOBILE_000006",
             "existing": false
           },
           {
             "file": "src/screens/RewardOvertime/ROV010301.tsx",
-            "line": 526,
+            "line": 475,
+            "text": "회수",
+            "MSG_ID": "MOBILE_000555",
+            "existing": false
+          },
+          {
+            "file": "src/screens/RewardOvertime/ROV010301.tsx",
+            "line": 482,
+            "text": "반려",
+            "MSG_ID": "MOBILE_000551",
+            "existing": false
+          },
+          {
+            "file": "src/screens/RewardOvertime/ROV010301.tsx",
+            "line": 488,
+            "text": "결재",
+            "MSG_ID": "MOBILE_000561",
+            "existing": false
+          },
+          {
+            "file": "src/screens/RewardOvertime/ROV010301.tsx",
+            "line": 497,
+            "text": "반려",
+            "MSG_ID": "MOBILE_000551",
+            "existing": false
+          },
+          {
+            "file": "src/screens/RewardOvertime/ROV010301.tsx",
+            "line": 520,
+            "text": "반려내용을 입력하세요",
+            "MSG_ID": "MOBILE_000011",
+            "existing": false
+          },
+          {
+            "file": "src/screens/RewardOvertime/ROV010301.tsx",
+            "line": 612,
             "text": "확정 신청 정보를 확인하세요.",
             "MSG_ID": "MOBILE_000711",
             "existing": false

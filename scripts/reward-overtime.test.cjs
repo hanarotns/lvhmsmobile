@@ -480,7 +480,29 @@ test('유효성 검사와 API 오류는 현재 언어로 표시한다', async ()
   assert.deepEqual(api.actionAlerts, [{ title: 'Notice', message: 'Server error', buttons: [{ text: 'Confirm' }] }]);
 });
 
-
+test('처리 API는 OVT처럼 저장 오류는 알림창, 나머지 오류는 토스트로 알리고 응답을 반환한다', async () => {
+  let response;
+  const api = setup(() => response);
+  const actions = ['planned', 'confirmed'].flatMap(kind => [
+    ['saveApproval', [kind, {}, []]], ['recall', [kind, {}]], ['deleteMobile', [kind, {}]],
+    ['recallForApprover', [kind, []]], ['approveForApprover', [kind, []]], ['refusalForApprover', [kind, []]],
+  ]).concat([['cancelSchedule', [{}]]]);
+  for (const type of [-1, 0, 1]) {
+    response = { TYPE: type, MSG: 'Server message' };
+    for (const [name, args] of actions) {
+      api.actionAlerts.length = 0;
+      api.actionMessages.length = 0;
+      assert.strictEqual(await api.http[name](...args), response);
+      assert.equal(api.actionAlerts.length, type === -1 && name === 'saveApproval' ? 1 : 0);
+      assert.equal(api.actionMessages.length, type === -1 && name !== 'saveApproval' ? 1 : 0);
+      if (api.actionAlerts.length) assert.deepEqual(api.actionAlerts[0], {
+        title: '알림', message: response.MSG, buttons: [{ text: '확인' }],
+      });
+      if (api.actionMessages.length) assert.deepEqual(api.actionMessages[0], { message: response.MSG, type: 'error' });
+    }
+  }
+  assert.equal(api.calls.length, actions.length * 3);
+});
 
 test('예정·확정 신청은 실패·빈 응답·통신 오류에 성공 처리하지 않고 재시도할 수 있다', async () => {
   for (const name of ['ROV010201', 'ROV010202']) {
@@ -517,7 +539,49 @@ test('예정·확정 신청은 실패·빈 응답·통신 오류에 성공 처�
   }
 });
 
-
+test('예정·확정 상세의 모든 처리는 TYPE 1일 때만 완료·갱신·뒤로 가기를 수행한다', async () => {
+  const methods = {
+    handleRecall: 'Collect', handleDelete: 'delete', handleCancelSchedule: 'cancel', handleReApprove: 'saveApproval',
+    handleRecallForApprover: 'GCollect', handleApproveForApprover: 'GApproval', handleRefusalForApprover: 'GApprovalCancel',
+  };
+  for (const kind of ['planned', 'confirmed']) {
+    for (const [handler, method] of Object.entries(methods)) {
+      if (kind === 'confirmed' && method === 'cancel') continue;
+      let response;
+      const api = setup((service, calledMethod) => {
+        if (calledMethod !== method) return detailResponses(service, calledMethod);
+        if (response instanceof Error) throw response;
+        return response;
+      });
+      const screen = api.screen('ROV010301', { source: { plan: planRow, confirmation: confirmationRow, viewer: applicant }, kind });
+      await screen.act('mount');
+      await screen.act('setIsVisibleModal', true);
+      await screen.act('setRefusalReason', 'Reason');
+      api.calls.length = 0;
+      for (response of [{ TYPE: -1, MSG: 'Rejected' }, { TYPE: 0 }, {}, undefined, null, { TYPE: '1' }, new Error('Network error')]) {
+        const state = await screen.act(handler);
+        assert.equal(state.loading, false, kind + ':' + handler);
+        assert.equal(state.submitPending.current, false);
+        assert.equal(state.confirming, false);
+        assert.equal(state.isVisibleModal, true);
+        assert.equal(state.refusalReason, 'Reason');
+        assert.deepEqual(screen.refreshes, []);
+        assert.deepEqual(screen.navigation, []);
+        assert.deepEqual(screen.timers, []);
+      }
+      assert.equal(api.calls.length, 7);
+      assert.equal(api.actionAlerts.length + api.actionMessages.length, 1);
+      assert.equal(screen.messages.filter(row => row.message === 'Rejected').length, 0);
+      response = { TYPE: 1 };
+      const state = await screen.act(handler);
+      assert.deepEqual(screen.refreshes, [true]);
+      assert.deepEqual(screen.navigation, ['back']);
+      assert.equal(screen.timers.length, 1);
+      assert.equal(state.isVisibleModal, false);
+      assert.equal(state.refusalReason, '');
+    }
+  }
+});
 
 test('저장 API 실패 시 오류를 표시하고 현황 갱신·화면 이동을 하지 않는다', async () => {
   const api = setup((service, method) => method === 'saveApproval'
@@ -581,9 +645,51 @@ test('Action은 준비된 DTO를 그대로 전송하고 계산 응답을 가공�
   }
 });
 
+test('회수·삭제·취소·결재·반려는 처리 API만 한 번 호출한다', async () => {
+  const methods = {
+    handleRecall: 'Collect', handleDelete: 'delete', handleCancelSchedule: 'cancel',
+    handleRecallForApprover: 'GCollect', handleApproveForApprover: 'GApproval', handleRefusalForApprover: 'GApprovalCancel',
+    handleReApprove: 'saveApproval',
+  };
+  for (const kind of ['planned', 'confirmed']) {
+    for (const [handler, method] of Object.entries(methods)) {
+      if (kind === 'confirmed' && method === 'cancel') continue;
+      const api = setup(detailResponses);
+      const screen = api.screen('ROV010301', { source: { plan: planRow, confirmation: confirmationRow, viewer: applicant }, kind });
+      await screen.act('mount');
+      if (handler === 'handleRefusalForApprover') {
+        await screen.act('setIsVisibleModal', true);
+        await screen.act('setRefusalReason', ' Correction ');
+      }
+      api.calls.length = 0;
+      await screen.act(handler);
+      assert.deepEqual(api.calls.map(call => call.method), [method], kind + ':' + handler);
+      const service = kind === 'planned' ? 'PORU010336' : 'PORU010337';
+      assert.equal(api.calls[0].service, service + 'SVC');
+      if (method === 'GApprovalCancel') assert.equal(api.calls[0].body[service + 'G1'].data[0].CANCEL_REMARKS, ' Correction ');
+      assert.deepEqual(screen.refreshes, [true]);
+      assert.deepEqual(screen.navigation, ['back']);
+    }
+  }
+});
 
-
-
+test('빈 반려사유와 처리 API 실패 시 갱신하거나 화면을 닫지 않는다', async () => {
+  const api = setup((service, method) => method === 'GApprovalCancel'
+    ? { TYPE: -1, MSG: 'Rejected' } : detailResponses(service, method));
+  const screen = api.screen('ROV010301', { source: { plan: planRow, viewer: applicant }, kind: 'planned' });
+  await screen.act('mount');
+  api.calls.length = 0;
+  await screen.act('setIsVisibleModal', true);
+  await screen.act('handleRefusalForApprover');
+  assert.equal(api.calls.length, 0);
+  await screen.act('setRefusalReason', 'Reason');
+  await screen.act('handleRefusalForApprover');
+  assert.deepEqual(api.calls.map(call => call.method), ['GApprovalCancel']);
+  assert.deepEqual(api.actionMessages, [{ message: 'Rejected', type: 'error' }]);
+  assert.equal(screen.messages.length, 1); // 빈 반려사유 안내만 표시한다.
+  assert.equal(screen.refreshes.length, 0);
+  assert.equal(screen.navigation.length, 0);
+});
 
 // Compare the actual detail footer JSX with the corresponding OVT footer.
 const ovtDetailButtons = (() => {
@@ -609,7 +715,33 @@ const ovtDetailButtons = (() => {
   return (dt, next, recall) => elements(render(dt, { EMP_ID: 'EMP1' }, next, recall, ...Object.values(env)), 'LVButton');
 })();
 
-
+test('상세 버튼은 예정·확정 상태와 신청자·결재선 조합에서 OVT와 동일하다', async () => {
+  const api = setup(detailResponses);
+  const screen = api.screen('ROV010301', { source: { plan: planRow, viewer: applicant }, kind: 'planned' });
+  await screen.act('setReady', true);
+  for (const confirmed of [false, true]) {
+    for (const ownerId of ['EMP1', 'OTHER', '']) {
+      for (const status of ['', 'S', 'W', 'R', 'A']) {
+        for (const role of ['none', 'next', 'previous']) {
+          const lines = role === 'next' ? [{ LINE_ID: 1, AP_TYPE: 'AP', LINE_STATUS: 'C', APPROVAL_EMP_ID: 'EMP1' }]
+            : role === 'previous' ? [{ LINE_ID: 1, AP_TYPE: 'AP', LINE_STATUS: 'A', APPROVAL_EMP_ID: 'EMP1' }] : [];
+          const state = {
+            planId: 'RW-1', confirmationId: confirmed ? 'RC-1' : undefined,
+            planStatus: confirmed ? 'A' : status, confirmationStatus: confirmed ? status : undefined,
+            plan: { applicant: {}, reason: '', remarks: '' }, hours: {}, approvalLine: [], approvalDisplayLine: lines,
+            source: { plan: { ...planRow, EMP_ID: ownerId }, confirmation: { ...confirmationRow, EMP_ID: ownerId }, viewer: applicant },
+          };
+          await screen.act('setDt', state);
+          const actual = elements(screen.view(), 'LVButton').map(node => [node.props.title, node.props.buttonStyle]);
+          const expected = ovtDetailButtons({ EMP_ID: ownerId, AP_STATUS: state.planStatus, CONFIRM_JOB_NO: state.confirmationId, CONFIRM_P_STATUS: state.confirmationStatus }, role === 'next', role === 'previous')
+            .map(node => [node.props.title, node.props.buttonStyle]);
+          assert.deepEqual(actual, expected, JSON.stringify({ confirmed, ownerId, status, role }));
+        }
+      }
+    }
+  }
+  assert.equal(api.calls.length, 0);
+});
 
 test('예정 완료 상세에는 예정취소만 표시하고 취소 확인 전에는 API를 호출하지 않는다', async () => {
   const api = setup(detailResponses);
@@ -629,7 +761,20 @@ test('예정 완료 상세에는 예정취소만 표시하고 취소 확인 전�
   assert.deepEqual(api.calls.map(call => call.method), ['cancel']);
 });
 
-
+test('상세 삭제는 OVT처럼 추가 확인창 없이 처리하고 반려 모달을 닫으면 사유를 비운다', async () => {
+  const api = setup(detailResponses);
+  const screen = api.screen('ROV010301', { source: { plan: planRow, viewer: applicant }, kind: 'planned' });
+  await screen.act('mount');
+  await screen.act('handleDelete');
+  assert.equal(screen.alerts.length, 0);
+  await screen.act('setIsVisibleModal', true);
+  await screen.act('setRefusalReason', 'Draft');
+  const modal = elements(screen.view(), 'LVModal')[0];
+  assert.equal(modal.props.buttonText, undefined);
+  const state = await screen.act('handleCloseRefusalModal');
+  assert.equal(state.refusalReason, '');
+  assert.equal(state.isVisibleModal, false);
+});
 
 test('예정·확정 신청 화면의 하단 동작은 각각 신청하기 하나다', async () => {
   const api = setup(detailResponses);
@@ -786,7 +931,31 @@ test('상세 항목·확정 정보·수정 표시·빈 결재선은 상태별로
   }
 });
 
-
+test('저장·결재 처리 중 로딩과 성공 후 완료 표시는 OVT와 같은 단계로 전환한다', async () => {
+  for (const name of ['ROV010201', 'ROV010202', 'ROV010301']) {
+    let finish;
+    const api = setup((service, method) => ['saveApproval', 'Collect'].includes(method)
+      ? new Promise(resolve => { finish = resolve; }) : detailResponses(service, method));
+    const screen = api.screen(name, { source: name === 'ROV010201' ? undefined : { plan: planRow, confirmation: confirmationRow, viewer: applicant }, kind: 'planned' }, true, false);
+    await screen.act('mount');
+    if (name === 'ROV010201') {
+      await screen.act('setOvertimeInfo', { ...screen.render().overtimeInfo, reason: 'Support' });
+      await screen.act('setApprovalLine', [{ AP_EMP_ID: 'EMP2' }]);
+    }
+    const pending = screen.render()[name === 'ROV010301' ? 'handleRecall' : 'handleSubmit']();
+    assert.equal(elements(screen.view(), 'LVLoadingIndicator').length, 1);
+    assert.equal(elements(screen.view(), 'LVConfirmIndicator').length, 0);
+    finish({ TYPE: 1 });
+    await pending;
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(elements(screen.view(), 'LVLoadingIndicator').length, 0);
+    assert.equal(elements(screen.view(), 'LVConfirmIndicator').length, 1);
+    assert.equal(screen.navigation.length, 0);
+    assert.equal(screen.timers[0].delay, 1200);
+    screen.timers[0].callback();
+    assert.deepEqual(screen.navigation, ['back']);
+  }
+});
 
 test('현황 합계는 OVT와 같은 정수·빈 값 표시를 사용한다', async () => {
   const api = setup(detailResponses);
@@ -845,16 +1014,278 @@ test('확정 상세는 예정·확정 정보를 함께 조회한다', async () =
   assert.deepEqual(state.dt.hours, { week: 12.5, month: 30, requested: 8, weekTotal: 20.5, monthTotal: 38 });
 });
 
+test('getDashboardM의 RW·RC 응답은 건수·상태·문서종류 필터와 상세 진입까지 연결된다', async () => {
+  const documents = ['RW', 'RC'].flatMap(type => [
+    ['S', 'M'], ['S', 'I'], ['A', 'I'], ['R', 'I'],
+  ].map(([status, step], index) => ({
+    RQ_TYPE: type, RQ_TYPE_NAME: type === 'RW' ? '시간외 보상 예정' : '시간외 보상 확정',
+    JOB_NO: `Q${type}-${index}`, APPROVAL_NO: `AP-${type}-${index}`,
+    COMPANY_CODE: 'CLIENT', RQ_EMP_ID: 'REQUESTER', RQ_EMP_NAME: 'Applicant', RQ_DATE: '20261210',
+    AP_STATUS: status, STEP: step, END_CNT: 4, MY_CNT: 2, IN_CNT: 2,
+  })));
+  const pending = [{ LINE_ID: 1, AP_TYPE: 'AP', LINE_STATUS: 'C', APPROVAL_EMP_ID: 'EMP1' }];
+  const api = setup((service, method, body) => {
+    if (service === 'COM050101SVC') return { TYPE: 1, data: [
+      { HQCODE: 'RC', HQNAME: '시간외 보상 확정' }, { HQCODE: 'OTHER', HQNAME: 'Unsupported' },
+      { HQCODE: 'RW', HQNAME: '시간외 보상 예정' },
+    ] };
+    if (service === 'PORU010104SVC') {
+      assert.equal(method, 'getDashboardM');
+      assert.deepEqual(body.PORU010104F1.S_RQ_TYPE_MULTI, ['VA', 'ND', 'NC', 'VU', 'VS', 'CT', 'RW', 'RC']);
+      assert.equal(body.PORU010104F1.RQ_TYPE_LIST, undefined);
+      assert.equal(body.PORU010104F1.SS_EMP_ID, 'EMP1');
+      return { TYPE: 1, PORU010104G1: documents };
+    }
+    if (method === 'get' && service === 'PORU010336SVC') {
+      assert.equal(body.PORU010336F1.S_EMP_ID, 'REQUESTER');
+      assert.equal(body.PORU010336F1.SS_EMP_ID, 'EMP1');
+      return { TYPE: 1, PORU010336G1: [
+        { ...planRow, COMPANY_CODE: 'CLIENT', EMP_ID: 'REQUESTER', JOB_NO: 'QRW-0', AP_STATUS: 'S' },
+        { ...planRow, COMPANY_CODE: 'CLIENT', EMP_ID: 'REQUESTER', JOB_NO: 'QRW-PARENT', AP_STATUS: 'A' },
+      ] };
+    }
+    if (method === 'get' && service === 'PORU010337SVC') {
+      assert.equal(body.PORU010337F1.S_EMP_ID, 'REQUESTER');
+      assert.equal(body.PORU010337F1.SS_EMP_ID, 'EMP1');
+      return { TYPE: 1, PORU010337G1: [{
+        ...confirmationRow, COMPANY_CODE: 'CLIENT', EMP_ID: 'REQUESTER', JOB_NO: 'QRW-PARENT',
+        CONFIRM_JOB_NO: 'QRC-0', CONFIRM_APPROVAL_NO: 'AP-RC-0', AP_STATUS: 'S',
+        RC_HOUR: 8, RC_WEEK_HOUR: 20, RC_MONTH_HOUR: 30,
+      }] };
+    }
+    if (service === 'PORU010399SVC') return { TYPE: 1, PORU010399G1: pending };
+    return detailResponses(service, method);
+  });
+  const dashboard = api.screen('APR010101');
+  let state = await dashboard.act('mount');
+  assert.deepEqual(state.apprFilter.map(row => row.HQCODE), ['ALL', 'RW', 'RC']);
+  assert.deepEqual(api.calls.map(call => call.method), ['getCode', 'getDashboardM']);
+  const flatList = elements(dashboard.view(), 'FlatList')[0];
+  const cards = elements(flatList.props.ListHeaderComponent, 'LVCard');
+  assert.deepEqual(cards.map(card => card.props.value), [4, 2, 2]);
+  for (const [card, count] of [['complete', 4], ['pending', 2], ['progress', 2]]) {
+    await dashboard.act('toggleCard', card);
+    state = await dashboard.act('handleApprTypeChange', 'ALL');
+    assert.equal(state.filteredList.length, count);
+    assert.equal(elements(dashboard.view(), 'FlatList')[0].props.data.length, count);
+    for (const type of ['RW', 'RC']) {
+      state = await dashboard.act('handleApprTypeChange', type);
+      assert.equal(state.filteredList.length, count / 2);
+      assert.ok(state.filteredList.every(row => row.RQ_TYPE === type));
+    }
+  }
+  assert.equal(api.calls.length, 2, '카드·문서종류 필터는 서버를 다시 조회하지 않는다');
+  await dashboard.act('toggleCard', 'pending');
+  state = await dashboard.act('handleApprTypeChange', 'ALL');
+  for (const row of state.visibleList) {
+    const card = elements(dashboard.view(), 'FlatList')[0].props.renderItem({ item: row });
+    const texts = elements(card.props.contents, 'Text').flatMap(node => node.children);
+    for (const text of [row.RQ_TYPE_NAME, row.JOB_NO, row.RQ_EMP_NAME]) assert.ok(texts.includes(text));
+    card.props.onPress();
+    const route = dashboard.navigation.at(-1);
+    assert.equal(route.screen, 'ROV010301');
+    assert.deepEqual(route.params, row);
+    api.calls.length = 0;
+    const detail = api.screen(route.screen, route.params);
+    const result = await detail.act('mount');
+    assert.equal(result.ready, true);
+    assert.equal(result.kind, row.RQ_TYPE === 'RW' ? 'planned' : 'confirmed');
+    assert.equal(result.dt.source.viewer.employeeId, 'EMP1');
+    assert.equal(result.dt.source.plan.EMP_ID, 'REQUESTER');
+    assert.equal(row.RQ_TYPE === 'RW' ? result.dt.planId : result.dt.confirmationId, row.JOB_NO);
+    assert.deepEqual(elements(detail.view(), 'LVButton').map(button => button.props.title), ['반려', '결재']);
+    assert.deepEqual(api.calls.filter(call => call.method === 'get' && call.service !== 'PORU010399SVC').map(call => call.service),
+      row.RQ_TYPE === 'RW' ? ['PORU010336SVC'] : ['PORU010337SVC', 'PORU010336SVC']);
+    assert.deepEqual(detail.messages, []);
+  }
+  // 현재 RootNavigator가 사용하는 HomeNavigator에 목록과 상세 경로가 등록되어 있어야 한다.
+  const navigatorFile = path.resolve(__dirname, '../src/navigation/HomeNavigator.tsx');
+  const navigator = ts.createSourceFile(navigatorFile, fs.readFileSync(navigatorFile, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const routes = [];
+  const visit = node => {
+    if (ts.isJsxSelfClosingElement(node) && node.tagName.getText(navigator) === 'Stack.Screen') {
+      const attributes = Object.fromEntries(node.attributes.properties.filter(ts.isJsxAttribute)
+        .map(attribute => [attribute.name.getText(navigator), attribute.initializer]));
+      routes.push([attributes.name?.text, attributes.component?.expression?.getText(navigator)]);
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(navigator);
+  assert.ok(routes.some(([name, component]) => name === 'APR010101' && component === name));
+  assert.ok(routes.some(([name, component]) => name === 'ROV010301' && component === name));
+});
+
+test('결재 현황 RW 행으로 진입하면 신청자 조회와 결재자 계정을 구분한다', async () => {
+  const plan = { ...planRow, COMPANY_CODE: 'CLIENT', EMP_ID: 'REQUESTER', JOB_NO: 'RW-APPROVAL', AP_STATUS: 'S', ND_DATE: '20261208', CLOSING_DATE: '20261208' };
+  const pending = [{ LINE_ID: 1, AP_TYPE: 'AP', LINE_STATUS: 'C', APPROVAL_EMP_ID: 'EMP1' }];
+  const api = setup((service, method, body) => {
+    assert.notEqual(service, 'PORU010337SVC');
+    if (service === 'PORU010336SVC' && method === 'get') {
+      assert.equal(body.PORU010336F1.S_COMPANY_CODE, 'CLIENT');
+      assert.equal(body.PORU010336F1.S_EMP_ID, 'REQUESTER');
+      assert.equal(body.PORU010336F1.SS_COMPANY_CODE, 'TEST');
+      assert.equal(body.PORU010336F1.SS_EMP_ID, 'EMP1');
+      assert.equal(body.PORU010336F1.DATE_GUBUN, 'REQ_DATE');
+      assert.equal(body.PORU010336F1.S_ADD_DATE_FROM, '20261205');
+      return { TYPE: 1, PORU010336G1: [plan] };
+    }
+    if (service === 'PORU010399SVC') return { TYPE: 1, PORU010399G1: pending };
+    return detailResponses(service, method);
+  });
+  const screen = api.screen('ROV010301', {
+    RQ_TYPE: 'RW', JOB_NO: plan.JOB_NO, COMPANY_CODE: 'CLIENT', RQ_EMP_ID: 'REQUESTER', EMP_ID: 'EMP1', RQ_DATE: '20261205',
+  });
+  assert.doesNotThrow(() => screen.view());
+  const state = await screen.act('mount');
+  assert.equal(state.ready, true);
+  assert.equal(state.kind, 'planned');
+  assert.equal(state.dt.planId, plan.JOB_NO);
+  assert.equal(state.dt.source.viewer.employeeId, 'EMP1');
+  assert.equal(state.dt.source.plan.EMP_ID, 'REQUESTER');
+  const buttons = elements(screen.view(), 'LVButton');
+  assert.deepEqual(buttons.map(button => button.props.title), ['반려', '결재']);
+  api.calls.length = 0;
+  buttons[1].props.onPress();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(api.calls.map(call => [call.service, call.method]), [['PORU010336SVC', 'GApproval']]);
+  assert.equal(api.calls[0].body.PORU010336G1.data[0].EMP_ID, 'REQUESTER');
+  assert.equal(api.calls[0].body.PORU010336G1.data[0].SS_EMP_ID, 'EMP1');
+  assert.equal(api.calls[0].body.PORU010336G1.data[0].COMPANY_CODE, 'CLIENT');
+  assert.equal(screen.messages.length, 0);
+});
+
+test('결재 현황 RC 문서번호로 확정을 찾고 근무일로 원 예정 정보를 조회한다', async () => {
+  const plan = { ...planRow, COMPANY_CODE: 'CLIENT', EMP_ID: 'REQUESTER', JOB_NO: 'RW-PARENT', APPROVAL_NO: 'AP-PLAN', ND_DATE: '20261208', CLOSING_DATE: '20261208' };
+  const saved = { ...confirmationRow, ...plan, CONFIRM_JOB_NO: 'RC-TARGET', CONFIRM_APPROVAL_NO: 'AP-CONFIRM', AP_STATUS: 'S',
+    RC_HOUR: '8', RC_WEEK_HOUR: '20.5', RC_MONTH_HOUR: '38', CONFIRM_NDS_DATE: '20261208', CONFIRM_NDS_TIME: '0844',
+    CONFIRM_NDE_DATE: '20261208', CONFIRM_NDE_TIME: '1707' };
+  const pending = [{ LINE_ID: 1, AP_TYPE: 'AP', LINE_STATUS: 'C', APPROVAL_EMP_ID: 'EMP1' }];
+  for (const document of [
+    { RQ_TYPE: 'RC', JOB_NO: 'RC-TARGET' },
+    { RQ_TYPE: 'RC', JOB_NO: 'RW-PARENT', CONFIRM_JOB_NO: 'RC-TARGET' },
+    { JOB_NO: 'RC-TARGET' },
+  ]) {
+    const api = setup((service, method, body) => {
+      if (service === 'PORU010337SVC' && method === 'get') {
+        assert.equal(body.PORU010337F1.S_EMP_ID, 'REQUESTER');
+        assert.equal(body.PORU010337F1.SS_EMP_ID, 'EMP1');
+        assert.equal(body.PORU010337F1.DATE_GUBUN, 'REQ_DATE');
+        assert.equal(body.PORU010337F1.S_ADD_DATE_FROM, '20261210');
+        return { TYPE: 1, PORU010337G1: [{ ...saved, JOB_NO: 'RW-OTHER', CONFIRM_JOB_NO: 'RC-OTHER' }, saved] };
+      }
+      if (service === 'PORU010336SVC' && method === 'get') {
+        assert.equal(body.PORU010336F1.DATE_GUBUN, 'OT_DATE');
+        assert.equal(body.PORU010336F1.S_ADD_DATE_FROM, '20261208');
+        assert.equal(body.PORU010336F1.S_ADD_DATE_TO, '20261208');
+        assert.equal(body.PORU010336F1.S_EMP_ID, 'REQUESTER');
+        return { TYPE: 1, PORU010336G1: [plan] };
+      }
+      if (service === 'PORU010399SVC') {
+        assert.equal(body.PORU010399F1.JOB_NO, 'RC-TARGET');
+        assert.equal(body.PORU010399F1.APPROVAL_NO, 'AP-CONFIRM');
+        return { TYPE: 1, PORU010399G1: pending };
+      }
+      return detailResponses(service, method);
+    });
+    const screen = api.screen('ROV010301', { ...document, COMPANY_CODE: 'CLIENT', RQ_EMP_ID: 'REQUESTER', RQ_DATE: '20261210' });
+    assert.doesNotThrow(() => screen.view());
+    const state = await screen.act('mount');
+    assert.equal(state.ready, true);
+    assert.equal(state.kind, 'confirmed');
+    assert.equal(state.dt.planId, 'RW-PARENT');
+    assert.equal(state.dt.confirmationId, 'RC-TARGET');
+    assert.equal(state.dt.planStatus, 'A');
+    assert.deepEqual(elements(screen.view(), 'LVButton').map(button => button.props.title), ['반려', '결재']);
+    assert.deepEqual(api.calls.filter(call => call.method === 'get' && call.service !== 'PORU010399SVC').map(call => call.service), ['PORU010337SVC', 'PORU010336SVC']);
+    api.calls.length = 0;
+    elements(screen.view(), 'LVButton')[0].props.onPress();
+    await screen.act('setRefusalReason', 'Correction needed');
+    elements(screen.view(), 'LVModal')[0].props.onOk();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(api.calls.map(call => [call.service, call.method]), [['PORU010337SVC', 'GApprovalCancel']]);
+    const body = api.calls[0].body.PORU010337G1.data[0];
+    assert.equal(body.CONFIRM_JOB_NO, 'RC-TARGET');
+    assert.equal(body.EMP_ID, 'REQUESTER');
+    assert.equal(body.SS_EMP_ID, 'EMP1');
+    assert.equal(body.CANCEL_REMARKS, 'Correction needed');
+    assert.equal(screen.messages.length, 0);
+  }
+});
+
+test('현황의 source 형식으로 다른 신청자 문서를 열어도 결재자를 조회 대상으로 쓰지 않는다', async () => {
+  const plan = { ...planRow, EMP_ID: 'REQUESTER', AP_STATUS: 'S' };
+  const api = setup((service, method, body) => {
+    if (service === 'PORU010336SVC' && method === 'get') {
+      assert.equal(body.PORU010336F1.S_EMP_ID, 'REQUESTER');
+      assert.equal(body.PORU010336F1.SS_EMP_ID, 'EMP1');
+      assert.equal(body.PORU010336F1.DATE_GUBUN, 'OT_DATE');
+      return { TYPE: 1, PORU010336G1: [plan] };
+    }
+    return detailResponses(service, method);
+  });
+  const screen = api.screen('ROV010301', { source: { plan, viewer: applicant }, kind: 'planned' });
+  const state = await screen.act('mount');
+  assert.equal(state.ready, true);
+  assert.equal(screen.messages.length, 0);
+});
 
 
-
-
-
-
-
-
-
-
+test('목록 응답에 ND_TYPE이 없어도 보상 결재 행에는 T를 전달한다', async () => {
+  const documents = [
+    { kind: 'planned', params: { JOB_NO: 'QRW00001' } },
+    { kind: 'confirmed', params: { JOB_NO: 'QRC00001' } },
+    { kind: 'confirmed', params: { JOB_NO: 'QRW00001', CONFIRM_JOB_NO: 'QRC00001' } },
+  ];
+  for (const { kind, params } of documents) for (const missing of [undefined, null, '']) {
+    const plan = { ...planRow, JOB_NO: 'QRW00001', COMPANY_CODE: 'CLIENT', EMP_ID: 'REQUESTER',
+      AP_STATUS: kind === 'planned' ? 'S' : 'A', APPROVAL_NO: 'AP-PLAN' };
+    const saved = { ...confirmationRow, ...plan, CONFIRM_JOB_NO: 'QRC00001', CONFIRM_APPROVAL_NO: 'AP-CONFIRM', AP_STATUS: 'S',
+      RC_HOUR: '8', RC_WEEK_HOUR: '20.5', RC_MONTH_HOUR: '38' };
+    delete plan.ND_TYPE;
+    delete saved.ND_TYPE;
+    if (missing !== undefined) { plan.ND_TYPE = missing; saved.ND_TYPE = missing; }
+    const api = setup((service, method, body) => {
+      if (service === 'PORU010336SVC' && method === 'get') return { TYPE: 1, PORU010336G1: [plan] };
+      if (service === 'PORU010337SVC' && method === 'get') return { TYPE: 1, PORU010337G1: [saved] };
+      if (service === 'PORU010399SVC') return { TYPE: 1, PORU010399G1: [{ LINE_ID: 1, AP_TYPE: 'AP', LINE_STATUS: 'C', APPROVAL_EMP_ID: 'EMP1' }] };
+      if (method === 'GApproval') {
+        const prefix = kind === 'planned' ? 'PORU010336' : 'PORU010337';
+        assert.equal(service, prefix + 'SVC');
+        const row = body[prefix + 'G1'].data[0];
+        // PORU010336SVC.GApproval의 근태 조회 WHERE_KEY에 해당한다.
+        const keys = { COMPANY_CODE: row.COMPANY_CODE, EMP_ID: row.EMP_ID, ND_TYPE: row.ND_TYPE, WORK_DATE: row.ND_DATE };
+        if (keys.ND_TYPE == null || keys.ND_TYPE === '') return { TYPE: -1, MSG: 'NO Param Data From WHERE_KEY : ND_TYPE' };
+        assert.deepEqual(keys, { COMPANY_CODE: 'CLIENT', EMP_ID: 'REQUESTER', ND_TYPE: 'T', WORK_DATE: '20261205' });
+        assert.equal(row.JOB_NO, 'QRW00001');
+        if (kind === 'confirmed') {
+          assert.equal(row.CONFIRM_JOB_NO, 'QRC00001');
+          assert.equal(row.CONFIRM_APPROVAL_NO, 'AP-CONFIRM');
+        } else {
+          assert.equal(row.APPROVAL_NO, 'AP-PLAN');
+        }
+        assert.equal(row.SS_EMP_ID, 'EMP1');
+        return { TYPE: 1 };
+      }
+      return detailResponses(service, method);
+    });
+    // OVT의 문서번호 판별처럼 QRW/QRC 접두어와 확정번호로 구분한다.
+    const screen = api.screen('ROV010301', { ...params, COMPANY_CODE: 'CLIENT', RQ_EMP_ID: 'REQUESTER', RQ_DATE: '20261216' });
+    const state = await screen.act('mount');
+    assert.equal(state.kind, kind);
+    assert.equal(state.ready, true);
+    assert.equal(state.dt.source.plan.ND_TYPE, 'T');
+    assert.equal(plan.ND_TYPE, missing);
+    assert.equal(saved.ND_TYPE, missing);
+    if (kind === 'confirmed') assert.equal(state.dt.source.confirmation.ND_TYPE, 'T');
+    api.calls.length = 0;
+    elements(screen.view(), 'LVButton').find(button => button.props.title === '결재').props.onPress();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(api.calls.map(call => call.method), ['GApproval']);
+    assert.deepEqual(screen.messages, []);
+    assert.deepEqual(screen.refreshes, [true]);
+    assert.deepEqual(screen.navigation, ['back']);
+  }
+});
 
 test('상신된 확정 상세·신청 화면은 ON_TIME 없는 목록에서도 저장된 시간으로 열린다', async () => {
   for (const name of ['ROV010301', 'ROV010202']) for (const status of ['S', 'A', 'W']) for (const requested of [0, 2]) {
@@ -1012,9 +1443,78 @@ test('보상 확정 신청·상세는 평일/휴일을 번역 표시하고 숨�
   }
 });
 
+test('예정 저장·재상신·결재는 웹의 XX_CHECK·REMARKS·HOLI_GUBUN 값을 그대로 전송한다', async () => {
+  for (const [early, holiday, notes] of [['Y', 'N', '  Notes\nsecond line  '], ['N', 'Y', '']]) {
+    const plan = { ...planRow, AP_STATUS: 'W', XX_CHECK: early, HOLI_GUBUN: holiday, REMARKS: notes };
+    const respond = (service, method) => service === 'PORU010336SVC' && method === 'get'
+      ? { TYPE: 1, PORU010336G1: [plan] } : detailResponses(service, method);
+    const expected = { XX_CHECK: early, REMARKS: notes, HOLI_GUBUN: holiday };
+    const fields = row => ({ XX_CHECK: row.XX_CHECK, REMARKS: row.REMARKS, HOLI_GUBUN: row.HOLI_GUBUN });
+    for (const edit of [false, true]) {
+      const api = setup(respond);
+      const screen = api.screen('ROV010201', edit ? { source: { plan, viewer: applicant } } : {});
+      await screen.act('mount');
+      await screen.act('setOvertimeInfo', { ...screen.render().overtimeInfo, includeEarly: early === 'Y', holiday: holiday === 'Y', remarks: notes, reason: 'Support' });
+      await screen.act('setApprovalLine', [{ AP_EMP_ID: 'EMP2' }]);
+      api.calls.length = 0;
+      await screen.act('handleSubmit');
+      assert.deepEqual(api.calls.map(call => call.method), ['saveApproval']);
+      assert.deepEqual(fields(api.calls[0].body.PORU010336F23), expected);
+      assert.deepEqual(Object.keys(api.calls[0].body), ['PORU010336F23', 'PORU010336G33']);
+    }
+    const api = setup(respond);
+    const screen = api.screen('ROV010301', { source: { plan, viewer: applicant }, kind: 'planned' });
+    await screen.act('mount');
+    for (const [handler, method] of [['handleReApprove', 'saveApproval'], ['handleApproveForApprover', 'GApproval'], ['handleRecallForApprover', 'GCollect'], ['handleRefusalForApprover', 'GApprovalCancel']]) {
+      await screen.act('setRefusalReason', 'Reason');
+      api.calls.length = 0;
+      await screen.act(handler);
+      assert.deepEqual(api.calls.map(call => call.method), [method]);
+      const sent = method === 'saveApproval' ? api.calls[0].body.PORU010336F23 : api.calls[0].body.PORU010336G1.data[0];
+      assert.deepEqual(fields(sent), expected);
+      if (method !== 'saveApproval') assert.deepEqual(Object.keys(api.calls[0].body), ['PORU010336G1']);
+    }
+    assert.deepEqual(fields(plan), expected);
+  }
+});
 
-
-
+test('확정 저장·재상신·결재는 조회된 보상 필드를 보존하고 누락된 경우에만 예정값을 사용한다', async () => {
+  const cases = [
+    { raw: { XX_CHECK: 'Y', HOLI_GUBUN: 'N', REMARKS: '  Confirmed notes\nline  ' }, expected: { XX_CHECK: 'Y', HOLI_GUBUN: 'N', REMARKS: '  Confirmed notes\nline  ' } },
+    { raw: { XX_CHECK: 'N', HOLI_GUBUN: 'Y', REMARKS: '' }, expected: { XX_CHECK: 'N', HOLI_GUBUN: 'Y', REMARKS: '' } },
+    { raw: {}, expected: { XX_CHECK: 'Y', HOLI_GUBUN: 'N', REMARKS: '  Plan notes  ' } },
+    { raw: { XX_CHECK: null, HOLI_GUBUN: null, REMARKS: null }, expected: { XX_CHECK: 'Y', HOLI_GUBUN: 'N', REMARKS: '  Plan notes  ' } },
+    { raw: { XX_CHECK: '', HOLI_GUBUN: '', REMARKS: '' }, expected: { XX_CHECK: '', HOLI_GUBUN: '', REMARKS: '' } },
+  ];
+  const fields = row => ({ XX_CHECK: row.XX_CHECK, HOLI_GUBUN: row.HOLI_GUBUN, REMARKS: row.REMARKS });
+  for (const item of cases) {
+    const plan = { ...planRow, XX_CHECK: 'Y', HOLI_GUBUN: 'N', REMARKS: '  Plan notes  ' };
+    const saved = { ...confirmationRow, CONFIRM_JOB_NO: 'RC-1', AP_STATUS: 'W', RC_HOUR: 8, RC_WEEK_HOUR: 20, RC_MONTH_HOUR: 30,
+      CONFIRM_NDS_DATE: '20261205', CONFIRM_NDS_TIME: '0844', CONFIRM_NDE_DATE: '20261205', CONFIRM_NDE_TIME: '1707' };
+    for (const key of ['XX_CHECK', 'HOLI_GUBUN', 'REMARKS']) delete saved[key];
+    Object.assign(saved, item.raw);
+    const original = { ...saved };
+    const api = setup((service, method) => method === 'get' && service !== 'PORU010399SVC'
+      ? { TYPE: 1, [service.replace(/SVC$/, '') + 'G1']: service === 'PORU010336SVC' ? [plan] : [saved] } : detailResponses(service, method));
+    for (const name of ['ROV010202', 'ROV010301']) {
+      const screen = api.screen(name, { source: { plan, confirmation: saved, viewer: applicant }, kind: 'confirmed' });
+      const state = await screen.act('mount');
+      assert.deepEqual(fields(state.dt.source.confirmation), item.expected);
+      const actions = name === 'ROV010202' ? [['handleSubmit', 'saveApproval']]
+        : [['handleReApprove', 'saveApproval'], ['handleApproveForApprover', 'GApproval'], ['handleRecallForApprover', 'GCollect'], ['handleRefusalForApprover', 'GApprovalCancel']];
+      for (const [handler, method] of actions) {
+        if (name === 'ROV010301') await screen.act('setRefusalReason', 'Reason');
+        api.calls.length = 0;
+        await screen.act(handler);
+        assert.deepEqual(api.calls.map(call => call.method), [method]);
+        const sent = method === 'saveApproval' ? api.calls[0].body.PORU010337F23 : api.calls[0].body.PORU010337G1.data[0];
+        assert.deepEqual(fields(sent), item.expected);
+        if (method !== 'saveApproval') assert.deepEqual(Object.keys(api.calls[0].body), ['PORU010337G1']);
+      }
+    }
+    assert.deepEqual(saved, original);
+  }
+});
 
 test('예정 신규·수정 저장은 웹 폼의 날짜·인사정보·문서번호·결재선 전체를 보존한다', async () => {
   const approvalLine = [
@@ -1087,6 +1587,30 @@ test('확정 신규·수정·재상신은 원 예정·확정 식별자와 계산
       assert.equal(sent.APPLY_WEEK_HOUR, 20.5);
       assert.equal(sent.APPLY_MONTH_HOUR, 38);
       assert.deepEqual(api.calls[0].body.PORU010337G33.data, approvalLine);
+    }
+  }
+});
+
+test('결재·결재자 회수·반려는 웹처럼 조회 행의 모든 문서·신청자·시간·사유 필드를 G1.data로 보존한다', async () => {
+  const plan = { ...planRow, JOB_NO: 'RW-KEEP', APPROVAL_NO: 'QL-PLAN', H_ND_DATE: planRow.ND_DATE, DEPT_CODE: 'D1', POSITION_CODE: 'P1', OT_LEVEL: '2',
+    REASON: '  Work reason  ', AP_STATUS: 'S', NEXT_ID: 'EMP1', LAST_ID: 'EMP2', XX_CHECK: 'N', REMARKS: '', EMAIL: 'test@example.test', APPROVAL_CHECK: 'Y', AP_LIM_DATE: '20261231' };
+  const raw = { ...confirmationRow, ...plan, CONFIRM_JOB_NO: 'RC-KEEP', CONFIRM_APPROVAL_NO: 'QL-CONFIRM', H_JOB_NO: plan.JOB_NO, CONFIRM_NDS_DATE: '20261205', CONFIRM_NDS_TIME: '0844', CONFIRM_NDE_DATE: '20261205', CONFIRM_NDE_TIME: '1707',
+    RC_HOUR: 8, RC_WEEK_HOUR: 20.5, RC_MONTH_HOUR: 38, RC_WEEK: '49', RC_MONTH: '202612', CHANGE_CHECK: 'Y', RC_CHANGE_REASON: '  Change reason  ', CONFIRM_REMARKS: ' Confirm notes ' };
+  for (const kind of ['planned', 'confirmed']) {
+    const api = setup((service, method) => method === 'get' && service !== 'PORU010399SVC'
+      ? { TYPE: 1, [service.replace(/SVC$/, '') + 'G1']: service === 'PORU010336SVC' ? [plan] : [raw] } : detailResponses(service, method));
+    const screen = api.screen('ROV010301', { source: { plan, confirmation: raw, viewer: applicant }, kind });
+    await screen.act('mount');
+    const service = kind === 'planned' ? 'PORU010336' : 'PORU010337';
+    for (const [handler, method] of [['handleApproveForApprover', 'GApproval'], ['handleRecallForApprover', 'GCollect'], ['handleRefusalForApprover', 'GApprovalCancel']]) {
+      await screen.act('setRefusalReason', '  Reject reason\nsecond line  ');
+      api.calls.length = 0;
+      await screen.act(handler);
+      assert.deepEqual(api.calls.map(call => call.method), [method]);
+      assert.deepEqual(api.calls[0].body, { [service + 'G1']: { data: [{
+        ...(kind === 'planned' ? plan : raw), ND_TYPE: 'T', S_COMPANY_CODE: 'TEST', SS_COMPANY_CODE: 'TEST', SS_EMP_ID: 'EMP1', SS_USER_ROLE: 'U',
+        ...(method === 'GApprovalCancel' ? { CANCEL_REMARKS: '  Reject reason\nsecond line  ' } : {}),
+      }] } });
     }
   }
 });

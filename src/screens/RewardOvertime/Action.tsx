@@ -158,14 +158,48 @@ const deleteMobile = async (type: string, body: object) => {
   return result;
 };
 
+const recallForApprover = async (type: string, body: object[]) => {
+  const serviceName = type === 'planned' ? 'PORU010336' : 'PORU010337';
+  const result = await Fetch.request(`${serviceName}SVC`, 'GCollect', {
+    body: JSON.stringify({
+      [`${serviceName}G1`]: { data: body },
+    }),
+  });
+  if (result.TYPE === -1) {
+    Util.toastMsg(result.MSG, 'error');
+  }
+  return result;
+};
 
+const refusalForApprover = async (type: string, body: object[]) => {
+  const serviceName = type === 'planned' ? 'PORU010336' : 'PORU010337';
+  const result = await Fetch.request(`${serviceName}SVC`, 'GApprovalCancel', {
+    body: JSON.stringify({
+      [`${serviceName}G1`]: { data: body },
+    }),
+  });
+  if (result.TYPE === -1) {
+    Util.toastMsg(result.MSG, 'error');
+  }
+  return result;
+};
 
-
-
-
+const approveForApprover = async (type: string, body: object[]) => {
+  const serviceName = type === 'planned' ? 'PORU010336' : 'PORU010337';
+  const result = await Fetch.request(`${serviceName}SVC`, 'GApproval', {
+    body: JSON.stringify({
+      [`${serviceName}G1`]: { data: body },
+    }),
+  });
+  if (result.TYPE === -1) {
+    Util.toastMsg(result.MSG, 'error');
+  }
+  return result;
+};
 
 export {
   accrueTime,
+  approveForApprover,
   calTime,
   cancelSchedule,
   deleteMobile,
@@ -175,6 +209,8 @@ export {
   getOnTime,
   getUserWSEInfo,
   recall,
+  recallForApprover,
+  refusalForApprover,
   saveApproval,
   weekTime,
 };

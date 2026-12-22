@@ -358,3 +358,21 @@ INSERT INTO G1EADM.ADMSY011 (MSG_ID, MSG_LANG, L_FUNC_CODE, MSG_TYPE, KEYWORD, M
 INSERT INTO G1EADM.ADMSY011 (MSG_ID, MSG_LANG, L_FUNC_CODE, MSG_TYPE, KEYWORD, MSG_CONTENTS, MSG_TOOLTIP, REMARKS, STATUS, TIME_ZONE, ADD_DATE, ADD_USER_ID, ADD_USER_NAME, CHANGE_DATE, CHANGE_USER_ID, CHANGE_USER_NAME) VALUES ('MOBILE_000722', 'EN', 'POR', 'L', '모바일사용', 'Weekday/Holiday', NULL, NULL, 'C', 'GMT +09:00', CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP), 'shpark93', '박소희', NULL, NULL, NULL);
 INSERT INTO G1EADM.ADMSY011 (MSG_ID, MSG_LANG, L_FUNC_CODE, MSG_TYPE, KEYWORD, MSG_CONTENTS, MSG_TOOLTIP, REMARKS, STATUS, TIME_ZONE, ADD_DATE, ADD_USER_ID, ADD_USER_NAME, CHANGE_DATE, CHANGE_USER_ID, CHANGE_USER_NAME) VALUES ('MOBILE_000723', 'KO', 'POR', 'L', '모바일사용', '평일', NULL, NULL, 'C', 'GMT +09:00', CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP), 'shpark93', '박소희', NULL, NULL, NULL);
 INSERT INTO G1EADM.ADMSY011 (MSG_ID, MSG_LANG, L_FUNC_CODE, MSG_TYPE, KEYWORD, MSG_CONTENTS, MSG_TOOLTIP, REMARKS, STATUS, TIME_ZONE, ADD_DATE, ADD_USER_ID, ADD_USER_NAME, CHANGE_DATE, CHANGE_USER_ID, CHANGE_USER_NAME) VALUES ('MOBILE_000723', 'EN', 'POR', 'L', '모바일사용', 'Weekday', NULL, NULL, 'C', 'GMT +09:00', CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP), 'shpark93', '박소희', NULL, NULL, NULL);
+
+-- ============================================================================
+-- 0030. 결재 기능 추가
+-- 변경 파일:
+--   src/screens/RewardOvertime/Action.tsx
+--   src/screens/RewardOvertime/ROV010301.tsx
+--   src/screens/Approval/APR010101.tsx
+--   scripts/reward-overtime.test.cjs
+--   i18n/message-mapping.json
+--   i18n/db-changes.sql
+-- APR의 RW/RC 조회 대상·문서종류·상세 연결을 추가하고 getDashboardM/S_RQ_TYPE_MULTI 유지
+-- 보상 상세의 결재자 승인·반려·회수 버튼과 처리 API 추가
+-- 예정/확정 문서 구분, 신청자/결재자 식별, ND_TYPE 및 조회 행·사유 보존 적용
+-- 단일 처리 호출·실패 시 성공 처리 방지와 결재 목록부터 상세 연결까지 모의 응답 검증
+-- 다국어 문구 추가 및 DB SQL 변경 없음. 화면 문구 참조 위치만 갱신
+-- config.prd.json의 사용자 로컬 수정은 보존하고 커밋에서 제외
+-- 실제 서버 API 및 DB 실행 없음
+-- ============================================================================
