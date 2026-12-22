@@ -414,6 +414,11 @@ const LEA010301 = ({ navigation }) => {
                                 })
                             : trMsg('MOBILE_000021', '총 {value1} 일', { value1: dt?.PERIOD || '0' })}
                         </Text>
+                        {deductionSummary && dt?.AP_STATUS !== 'A' && (
+                          <Text style={styles.deductionNoticeText}>
+                            {trMsg('MOBILE_000730', '※ 결재완료 시점의 잔여 보상휴가에 따라 변경될 수 있습니다.')}
+                          </Text>
+                        )}
                         {!!deductionSummary?.mixedDays && <Text style={styles.totalCntText}>
                           {trMsg('MOBILE_000726', '보상휴가·연차 혼합 {value1}일', { value1: deductionSummary.mixedDays })}
                         </Text>}
@@ -905,6 +910,12 @@ const styles = StyleSheet.create({
     color: '#39CCCC',
     fontWeight: '700',
     fontSize: 14,
+  },
+  deductionNoticeText: {
+    color: '#6A727B',
+    fontSize: 12,
+    lineHeight: 18,
+    marginTop: 4,
   },
   multilineInput: {
     color: '#373747',

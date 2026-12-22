@@ -5103,6 +5103,13 @@
       "EN": "The deduction type is unavailable.",
       "PARAMETERS": [],
       "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000730",
+      "KO": "※ 결재완료 시점의 잔여 보상휴가에 따라 변경될 수 있습니다.",
+      "EN": "※ The deduction may change depending on the remaining compensatory leave at final approval.",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
     }
   ],
   "defaults": {

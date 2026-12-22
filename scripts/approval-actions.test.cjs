@@ -183,18 +183,24 @@ test('휴가 상세의 총 일수 자리에 보상·연차를 표시하고 기�
   const render = (data, result) => renderScreen('AnnualLeave/LEA010301', 'APPROVER', data, undefined, result);
   const pending = render(detail, summary);
   assert.ok(pending.texts.includes('예상 보상휴가 0.5일 / 연차 0일'));
+  const notice = '※ 결재완료 시점의 잔여 보상휴가에 따라 변경될 수 있습니다.';
+  assert.ok(pending.texts.includes(notice));
   assert.ok(!pending.texts.includes('총 0.5 일'));
   assert.ok(pending.chips.some(chip => chip.rightText === '오전반차 (0.5)'));
   const complete = render({ ...detail, AP_STATUS: 'A' }, { ...summary, mixedDays: 0.5, unknownDays: 1, otherDays: 2 });
+  assert.ok(!complete.texts.includes(notice));
   for (const text of ['보상휴가 0.5일 / 연차 0일', '보상휴가·연차 혼합 0.5일', '차감 구분 미확인 1일', '기타 휴가 2일']) {
     assert.ok(complete.texts.includes(text));
   }
   const failed = render(detail);
+  assert.ok(!failed.texts.includes(notice));
   assert.ok(failed.texts.includes('총 0.5 일'));
   assert.ok(failed.texts.includes('차감 구분을 확인할 수 없습니다.'));
   const other = render({ ...detail, DETAIL: [{ VA_TYPE: 'OD', PERIOD: 1 }] });
+  assert.ok(!other.texts.includes(notice));
   assert.ok(!other.texts.includes('차감 구분을 확인할 수 없습니다.'));
   const change = render({ ...detail, CGRQ_JOB_NO: 'CHANGE', RQ_TYPE: 'VU' });
+  assert.ok(!change.texts.includes(notice));
   assert.ok(change.formTitles.includes('변경정보'));
   assert.ok(change.texts.includes('총 0.5 일'));
   assert.ok(!change.texts.includes('차감 구분을 확인할 수 없습니다.'));

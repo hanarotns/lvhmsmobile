@@ -1,6 +1,6 @@
 -- 읽기 전용 확인 SQL: INSERT 실행 전후 같은 연결·세션에서 실행하세요.
 -- 최초 등록 전: 결과 0행. 결과가 있으면 이미 등록된 대상이 있으므로 전체 INSERT를 재실행하지 마세요.
--- 등록 후: KO·EN 각각 ROW_COUNT=740, MESSAGE_COUNT=740가 기대값입니다.
+-- 등록 후: KO·EN 각각 ROW_COUNT=741, MESSAGE_COUNT=741가 기대값입니다.
 -- 커밋 전 결과는 같은 세션에서만 확인할 수 있습니다.
 SELECT MSG_LANG, COUNT(*) AS ROW_COUNT, COUNT(DISTINCT MSG_ID) AS MESSAGE_COUNT
 FROM G1EADM.ADMSY011
@@ -745,7 +745,8 @@ WHERE MSG_LANG IN ('KO', 'EN')
   'MOBILE_000726',
   'MOBILE_000727',
   'MOBILE_000728',
-  'MOBILE_000729'
+  'MOBILE_000729',
+  'MOBILE_000730'
 )
 GROUP BY MSG_LANG
 ORDER BY MSG_LANG;

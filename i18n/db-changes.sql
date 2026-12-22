@@ -423,3 +423,21 @@ INSERT INTO G1EADM.ADMSY011 (MSG_ID, MSG_LANG, L_FUNC_CODE, MSG_TYPE, KEYWORD, M
 INSERT INTO G1EADM.ADMSY011 (MSG_ID, MSG_LANG, L_FUNC_CODE, MSG_TYPE, KEYWORD, MSG_CONTENTS, MSG_TOOLTIP, REMARKS, STATUS, TIME_ZONE, ADD_DATE, ADD_USER_ID, ADD_USER_NAME, CHANGE_DATE, CHANGE_USER_ID, CHANGE_USER_NAME) VALUES ('MOBILE_000728', 'EN', 'POR', 'L', '모바일사용', 'Other leave: {value1} days', NULL, NULL, 'C', 'GMT +09:00', CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP), 'shpark93', '박소희', NULL, NULL, NULL);
 INSERT INTO G1EADM.ADMSY011 (MSG_ID, MSG_LANG, L_FUNC_CODE, MSG_TYPE, KEYWORD, MSG_CONTENTS, MSG_TOOLTIP, REMARKS, STATUS, TIME_ZONE, ADD_DATE, ADD_USER_ID, ADD_USER_NAME, CHANGE_DATE, CHANGE_USER_ID, CHANGE_USER_NAME) VALUES ('MOBILE_000729', 'KO', 'POR', 'L', '모바일사용', '차감 구분을 확인할 수 없습니다.', NULL, NULL, 'C', 'GMT +09:00', CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP), 'shpark93', '박소희', NULL, NULL, NULL);
 INSERT INTO G1EADM.ADMSY011 (MSG_ID, MSG_LANG, L_FUNC_CODE, MSG_TYPE, KEYWORD, MSG_CONTENTS, MSG_TOOLTIP, REMARKS, STATUS, TIME_ZONE, ADD_DATE, ADD_USER_ID, ADD_USER_NAME, CHANGE_DATE, CHANGE_USER_ID, CHANGE_USER_NAME) VALUES ('MOBILE_000729', 'EN', 'POR', 'L', '모바일사용', 'The deduction type is unavailable.', NULL, NULL, 'C', 'GMT +09:00', CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP), 'shpark93', '박소희', NULL, NULL, NULL);
+
+-- ============================================================================
+-- 0032. 휴가원 상세 예상 차감에 결재완료 시점 안내 추가
+-- 변경 파일:
+--   src/screens/AnnualLeave/LEA010301.tsx: 예상 차감 합계 아래에 요청 문구 표시
+--     ※ 결재완료 시점의 잔여 보상휴가에 따라 변경될 수 있습니다.
+--     완료 문서·차감 계산 불가·변경 문서에는 안내 표시 제외
+--   scripts/approval-actions.test.cjs: 예상 상태에서만 안내를 표시하는지 기존 화면 테스트 보강
+--   i18n/new-messages.json, i18n/message-mapping.json: MOBILE_000730 KO/EN 및 참조 위치 추가
+--   i18n/db-registration.json, i18n/db-registration.sql, i18n/db-registration-check.sql:
+--     기본 ID 730개 + 부분 ID 11개, KO/EN 총 1482행으로 등록 자료 갱신
+--   I18N.md, i18n/DBEAVER.md: 등록 건수와 다음 신규 문구 ID 갱신
+--   i18n/db-changes.sql: 변경 내역 및 신규 메시지 등록 SQL
+-- DB 실행: 이 작업에서는 실행하지 않음. 기등록 여부 확인 후 미등록 행만 적용
+-- ============================================================================
+
+INSERT INTO G1EADM.ADMSY011 (MSG_ID, MSG_LANG, L_FUNC_CODE, MSG_TYPE, KEYWORD, MSG_CONTENTS, MSG_TOOLTIP, REMARKS, STATUS, TIME_ZONE, ADD_DATE, ADD_USER_ID, ADD_USER_NAME, CHANGE_DATE, CHANGE_USER_ID, CHANGE_USER_NAME) VALUES ('MOBILE_000730', 'KO', 'POR', 'L', '모바일사용', '※ 결재완료 시점의 잔여 보상휴가에 따라 변경될 수 있습니다.', NULL, NULL, 'C', 'GMT +09:00', CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP), 'shpark93', '박소희', NULL, NULL, NULL);
+INSERT INTO G1EADM.ADMSY011 (MSG_ID, MSG_LANG, L_FUNC_CODE, MSG_TYPE, KEYWORD, MSG_CONTENTS, MSG_TOOLTIP, REMARKS, STATUS, TIME_ZONE, ADD_DATE, ADD_USER_ID, ADD_USER_NAME, CHANGE_DATE, CHANGE_USER_ID, CHANGE_USER_NAME) VALUES ('MOBILE_000730', 'EN', 'POR', 'L', '모바일사용', '※ The deduction may change depending on the remaining compensatory leave at final approval.', NULL, NULL, 'C', 'GMT +09:00', CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP), 'shpark93', '박소희', NULL, NULL, NULL);
