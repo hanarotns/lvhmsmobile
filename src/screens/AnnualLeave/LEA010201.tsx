@@ -59,6 +59,7 @@ import * as COMAction from '../Common/Action'; // API통신 (공통)
 import * as MYHAction from '../MyHome/Action'; // API통신 (파일첨부)
 import * as WLOAction from '../WorkLog/Action'; // API통신 (달력)
 import * as Action from './Action';
+import { calculateLeaveDeduction } from './leaveDeduction';
 
 type RootStackParamList = {
   DetailScreen: undefined;
@@ -83,7 +84,7 @@ const LEA010201 = () => {
   const [refreshing, setRefreshing] = useState(false);
 
   // mount API 기본 정보
-  const [config, setConfig] = useState({});
+  const [config, setConfig] = useState<{ REWARD_QTY?: number | string }>({});
   const [officialLeaveType, setOfficialLeaveType] = useState({});
   // 휴가 HD
   const [hd, setHd] = useState({
@@ -111,6 +112,16 @@ const LEA010201 = () => {
   const [isVisibleInfoModal, setIsVisibleInfoModal] = useState(false);
   const [isVisibleAttachModal, setIsVisibleAttachModal] = useState(false);
   const [isPostModal, setIsPostModal] = useState(false);
+
+  const {
+    initialRewardHours,
+    rewardDeductionHours,
+    remainingRewardHours,
+    annualDeductionDays,
+  } = calculateLeaveDeduction(config?.REWARD_QTY, infoList);
+
+  const formatRewardDays = (hours: number) =>
+    `${Math.floor(hours / 4) * 0.5} ${trMsg('MOBILE_000008', '일')}`;
 
   useEffect(() => {
     mount();
@@ -471,28 +482,45 @@ const LEA010201 = () => {
                 </View>
               }
             />
+            {initialRewardHours > 0 && (
+              <LVFormOfContents>
+                <View style={[LVStyles.row, { flex: 1, marginVertical: 12 }]}>
+                  <LeaveDayItem
+                    label={trMsg('MOBILE_000715', '잔여 보상휴가')}
+                    value={formatRewardDays(initialRewardHours)}
+                    subValue={`(${initialRewardHours}h)`}
+                  />
+                  <Text style={styles.operatorText}>-</Text>
+                  <LeaveDayItem
+                    label={trMsg('MOBILE_000716', '차감 보상휴가')}
+                    value={formatRewardDays(rewardDeductionHours)}
+                    subValue={`(${rewardDeductionHours}h)`}
+                  />
+                  <Text style={styles.operatorText}>=</Text>
+                  <LeaveDayItem
+                    label={trMsg('MOBILE_000717', '이후 보상휴가')}
+                    value={formatRewardDays(remainingRewardHours)}
+                    subValue={`(${remainingRewardHours}h)`}
+                  />
+                </View>
+              </LVFormOfContents>
+            )}
             <LVFormOfContents
               children={
                 <View style={[LVStyles.row, { flex: 1, marginVertical: 12 }]}>
                   <LeaveDayItem
                     label={trMsg('MOBILE_000131', '잔여 연차')}
-                    value={
-                      route?.params?.REM_VC_QTY - route?.params?.VALID_VA_QTY
-                    }
+                    value={`${route?.params?.REM_VC_QTY - route?.params?.VALID_VA_QTY} ${trMsg('MOBILE_000008', '일')}`}
                   />
                   <Text style={styles.operatorText}>-</Text>
                   <LeaveDayItem
                     label={trMsg('MOBILE_000108', '신청 연차')}
-                    value={hd?.PERIOD}
+                    value={`${annualDeductionDays} ${trMsg('MOBILE_000008', '일')}`}
                   />
                   <Text style={styles.operatorText}>=</Text>
                   <LeaveDayItem
                     label={trMsg('MOBILE_000124', '이후 연차')}
-                    value={
-                      route?.params?.REM_VC_QTY -
-                      route?.params?.VALID_VA_QTY -
-                      hd?.PERIOD
-                    }
+                    value={`${route?.params?.REM_VC_QTY - route?.params?.VALID_VA_QTY - annualDeductionDays} ${trMsg('MOBILE_000008', '일')}`}
                   />
                 </View>
               }
@@ -776,13 +804,16 @@ const AddNEditIconButton = (props) => {
 const LeaveDayItem = ({
   label,
   value,
+  subValue,
 }: {
   label: string;
   value: string | number;
+  subValue?: string;
 }) => (
   <View style={styles.leavedayCalculation}>
     <Text style={styles.leaveDayLabel}>{label}</Text>
     <Text style={styles.leaveDayValue}>{value}</Text>
+    {subValue && <Text style={styles.leaveDaySubValue}>{subValue}</Text>}
   </View>
 );
 
@@ -1333,6 +1364,11 @@ const styles = StyleSheet.create({
   leaveDayValue: {
     fontSize: 20,
     fontWeight: '700',
+  },
+  leaveDaySubValue: {
+    fontSize: 12,
+    color: '#6A727B',
+    marginTop: 2,
   },
   operatorText: {
     fontSize: 20,

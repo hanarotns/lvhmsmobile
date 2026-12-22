@@ -4643,6 +4643,24 @@
       "candidates": []
     },
     {
+      "source": "잔여 보상휴가",
+      "MSG_ID": "MOBILE_000715",
+      "existing": false,
+      "candidates": []
+    },
+    {
+      "source": "차감 보상휴가",
+      "MSG_ID": "MOBILE_000716",
+      "existing": false,
+      "candidates": []
+    },
+    {
+      "source": "이후 보상휴가",
+      "MSG_ID": "MOBILE_000717",
+      "existing": false,
+      "candidates": []
+    },
+    {
       "source": "결재선을 선택하세요.",
       "MSG_ID": "MOBILE_000718",
       "existing": false,
@@ -4675,6 +4693,42 @@
     {
       "source": "평일",
       "MSG_ID": "MOBILE_000723",
+      "existing": false,
+      "candidates": []
+    },
+    {
+      "source": "보상휴가 {value1}일 / 연차 {value2}일",
+      "MSG_ID": "MOBILE_000724",
+      "existing": false,
+      "candidates": []
+    },
+    {
+      "source": "예상 보상휴가 {value1}일 / 연차 {value2}일",
+      "MSG_ID": "MOBILE_000725",
+      "existing": false,
+      "candidates": []
+    },
+    {
+      "source": "보상휴가·연차 혼합 {value1}일",
+      "MSG_ID": "MOBILE_000726",
+      "existing": false,
+      "candidates": []
+    },
+    {
+      "source": "차감 구분 미확인 {value1}일",
+      "MSG_ID": "MOBILE_000727",
+      "existing": false,
+      "candidates": []
+    },
+    {
+      "source": "기타 휴가 {value1}일",
+      "MSG_ID": "MOBILE_000728",
+      "existing": false,
+      "candidates": []
+    },
+    {
+      "source": "차감 구분을 확인할 수 없습니다.",
+      "MSG_ID": "MOBILE_000729",
       "existing": false,
       "candidates": []
     }
@@ -6013,296 +6067,611 @@
         "sites": [
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 167,
+            "line": 124,
+            "text": "일",
+            "MSG_ID": "MOBILE_000008",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 184,
             "text": "파일 크기는 5MB 이하여야 합니다.",
             "MSG_ID": "MOBILE_000022",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 185,
+            "line": 205,
             "text": "파일을 선택하는 중 오류가 발생했습니다.",
             "MSG_ID": "MOBILE_000057",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 205,
+            "line": 228,
             "text": "파일이 삭제되었습니다.",
             "MSG_ID": "MOBILE_000058",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 207,
+            "line": 233,
             "text": "파일 삭제 중 오류가 발생했습니다.",
             "MSG_ID": "MOBILE_000054",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 223,
+            "line": 252,
             "text": "업로드할 파일이 없습니다.",
             "MSG_ID": "MOBILE_000044",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 247,
+            "line": 279,
             "text": "{value1} 업로드 실패",
             "MSG_ID": "MOBILE_000028",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 257,
+            "line": 294,
             "text": "파일 업로드가 완료되었습니다.",
             "MSG_ID": "MOBILE_000056",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 296,
+            "line": 335,
             "text": "결재선을 선택하세요",
             "MSG_ID": "MOBILE_000002",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 300,
+            "line": 339,
             "text": "신청정보를 선택하세요",
             "MSG_ID": "MOBILE_000042",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 304,
+            "line": 344,
             "text": "휴가 신청 내용을 입력하세요",
             "MSG_ID": "MOBILE_000150",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 310,
+            "line": 352,
             "text": "공가종류를 선택하세요",
             "MSG_ID": "MOBILE_000082",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 314,
+            "line": 356,
             "text": "첨부파일을 추가하세요",
             "MSG_ID": "MOBILE_000142",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 387,
+            "line": 440,
             "text": "결재선",
             "MSG_ID": "MOBILE_000550",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 396,
+            "line": 449,
             "text": "신청정보",
             "MSG_ID": "MOBILE_000563",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 401,
+            "line": 454,
             "text": "우측버튼을 선택하세요.",
             "MSG_ID": "MOBILE_000007",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 436,
+            "line": 489,
+            "text": "잔여 보상휴가",
+            "MSG_ID": "MOBILE_000715",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 495,
+            "text": "차감 보상휴가",
+            "MSG_ID": "MOBILE_000716",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 501,
+            "text": "이후 보상휴가",
+            "MSG_ID": "MOBILE_000717",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 512,
             "text": "잔여 연차",
             "MSG_ID": "MOBILE_000131",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 442,
+            "line": 513,
+            "text": "일",
+            "MSG_ID": "MOBILE_000008",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 517,
             "text": "신청 연차",
             "MSG_ID": "MOBILE_000108",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 445,
+            "line": 518,
+            "text": "일",
+            "MSG_ID": "MOBILE_000008",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 522,
             "text": "이후 연차",
             "MSG_ID": "MOBILE_000124",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 459,
+            "line": 523,
+            "text": "일",
+            "MSG_ID": "MOBILE_000008",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 532,
             "text": "공가종류",
             "MSG_ID": "MOBILE_000081",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 476,
+            "line": 551,
+            "text": "근무일자",
+            "MSG_ID": "MOBILE_000665",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 566,
+            "text": "출생일자",
+            "MSG_ID": "MOBILE_000666",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 581,
+            "text": "{value1}차 사용",
+            "MSG_ID": "MOBILE_000668",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 594,
             "text": "첨부파일",
             "MSG_ID": "MOBILE_000553",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 481,
+            "line": 599,
             "text": "우측버튼을 선택하세요.",
             "MSG_ID": "MOBILE_000007",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 496,
+            "line": 614,
             "text": "내용",
             "MSG_ID": "MOBILE_000556",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 499,
+            "line": 617,
             "text": "휴가내용을 입력하세요.",
             "MSG_ID": "MOBILE_000153",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 520,
+            "line": 638,
             "text": "신청하기",
             "MSG_ID": "MOBILE_000004",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 529,
+            "line": 647,
             "text": "휴가일자와 종류를 추가하세요.",
             "MSG_ID": "MOBILE_000063",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 530,
+            "line": 648,
             "text": "선택",
             "MSG_ID": "MOBILE_000552",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 537,
+            "line": 656,
             "text": "선택된 신청정보가 없습니다.",
             "MSG_ID": "MOBILE_000039",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 550,
+            "line": 671,
             "text": "첨부파일을 선택하세요.",
             "MSG_ID": "MOBILE_000141",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 551,
+            "line": 672,
             "text": "완료",
             "MSG_ID": "MOBILE_000570",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 556,
+            "line": 677,
             "text": "사진",
             "MSG_ID": "MOBILE_000578",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 577,
+            "line": 698,
             "text": "파일",
             "MSG_ID": "MOBILE_000147",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 610,
+            "line": 732,
             "text": "가져오기",
             "MSG_ID": "MOBILE_000029",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 642,
+            "line": 766,
             "text": "파일 업로드 중...",
             "MSG_ID": "MOBILE_000055",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 746,
+            "line": 876,
             "text": "동일한 휴가 유형만 선택할 수 있습니다.",
             "MSG_ID": "MOBILE_000032",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 834,
+            "line": 966,
             "text": "알림",
             "MSG_ID": "MOBILE_000547",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 834,
+            "line": 967,
             "text": "이미 선택한 휴가일자입니다!",
             "MSG_ID": "MOBILE_000047",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 842,
+            "line": 968,
+            "text": "확인",
+            "MSG_ID": "MOBILE_000549",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 977,
             "text": "알림",
             "MSG_ID": "MOBILE_000547",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 843,
+            "line": 978,
             "text": "연차 신청 가능 일자가 아닙니다! \n * 신청 가능 기간: {value1}~{value2}",
             "MSG_ID": "MOBILE_000045",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 873,
+            "line": 986,
+            "text": "확인",
+            "MSG_ID": "MOBILE_000549",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1018,
             "text": "yyyy년 M월",
             "MSG_ID": "MOBILE_000025",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 916,
+            "line": 1061,
             "text": "종류를 선택하세요",
             "MSG_ID": "MOBILE_000010",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 917,
+            "line": 1062,
             "text": "선택",
             "MSG_ID": "MOBILE_000552",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010201.tsx",
-            "line": 939,
+            "line": 1084,
             "text": "휴가일자를 선택하세요!",
             "MSG_ID": "MOBILE_000062",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1159,
+            "text": "연차",
+            "MSG_ID": "MOBILE_000646",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1162,
+            "text": "종일",
+            "MSG_ID": "MOBILE_000503",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1165,
+            "text": "연차",
+            "MSG_ID": "MOBILE_000646",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1172,
+            "text": "반차",
+            "MSG_ID": "MOBILE_000648",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1175,
+            "text": "오전",
+            "MSG_ID": "MOBILE_000501",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1178,
+            "text": "오전반차",
+            "MSG_ID": "MOBILE_000506",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1185,
+            "text": "반차",
+            "MSG_ID": "MOBILE_000648",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1188,
+            "text": "오후",
+            "MSG_ID": "MOBILE_000502",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1191,
+            "text": "오후반차",
+            "MSG_ID": "MOBILE_000507",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1199,
+            "text": "보건",
+            "MSG_ID": "MOBILE_000505",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1202,
+            "text": "보건",
+            "MSG_ID": "MOBILE_000505",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1210,
+            "text": "조퇴",
+            "MSG_ID": "MOBILE_000647",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1213,
+            "text": "조퇴",
+            "MSG_ID": "MOBILE_000647",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1221,
+            "text": "조퇴",
+            "MSG_ID": "MOBILE_000647",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1224,
+            "text": "조퇴",
+            "MSG_ID": "MOBILE_000647",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1231,
+            "text": "대휴",
+            "MSG_ID": "MOBILE_000504",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1234,
+            "text": "종일",
+            "MSG_ID": "MOBILE_000503",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1237,
+            "text": "대체휴가",
+            "MSG_ID": "MOBILE_000508",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1244,
+            "text": "대휴",
+            "MSG_ID": "MOBILE_000504",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1247,
+            "text": "오전",
+            "MSG_ID": "MOBILE_000501",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1250,
+            "text": "오전대체휴가",
+            "MSG_ID": "MOBILE_000510",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1257,
+            "text": "대휴",
+            "MSG_ID": "MOBILE_000504",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1260,
+            "text": "오후",
+            "MSG_ID": "MOBILE_000502",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1263,
+            "text": "오후대체휴가",
+            "MSG_ID": "MOBILE_000512",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1270,
+            "text": "공가",
+            "MSG_ID": "MOBILE_000548",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1273,
+            "text": "종일",
+            "MSG_ID": "MOBILE_000503",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1276,
+            "text": "공가",
+            "MSG_ID": "MOBILE_000548",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1283,
+            "text": "공가",
+            "MSG_ID": "MOBILE_000548",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1286,
+            "text": "오전",
+            "MSG_ID": "MOBILE_000501",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1289,
+            "text": "오전공가",
+            "MSG_ID": "MOBILE_000509",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1296,
+            "text": "공가",
+            "MSG_ID": "MOBILE_000548",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1299,
+            "text": "오후",
+            "MSG_ID": "MOBILE_000502",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010201.tsx",
+            "line": 1302,
+            "text": "오후공가",
+            "MSG_ID": "MOBILE_000511",
             "existing": false
           }
         ]
@@ -6625,163 +6994,457 @@
         "sites": [
           {
             "file": "src/screens/AnnualLeave/LEA010301.tsx",
-            "line": 63,
+            "line": 67,
             "text": "{value1} 상세",
             "MSG_ID": "MOBILE_000027",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010301.tsx",
-            "line": 123,
+            "line": 145,
             "text": "반려사유를 입력하세요.",
             "MSG_ID": "MOBILE_000012",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010301.tsx",
-            "line": 313,
+            "line": 340,
             "text": "신청자정보",
             "MSG_ID": "MOBILE_000562",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010301.tsx",
-            "line": 330,
+            "line": 357,
             "text": "문서번호",
             "MSG_ID": "MOBILE_000033",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010301.tsx",
-            "line": 343,
+            "line": 370,
             "text": "신청정보",
             "MSG_ID": "MOBILE_000563",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010301.tsx",
-            "line": 380,
+            "line": 409,
+            "text": "보상휴가 {value1}일 / 연차 {value2}일",
+            "MSG_ID": "MOBILE_000724",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 412,
+            "text": "예상 보상휴가 {value1}일 / 연차 {value2}일",
+            "MSG_ID": "MOBILE_000725",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 415,
             "text": "총 {value1} 일",
             "MSG_ID": "MOBILE_000021",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010301.tsx",
-            "line": 390,
+            "line": 418,
+            "text": "보상휴가·연차 혼합 {value1}일",
+            "MSG_ID": "MOBILE_000726",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 421,
+            "text": "차감 구분 미확인 {value1}일",
+            "MSG_ID": "MOBILE_000727",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 424,
+            "text": "기타 휴가 {value1}일",
+            "MSG_ID": "MOBILE_000728",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 427,
+            "text": "차감 구분을 확인할 수 없습니다.",
+            "MSG_ID": "MOBILE_000729",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 437,
             "text": "변경정보",
             "MSG_ID": "MOBILE_000034",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010301.tsx",
-            "line": 416,
+            "line": 463,
             "text": "총 {value1} 일",
             "MSG_ID": "MOBILE_000021",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010301.tsx",
-            "line": 426,
+            "line": 476,
+            "text": "근무일자",
+            "MSG_ID": "MOBILE_000665",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 486,
+            "text": "출산일자",
+            "MSG_ID": "MOBILE_000667",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 489,
+            "text": "{value1}차 사용",
+            "MSG_ID": "MOBILE_000668",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 501,
             "text": "첨부파일",
             "MSG_ID": "MOBILE_000553",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010301.tsx",
-            "line": 437,
+            "line": 514,
             "text": "외",
             "MSG_ID": "MOBILE_000116",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010301.tsx",
-            "line": 437,
+            "line": 516,
             "text": "건",
             "MSG_ID": "MOBILE_000565",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010301.tsx",
-            "line": 454,
+            "line": 534,
             "text": "내용",
             "MSG_ID": "MOBILE_000556",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010301.tsx",
-            "line": 469,
+            "line": 549,
             "text": "결재선",
             "MSG_ID": "MOBILE_000550",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010301.tsx",
-            "line": 493,
+            "line": 573,
             "text": "회수",
             "MSG_ID": "MOBILE_000555",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010301.tsx",
-            "line": 501,
+            "line": 581,
             "text": "삭제",
             "MSG_ID": "MOBILE_000557",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010301.tsx",
-            "line": 508,
+            "line": 588,
             "text": "상신",
             "MSG_ID": "MOBILE_000558",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010301.tsx",
-            "line": 520,
+            "line": 600,
             "text": "변경",
             "MSG_ID": "MOBILE_000013",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010301.tsx",
-            "line": 534,
+            "line": 615,
             "text": "회수",
             "MSG_ID": "MOBILE_000555",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010301.tsx",
-            "line": 542,
+            "line": 624,
             "text": "반려",
             "MSG_ID": "MOBILE_000551",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010301.tsx",
-            "line": 551,
+            "line": 631,
             "text": "결재",
             "MSG_ID": "MOBILE_000561",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010301.tsx",
-            "line": 561,
+            "line": 642,
             "text": "반려",
             "MSG_ID": "MOBILE_000551",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010301.tsx",
-            "line": 575,
+            "line": 656,
             "text": "첨부파일 미리보기",
             "MSG_ID": "MOBILE_000140",
             "existing": false
           },
           {
             "file": "src/screens/AnnualLeave/LEA010301.tsx",
-            "line": 594,
+            "line": 676,
             "text": "반려내용을 입력하세요",
             "MSG_ID": "MOBILE_000011",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 733,
+            "text": "연차",
+            "MSG_ID": "MOBILE_000646",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 736,
+            "text": "종일",
+            "MSG_ID": "MOBILE_000503",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 739,
+            "text": "연차",
+            "MSG_ID": "MOBILE_000646",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 746,
+            "text": "반차",
+            "MSG_ID": "MOBILE_000648",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 749,
+            "text": "오전",
+            "MSG_ID": "MOBILE_000501",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 752,
+            "text": "오전반차",
+            "MSG_ID": "MOBILE_000506",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 759,
+            "text": "반차",
+            "MSG_ID": "MOBILE_000648",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 762,
+            "text": "오후",
+            "MSG_ID": "MOBILE_000502",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 765,
+            "text": "오후반차",
+            "MSG_ID": "MOBILE_000507",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 773,
+            "text": "보건",
+            "MSG_ID": "MOBILE_000505",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 776,
+            "text": "보건",
+            "MSG_ID": "MOBILE_000505",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 784,
+            "text": "조퇴",
+            "MSG_ID": "MOBILE_000647",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 787,
+            "text": "조퇴",
+            "MSG_ID": "MOBILE_000647",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 795,
+            "text": "조퇴",
+            "MSG_ID": "MOBILE_000647",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 798,
+            "text": "조퇴",
+            "MSG_ID": "MOBILE_000647",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 805,
+            "text": "대휴",
+            "MSG_ID": "MOBILE_000504",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 808,
+            "text": "종일",
+            "MSG_ID": "MOBILE_000503",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 811,
+            "text": "대체휴가",
+            "MSG_ID": "MOBILE_000508",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 818,
+            "text": "대휴",
+            "MSG_ID": "MOBILE_000504",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 821,
+            "text": "오전",
+            "MSG_ID": "MOBILE_000501",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 824,
+            "text": "오전대체휴가",
+            "MSG_ID": "MOBILE_000510",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 831,
+            "text": "대휴",
+            "MSG_ID": "MOBILE_000504",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 834,
+            "text": "오후",
+            "MSG_ID": "MOBILE_000502",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 837,
+            "text": "오후대체휴가",
+            "MSG_ID": "MOBILE_000512",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 844,
+            "text": "공가",
+            "MSG_ID": "MOBILE_000548",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 847,
+            "text": "종일",
+            "MSG_ID": "MOBILE_000503",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 850,
+            "text": "공가",
+            "MSG_ID": "MOBILE_000548",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 857,
+            "text": "공가",
+            "MSG_ID": "MOBILE_000548",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 860,
+            "text": "오전",
+            "MSG_ID": "MOBILE_000501",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 863,
+            "text": "오전공가",
+            "MSG_ID": "MOBILE_000509",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 870,
+            "text": "공가",
+            "MSG_ID": "MOBILE_000548",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 873,
+            "text": "오후",
+            "MSG_ID": "MOBILE_000502",
+            "existing": false
+          },
+          {
+            "file": "src/screens/AnnualLeave/LEA010301.tsx",
+            "line": 876,
+            "text": "오후공가",
+            "MSG_ID": "MOBILE_000511",
             "existing": false
           }
         ]

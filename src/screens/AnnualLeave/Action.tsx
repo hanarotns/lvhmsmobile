@@ -62,6 +62,21 @@ const getDt = async (body: object) => {
   return result.PORU010302G35;
 };
 
+const getRewardBalance = async (body: { COMPANY_CODE: string; EMP_ID: string }) => {
+  const result = await Fetch.request('PTHR_DGMD_REWARDSVC', 'get', {
+    body: JSON.stringify({
+      ...body,
+      // 기본 Bean 조회 목록에 다른 연차 테이블의 컬럼이 있어 필요한 컬럼만 지정한다.
+      COLUMN_KEY: ['COMPANY_CODE', 'EMP_ID', 'ISSUE_S_DATE', 'ISSUE_E_DATE', 'REMAIN_TIME'],
+      WHERE_KEY: ['COMPANY_CODE', 'EMP_ID'],
+    }),
+  });
+  if (result?.TYPE === -1) {
+    Util.toastMsg(result.MSG, 'error');
+  }
+  return Array.isArray(result) ? result : undefined;
+};
+
 const getApproval33 = async (body: object) => {
   const result = await Fetch.request('PORU010302SVC', 'getApproval33', {
     body: JSON.stringify({
@@ -496,6 +511,7 @@ export {
   getListMOfSchedule,
   getOfChange,
   getPTHR_DGMD,
+  getRewardBalance,
   getTimelineMOfSchedule,
   getTimelineMOfSchedule2,
   recall,

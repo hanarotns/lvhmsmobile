@@ -32,6 +32,7 @@ import 'dayjs/locale/ko';
 import * as COMAction from '../Common/Action'; // API통신 (공통)
 import { getApproverActions } from '../Common/approval';
 import * as Action from './Action';
+import { getLeaveDeductionSummary } from './leaveDeduction';
 type RootStackParamList = {
   DetailScreen: undefined;
 };
@@ -60,6 +61,7 @@ const LEA010301 = ({ navigation }) => {
 
   const [isVisibleModal, setIsVisibleModal] = useState(false);
   const [isVisibleAttachModal, setIsVisibleAttachModal] = useState(false);
+  const [deductionSummary, setDeductionSummary] = useState<ReturnType<typeof getLeaveDeductionSummary>>();
 
   const detailTitle = route?.params?.RQ_TYPE_NAME
     ? trMsg('MOBILE_000027', '{value1} 상세', {
@@ -81,6 +83,7 @@ const LEA010301 = ({ navigation }) => {
 
   const mount = async () => {
     setLoading(true);
+    setDeductionSummary(undefined);
     const payload = {
       COMPANY_CODE: route?.params?.COMPANY_CODE || empInfo?.COMPANY_CODE,
       EMP_ID: route?.params?.RQ_EMP_ID || empInfo?.EMP_ID,
@@ -89,6 +92,15 @@ const LEA010301 = ({ navigation }) => {
     };
     const res = await Action.getDetailM(payload);
     let detail = await Action.getDt(payload);
+    const document = { ...route?.params, ...res };
+    const hasAnnualLeave = detail.some(e => ['VY', 'VM', 'VA'].includes(e.VA_TYPE));
+    if (!document.CGRQ_JOB_NO && document.RQ_TYPE !== 'VU' && hasAnnualLeave) {
+      const approved = document.AP_STATUS === 'A';
+      const rewards = !approved && res?.ANNUAL_YEAR_GUBUN === 'E' && res?.COMPANY_CODE && res?.EMP_ID
+        ? await Action.getRewardBalance({ COMPANY_CODE: res.COMPANY_CODE, EMP_ID: res.EMP_ID })
+        : undefined;
+      setDeductionSummary(getLeaveDeductionSummary(approved, res?.ANNUAL_YEAR_GUBUN, rewards, detail));
+    }
 
     detail = detail.map((e) => ({
       ...e,
@@ -392,10 +404,28 @@ const LEA010301 = ({ navigation }) => {
                     {Util.isEmpty(dt?.CGRQ_JOB_NO) && (
                       <View style={styles.totalCntView}>
                         <Text style={styles.totalCntText}>
-                          {trMsg('MOBILE_000021', '총 {value1} 일', {
-                            value1: dt?.PERIOD || '0',
-                          })}
+                          {deductionSummary
+                            ? dt?.AP_STATUS === 'A'
+                              ? trMsg('MOBILE_000724', '보상휴가 {value1}일 / 연차 {value2}일', {
+                                  value1: deductionSummary.rewardDays, value2: deductionSummary.annualDays,
+                                })
+                              : trMsg('MOBILE_000725', '예상 보상휴가 {value1}일 / 연차 {value2}일', {
+                                  value1: deductionSummary.rewardDays, value2: deductionSummary.annualDays,
+                                })
+                            : trMsg('MOBILE_000021', '총 {value1} 일', { value1: dt?.PERIOD || '0' })}
                         </Text>
+                        {!!deductionSummary?.mixedDays && <Text style={styles.totalCntText}>
+                          {trMsg('MOBILE_000726', '보상휴가·연차 혼합 {value1}일', { value1: deductionSummary.mixedDays })}
+                        </Text>}
+                        {!!deductionSummary?.unknownDays && <Text style={styles.totalCntText}>
+                          {trMsg('MOBILE_000727', '차감 구분 미확인 {value1}일', { value1: deductionSummary.unknownDays })}
+                        </Text>}
+                        {!!deductionSummary?.otherDays && <Text style={styles.totalCntText}>
+                          {trMsg('MOBILE_000728', '기타 휴가 {value1}일', { value1: deductionSummary.otherDays })}
+                        </Text>}
+                        {!deductionSummary && dt?.RQ_TYPE !== 'VU' && dt?.DETAIL?.some(e => ['VY', 'VM', 'VA'].includes(e.VA_TYPE)) && (
+                          <Text style={styles.totalCntText}>{trMsg('MOBILE_000729', '차감 구분을 확인할 수 없습니다.')}</Text>
+                        )}
                       </View>
                     )}
                   </View>
@@ -866,7 +896,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   totalCntView: {
-    height: 48,
+    minHeight: 48,
+    paddingVertical: 8,
     paddingLeft: 16,
     justifyContent: 'center',
   },

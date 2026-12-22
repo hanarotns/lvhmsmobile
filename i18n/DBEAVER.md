@@ -2,9 +2,9 @@
 
 이미 등록된 문구의 UPDATE문과 관련 파일 변경 내역은 [db-changes.sql](db-changes.sql) 한 파일에서 관리합니다. 적용할 변경 구간만 선택하여 실행합니다.
 
-`VARCHAR2(200 BYTE)`, `AL32UTF8` 기준으로 모든 등록 문구가 200바이트 이하인지 확인했습니다. 모바일 원문 720개 중 9개를 분할했습니다. 등록 대상은 6자리 순번 기반 ID 731개와 KO/EN 총 1,462행입니다. 분할한 모든 부분을 연결하면 원문과 완전히 동일합니다. 등록 SQL은 새로 생성했으므로 기존에 열어 둔 파일은 디스크의 최신 내용으로 다시 불러옵니다.
+`VARCHAR2(200 BYTE)`, `AL32UTF8` 기준으로 모든 등록 문구가 200바이트 이하인지 확인했습니다. 모바일 원문 729개 중 9개를 분할했습니다. 등록 대상은 6자리 순번 기반 ID 740개와 KO/EN 총 1,480행입니다. 분할한 모든 부분을 연결하면 원문과 완전히 동일합니다. 등록 SQL은 새로 생성했으므로 기존에 열어 둔 파일은 디스크의 최신 내용으로 다시 불러옵니다.
 
-대상은 Oracle `G1EADM.ADMSY011`입니다. 731개 모바일 ID를 KO/EN 각각 등록하므로 총 1,462행을 INSERT합니다. 영문은 검토용 초안이며 이 파일들은 실제 DB에 실행되지 않았습니다.
+대상은 Oracle `G1EADM.ADMSY011`입니다. 740개 모바일 ID를 KO/EN 각각 등록하므로 총 1,480행을 INSERT합니다. 영문은 검토용 초안이며 이 파일들은 실제 DB에 실행되지 않았습니다.
 
 ## 준비된 파일
 
@@ -49,7 +49,7 @@ SQL Processing 설정은 [DBeaver SQL execution 문서](https://dbeaver.com/docs
 1. `db-registration.sql` 전체 내용을 선택합니다. macOS는 Command+A, Windows/Linux는 Ctrl+A입니다. 주석을 포함해 선택해도 됩니다.
 2. SQL Editor → Execute SQL Script를 선택합니다. 또는 우클릭 → Execute → Execute SQL Script를 사용합니다.
 3. 문서상 기본 단축키는 Alt+X이며, macOS나 키 설정에 따라 다를 수 있으므로 메뉴 이름을 기준으로 실행합니다.
-4. 실행 완료까지 기다린 뒤 통계와 오류 로그를 확인합니다. 전체 성공 시 INSERT 1,462개, 반영 행수 1,462행이 기대값입니다.
+4. 실행 완료까지 기다린 뒤 통계와 오류 로그를 확인합니다. 전체 성공 시 INSERT 1,480개, 반영 행수 1,480행이 기대값입니다.
 
 Execute SQL Script는 선택한 SQL을 순서대로 실행합니다. 이번 파일은 하나의 트랜잭션으로 처리하도록 위의 No commit과 Manual commit을 설정하고, 확인이 끝나면 직접 커밋합니다. [DBeaver SQL execution 문서](https://dbeaver.com/docs/dbeaver/SQL-Execution/)
 
@@ -59,8 +59,8 @@ Execute SQL Script는 선택한 SQL을 순서대로 실행합니다. 이번 파�
 
 | MSG_LANG | ROW_COUNT | MESSAGE_COUNT |
 | --- | ---: | ---: |
-| EN | 731 | 731 |
-| KO | 731 | 731 |
+| EN | 740 | 740 |
+| KO | 740 | 740 |
 
 ROW_COUNT는 실제 행수이고 MESSAGE_COUNT는 중복을 제외한 메시지 ID 수입니다. 두 값이 모두 맞아야 합니다.
 
