@@ -452,3 +452,18 @@ INSERT INTO G1EADM.ADMSY011 (MSG_ID, MSG_LANG, L_FUNC_CODE, MSG_TYPE, KEYWORD, M
 -- 신규 문구 및 DB 변경 없음
 -- DB 실행 없음
 -- ============================================================================
+
+-- ============================================================================
+-- 0034. 일용직 홈의 불필요한 조회·주소 변환 제외
+-- 변경 파일:
+--   src/screens/MyHome/MYH010101.tsx: EMPLOY_TYPE이 DAY이면
+--     PORM020201SVC/getMobile2 및 PORM020113SVC/LaborRefusal_get 호출 생략
+--     getALPromotionInfo, LaborRefusalNotice, LaborRefusalNotice2 호출 생략
+--     getInfoM·getLaborInfo는 상태 초기화 없이 return으로 즉시 종료
+--     일용직의 연차촉진·노무수령거부 조회 제외 조건에 설명 주석 추가
+--     getAttendanceAddress의 좌표 주소 변환 생략, GPS 사업장 조회는 유지
+--     일용직 외 사원의 조회 및 주소 변환 동작 유지
+--   i18n/db-changes.sql: 변경 내역 기록
+-- 신규 문구 및 DB 변경 없음
+-- DB 실행 없음
+-- ============================================================================

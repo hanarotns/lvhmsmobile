@@ -453,6 +453,8 @@ const MYH010101 = ({ navigation }) => {
    * 연차촉진 1,2차 / 노무수령거부 조회
    */
   const getLaborInfo = async () => {
+    // 일용직은 연차촉진·노무수령거부 조회 대상에서 제외
+    if (empInfo?.EMPLOY_TYPE === 'DAY') return;
     const payload = {
       S_COMPANY_CODE: empInfo?.COMPANY_CODE,
       S_EMP_ID: empInfo?.EMP_ID,
@@ -498,6 +500,7 @@ const MYH010101 = ({ navigation }) => {
    * 출퇴근 정보 조회
    */
   const getInfoM = async () => {
+    if (empInfo?.EMPLOY_TYPE === 'DAY') return;
     const payload = {
       WORK_DATE: dayjs(new Date()).format('YYYYMMDD'),
       WA_GUBUN: 'GW', // GW(일반)으로 값고정 (나머지 미사용)
@@ -656,7 +659,10 @@ const MYH010101 = ({ navigation }) => {
         },
       };
       if (!gpsAllowed() || epoch !== gpsEpochRef.current) return;
-      const tempAddress = await getAttendanceAddress(position);
+      const tempAddress =
+        empInfo?.EMPLOY_TYPE === 'DAY'
+          ? ''
+          : await getAttendanceAddress(position);
       if (!gpsAllowed() || epoch !== gpsEpochRef.current) return;
       setAdress(tempAddress);
       const result = await WLOAction.getNearOfficeM(payload);
