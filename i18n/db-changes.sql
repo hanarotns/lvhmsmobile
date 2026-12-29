@@ -441,3 +441,14 @@ INSERT INTO G1EADM.ADMSY011 (MSG_ID, MSG_LANG, L_FUNC_CODE, MSG_TYPE, KEYWORD, M
 
 INSERT INTO G1EADM.ADMSY011 (MSG_ID, MSG_LANG, L_FUNC_CODE, MSG_TYPE, KEYWORD, MSG_CONTENTS, MSG_TOOLTIP, REMARKS, STATUS, TIME_ZONE, ADD_DATE, ADD_USER_ID, ADD_USER_NAME, CHANGE_DATE, CHANGE_USER_ID, CHANGE_USER_NAME) VALUES ('MOBILE_000730', 'KO', 'POR', 'L', '모바일사용', '※ 결재완료 시점의 잔여 보상휴가에 따라 변경될 수 있습니다.', NULL, NULL, 'C', 'GMT +09:00', CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP), 'shpark93', '박소희', NULL, NULL, NULL);
 INSERT INTO G1EADM.ADMSY011 (MSG_ID, MSG_LANG, L_FUNC_CODE, MSG_TYPE, KEYWORD, MSG_CONTENTS, MSG_TOOLTIP, REMARKS, STATUS, TIME_ZONE, ADD_DATE, ADD_USER_ID, ADD_USER_NAME, CHANGE_DATE, CHANGE_USER_ID, CHANGE_USER_NAME) VALUES ('MOBILE_000730', 'EN', 'POR', 'L', '모바일사용', '※ The deduction may change depending on the remaining compensatory leave at final approval.', NULL, NULL, 'C', 'GMT +09:00', CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP), 'shpark93', '박소희', NULL, NULL, NULL);
+
+-- ============================================================================
+-- 0033. 홈 표시 조건 완화 및 외근등록 버튼의 빈 지역명 표시 보완
+-- 변경 파일:
+--   src/screens/MyHome/MYH010101.tsx: todayInfo가 비어 있어도 홈을 표시
+--     외근 지역명을 문자열로 변환하기 전에 빈 값 처리
+--     undefined·null·빈 문자열은 '-'로 표시하고 9자 초과 지역명 줄임 표시는 유지
+--   i18n/db-changes.sql: 변경 내역 기록
+-- 신규 문구 및 DB 변경 없음
+-- DB 실행 없음
+-- ============================================================================

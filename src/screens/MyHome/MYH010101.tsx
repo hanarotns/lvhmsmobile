@@ -1031,8 +1031,9 @@ const MYH010101 = ({ navigation }) => {
               title={trMsg('MOBILE_000117', '외근등록')}
               img={getLanguage() === 'EN' ? undefined : icon.ico_out}
               subtitle={
-                `${todayInfo?.OFFSITE_AREA_NAME?.length > 9 ? `${todayInfo?.OFFSITE_AREA_NAME?.slice(0, 9)}...` : todayInfo?.OFFSITE_AREA_NAME}` ||
-                '-'
+                todayInfo?.OFFSITE_AREA_NAME?.length > 9
+                  ? `${todayInfo?.OFFSITE_AREA_NAME?.slice(0, 9)}...`
+                  : todayInfo?.OFFSITE_AREA_NAME || '-'
               }
               subTextStyle={{ fontsize: 14 }}
               textStyle={styles.offsiteBtnText}
@@ -1131,7 +1132,7 @@ const MYH010101 = ({ navigation }) => {
       </SafeAreaView>
     );
   }
-  if (!isSecondAuthScreen && !Util.isEmpty(todayInfo)) {
+  if (!isSecondAuthScreen) {
     return (
       <>
         <SafeAreaView style={{ flex: 1 }}>
