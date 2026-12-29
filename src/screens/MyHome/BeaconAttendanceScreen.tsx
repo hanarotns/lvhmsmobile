@@ -1,6 +1,6 @@
 import { trMsg, useLanguageVersion } from '@/src/i18n';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Animated, StyleSheet, View } from 'react-native';
 
 import { Icon, LVButton, LVColors, Text } from '@/src/components';
@@ -13,6 +13,7 @@ import type {
 import dayjs from 'dayjs';
 import 'dayjs/locale/ko';
 import * as WLOAction from '../WorkLog/Action';
+import * as HomeAction from './Action';
 import TodayAccessRecord from './TodayAccessRecord';
 
 /**
@@ -27,7 +28,11 @@ interface EmployeeInfo {
   EMP_NAME_LC?: string;
 }
 
-interface DailyWorkerAttendanceRecord {
+interface AttendanceRecord {
+  START_DATETIME?: string | null;
+  START_AREA_NAME?: string | null;
+  END_DATETIME?: string | null;
+  END_AREA_NAME?: string | null;
   MIN_WA_LOG_DATETIME?: string | null;
   MIN_WA_LOG_DATE?: string | null;
   MIN_WA_LOG_TIME?: string | null;
@@ -36,6 +41,20 @@ interface DailyWorkerAttendanceRecord {
   MAX_WA_LOG_DATE?: string | null;
   MAX_WA_LOG_TIME?: string | null;
   MAX_WAT_AREA_NAME?: string | null;
+}
+
+function toAttendanceRecord(
+  dateTime: string | null | undefined,
+  centerName: string | null | undefined,
+) {
+  if (!dateTime || !/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}/.test(dateTime)) {
+    return undefined;
+  }
+  return toAccessRecord(
+    dateTime.slice(0, 10).replace(/-/g, ''),
+    dateTime.slice(11, 16).replace(':', ''),
+    centerName,
+  );
 }
 
 function toAccessRecord(
@@ -63,6 +82,7 @@ function toAccessRecord(
 
 interface BeaconAttendanceScreenProps {
   empInfo: EmployeeInfo;
+  distinguishAttendance?: boolean;
   setLoading: (loading: boolean) => void;
   matchedBeacon: MatchedBeacon | null;
   beaconStatus: BeaconScanStatus;
@@ -136,6 +156,7 @@ const RING_INNER = 116;
 
 const BeaconAttendanceScreen = ({
   empInfo,
+  distinguishAttendance = false,
   setLoading,
   matchedBeacon,
   beaconStatus,
@@ -145,18 +166,27 @@ const BeaconAttendanceScreen = ({
 }: BeaconAttendanceScreenProps) => {
   useLanguageVersion();
   const [currentRecord, setCurrentRecord] =
-    useState<DailyWorkerAttendanceRecord>({});
-  useEffect(() => {
-    void mount();
-  }, []);
-
-  const mount = async () => {
+    useState<AttendanceRecord>({});
+  const loadRecord = useCallback(async () => {
+    if (distinguishAttendance) {
+      return HomeAction.getInfoM({
+        WORK_DATE: dayjs(new Date()).format('YYYYMMDD'),
+        WA_GUBUN: 'GW',
+      });
+    }
     const payload = {
       WORKING_DATE: dayjs(new Date()).format('YYYYMMDD'),
     };
-    const result = await WLOAction.getDailyWorkerAttendanceRecords(payload);
-    setCurrentRecord(result ?? {});
-  };
+    return WLOAction.getDailyWorkerAttendanceRecords(payload);
+  }, [distinguishAttendance]);
+
+  useEffect(() => {
+    let active = true;
+    void loadRecord().then(result => {
+      if (active) setCurrentRecord(result ?? {});
+    });
+    return () => { active = false; };
+  }, [loadRecord]);
 
   // 위치 확인은 부모 화면에서 비콘 우선, 미감지 시 GPS 순서로 처리한다.
   const isDetected =
@@ -164,8 +194,9 @@ const BeaconAttendanceScreen = ({
     (!!matchedBeacon ||
       (locationStatus === 'GPS' && attendanceOffice?.ET_STATUS === 'Y'));
 
-  const handleSave = async () => {
+  const handleSave = async (attendanceType: '' | 'S' | 'E' = '') => {
     if (!isDetected) return;
+    if (distinguishAttendance && attendanceType === '') return;
     const deviceInfo = await AsyncStorage.getItem('deviceInfo');
     const deviceId = await AsyncStorage.getItem('deviceId');
     const commonInfo = {
@@ -175,7 +206,7 @@ const BeaconAttendanceScreen = ({
       WA_LOG_DATE: dayjs(new Date()).format('YYYYMMDD'),
       WA_LOG_TIME: dayjs(new Date()).format('HHmm'),
       WA_GUBUN: 'GW', // GW(일반)으로 값고정 (나머지 미사용)
-      WA_TYPE: '',
+      WA_TYPE: distinguishAttendance ? attendanceType : '',
       FWH_TYPE: 'S', // 간주근로'A' 미사용으로 선택 일반/선택'S' 하드코딩
       MOBILE_INFO: deviceInfo,
       MOBILE_TOKEN: deviceId,
@@ -196,16 +227,22 @@ const BeaconAttendanceScreen = ({
             SAVE_TYPE: 'APP',
             OOO_REASON: '',
           };
-      const saved = await WLOAction.saveBeaconM([
-        { ...commonInfo, ...locationInfo },
-      ]);
+      const saved = distinguishAttendance
+        ? await WLOAction.saveM({
+            ...commonInfo,
+            WAT_AREA: attendanceOffice.ET_AREA_CODE,
+            WAT_AREA_NAME: attendanceOffice.ET_AREA_NAME,
+            WAT_AREA_SEQ: attendanceOffice.ET_SEQ_NO,
+            WAT_STATUS: attendanceOffice.ET_STATUS,
+            SAVE_TYPE: attendanceOffice.SAVE_TYPE,
+            OOO_REASON: '',
+          })
+        : await WLOAction.saveBeaconM([{ ...commonInfo, ...locationInfo }]);
       if (saved?.TYPE === -1) return;
-      const payload = {
-        WORKING_DATE: dayjs(new Date()).format('YYYYMMDD'),
-      };
-      const result = await WLOAction.getDailyWorkerAttendanceRecords(payload);
+      const result = await loadRecord();
 
       if (
+        !distinguishAttendance &&
         matchedBeacon &&
         !Util.isEmpty(currentRecord) &&
         !Util.isEmpty(result) &&
@@ -258,27 +295,67 @@ const BeaconAttendanceScreen = ({
 
         {/* 출입 버튼 */}
 
-        <LVButton
-          disabled={!isDetected}
-          title={trMsg('MOBILE_000146', '진입/진출하기')}
-          onPress={handleSave}
-          buttonStyle={{
-            width: '85%',
-          }}
-        />
+        {distinguishAttendance ? (
+          <View style={styles.attendanceButtons}>
+            <LVButton
+              disabled={!isDetected}
+              title={trMsg('MOBILE_000459', '출근하기')}
+              onPress={() => handleSave('S')}
+              textStyle={isDetected && styles.checkInText}
+              buttonStyle={[
+                styles.attendanceButton,
+                isDetected && styles.checkInButton,
+              ]}
+            />
+            <LVButton
+              disabled={!isDetected}
+              title={trMsg('MOBILE_000467', '퇴근하기')}
+              onPress={() => handleSave('E')}
+              textStyle={isDetected && styles.checkOutText}
+              buttonStyle={[
+                styles.attendanceButton,
+                isDetected && styles.checkOutButton,
+              ]}
+            />
+          </View>
+        ) : (
+          <LVButton
+            disabled={!isDetected}
+            title={trMsg('MOBILE_000146', '진입/진출하기')}
+            onPress={() => handleSave()}
+            buttonStyle={{
+              width: '85%',
+            }}
+          />
+        )}
       </View>
 
       <TodayAccessRecord
-        entry={toAccessRecord(
-          currentRecord.MIN_WA_LOG_DATE,
-          currentRecord.MIN_WA_LOG_TIME,
-          currentRecord.MIN_WAT_AREA_NAME,
-        )}
-        exit={toAccessRecord(
-          currentRecord.MAX_WA_LOG_DATE,
-          currentRecord.MAX_WA_LOG_TIME,
-          currentRecord.MAX_WAT_AREA_NAME,
-        )}
+        distinguishAttendance={distinguishAttendance}
+        entry={
+          distinguishAttendance
+            ? toAttendanceRecord(
+                currentRecord.START_DATETIME,
+                currentRecord.START_AREA_NAME,
+              )
+            : toAccessRecord(
+                currentRecord.MIN_WA_LOG_DATE,
+                currentRecord.MIN_WA_LOG_TIME,
+                currentRecord.MIN_WAT_AREA_NAME,
+              )
+        }
+        exit={
+          distinguishAttendance
+            ? toAttendanceRecord(
+                currentRecord.END_DATETIME,
+                currentRecord.END_AREA_NAME,
+              )
+            : toAccessRecord(
+                currentRecord.MAX_WA_LOG_DATE,
+                currentRecord.MAX_WA_LOG_TIME,
+                currentRecord.MAX_WAT_AREA_NAME,
+              )
+        }
       />
     </View>
   );
@@ -490,6 +567,32 @@ const styles = StyleSheet.create({
 
     paddingTop: 16,
     paddingBottom: 24,
+  },
+
+  attendanceButtons: {
+    width: '85%',
+    flexDirection: 'row',
+    gap: 12,
+  },
+
+  attendanceButton: {
+    flex: 1,
+  },
+
+  checkInButton: {
+    backgroundColor: '#EEF8FF',
+  },
+
+  checkOutButton: {
+    backgroundColor: '#D5ECFF',
+  },
+
+  checkInText: {
+    color: '#27A7FF',
+  },
+
+  checkOutText: {
+    color: '#003282',
   },
 
   /**

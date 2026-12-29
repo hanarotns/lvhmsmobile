@@ -159,22 +159,27 @@ test('주소 조회가 응답하지 않아도 3초 후 빈 주소로 계속한�
 });
 
 // 실제 화면 함수의 API 호출 경계를 검증한다. React 렌더링과 네이티브 장치는 실행하지 않는다.
-function loadNearOffice(bindings) {
+function loadHomeFunction(functionName, bindings) {
   const filename = path.join(root, 'src/screens/MyHome/MYH010101.tsx');
   const source = ts.createSourceFile(filename, fs.readFileSync(filename, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   let initializer;
+  let dailyWorkerInitializer;
   function visit(node) {
-    if (ts.isVariableDeclaration(node) && node.name.getText(source) === 'getNearOfficeM') initializer = node.initializer;
+    if (ts.isVariableDeclaration(node) && node.name.getText(source) === functionName) initializer = node.initializer;
+    if (ts.isVariableDeclaration(node) && node.name.getText(source) === 'isDailyWorker') dailyWorkerInitializer = node.initializer;
     ts.forEachChild(node, visit);
   }
   visit(source);
   assert.ok(initializer);
   const module = { exports: {} };
-  new Function(...Object.keys(bindings), 'module', compile(`module.exports = ${initializer.getText(source)};`))(
-    ...Object.values(bindings), module,
+  const scope = { empInfo: {}, ...bindings };
+  new Function(...Object.keys(scope), 'module', compile(`const isDailyWorker = ${dailyWorkerInitializer.getText(source)}; module.exports = ${initializer.getText(source)};`))(
+    ...Object.values(scope), module,
   );
   return module.exports;
 }
+
+const loadNearOffice = bindings => loadHomeFunction('getNearOfficeM', bindings);
 
 for (const provider of ['EXPO_LOCATION', 'RN_GEOLOCATION']) {
   test(`주소가 없어도 getMobileDistance 호출 payload에 ${provider}를 전달한다`, async () => {
@@ -227,18 +232,33 @@ const dayAttendanceRecord = {
   MAX_WA_LOG_DATE: '20261126', MAX_WA_LOG_TIME: '1803', MAX_WAT_AREA_NAME: '진출 근무지',
 };
 
+const ddrAttendanceRecord = {
+  START_DATETIME: '2026-11-26 08:52:00',
+  START_AREA_NAME: '출근 지점',
+  END_DATETIME: '2026-11-26 18:03:00',
+  END_AREA_NAME: '퇴근 지점',
+};
+
+const beaconOffice = {
+  ET_AREA_CODE: 'BEACON-ID', ET_AREA_NAME: '비콘 사업장', ET_SEQ_NO: null,
+  ET_STATUS: 'Y', SAVE_TYPE: 'BEACON-ID',
+};
+
 function renderDayAttendance(props, saveResult = { TYPE: 1 }, currentRecord = {}, fetchedRecord = dayAttendanceRecord) {
   const saves = [];
   const loading = [];
   const records = [];
+  const recordApis = [];
+  const effects = [];
   const storedRecords = [];
   const toasts = [];
   const React = require('react');
   const imports = {
     react: {
       ...React,
+      useCallback: callback => callback,
       useState: () => [currentRecord, record => storedRecords.push(record)],
-      useEffect: () => {},
+      useEffect: effect => effects.push(effect),
     },
     'react-native': { StyleSheet: { create: value => value }, View: 'View' },
     '@/src/components': { Icon: 'Icon', LVButton: 'LVButton', LVColors: {}, Text: 'Text' },
@@ -251,10 +271,18 @@ function renderDayAttendance(props, saveResult = { TYPE: 1 }, currentRecord = {}
     dayjs: require('dayjs'),
     'dayjs/locale/ko': {},
     './TodayAccessRecord': 'TodayAccessRecord',
+    './Action': {
+      getInfoM: async payload => {
+        recordApis.push('getMobile2');
+        records.push(payload);
+        return fetchedRecord;
+      },
+    },
     '../WorkLog/Action': {
       saveM: async payload => { saves.push({ api: 'saveM', payload }); return saveResult; },
       saveBeaconM: async payload => { saves.push({ api: 'saveBeaconM', payload }); return saveResult; },
       getDailyWorkerAttendanceRecords: async payload => {
+        recordApis.push('getDailyWorkerAttendanceRecords');
         records.push(payload);
         return fetchedRecord;
       },
@@ -289,9 +317,11 @@ function renderDayAttendance(props, saveResult = { TYPE: 1 }, currentRecord = {}
     ...props,
   }));
   return {
-    saves, loading, records, storedRecords, toasts,
+    saves, loading, records, storedRecords, toasts, recordApis,
+    mount: () => effects[0](),
     accessRecord: elements.find(node => node.type === 'TodayAccessRecord'),
     button: elements.find(node => node.type === 'LVButton'),
+    buttons: elements.filter(node => node.type === 'LVButton'),
     radar: elements.find(node => node.type?.name === 'BeaconRadar'),
   };
 }
@@ -422,7 +452,8 @@ test('일용직: 비콘 출입은 기존 saveBeaconM에 비콘 정보를 전송�
   assert.deepEqual(env.loading, [true, false]);
   assert.equal(env.records.length, 1);
   assert.deepEqual(env.storedRecords[0], dayAttendanceRecord);
-  assert.match(env.records[0].WA_START_DATE, /^\d{8}$/);
+  assert.match(env.records[0].WORKING_DATE, /^\d{8}$/);
+  assert.equal(env.saves[0].payload[0].WA_TYPE, '');
 });
 
 test('일용직: GPS 출입도 saveBeaconM에 확인된 근무지를 배열로 전송하고 최근 출입을 갱신한다', async () => {
@@ -439,7 +470,8 @@ test('일용직: GPS 출입도 saveBeaconM에 확인된 근무지를 배열로 �
   assert.equal(payload.WAT_AREA_NAME, dayOffice.ET_AREA_NAME);
   assert.equal(payload.WAT_AREA_SEQ, 3);
   assert.equal(payload.WAT_STATUS, 'Y');
-  assert.equal(payload.SAVE_TYPE, 'GPS');
+  assert.equal(payload.SAVE_TYPE, 'APP');
+  assert.equal(payload.WA_TYPE, '');
   assert.equal(payload.MOBILE_INFO, 'deviceInfo');
   assert.equal(payload.MOBILE_TOKEN, 'deviceId');
   assert.equal('UUID' in payload, false);
@@ -475,4 +507,185 @@ test('일용직: GPS 출입 저장 실패 시 최근 출입을 성공으로 갱�
   assert.deepEqual(env.records, []);
   assert.deepEqual(env.storedRecords, []);
   assert.deepEqual(env.loading, [true, false]);
+});
+
+for (const employType of ['DAY', 'DDR']) {
+  test(`${employType}: 일용직 홈을 표시하고 일반 출퇴근·노무 조회는 생략한다`, async () => {
+    const bindings = { empInfo: { EMPLOY_TYPE: employType } };
+    assert.equal(loadHomeFunction('getHomeViewType', bindings)(), 'DAYLABORER');
+    await loadHomeFunction('getInfoM', bindings)();
+    await loadHomeFunction('getLaborInfo', bindings)();
+  });
+
+  test(`${employType}: GPS 사업장은 조회하되 주소 변환은 생략한다`, async () => {
+    const payloads = [];
+    const getNearOffice = loadNearOffice({
+      empInfo: { EMPLOY_TYPE: employType },
+      position: attendancePosition,
+      gpsAllowed: () => true,
+      gpsEpochRef: { current: 1 },
+      dayjs: require('dayjs'),
+      getAttendanceAddress: () => assert.fail('일용직 주소 조회 금지'),
+      setAdress: address => assert.equal(address, ''),
+      WLOAction: { getNearOfficeM: async payload => { payloads.push(payload); return dayOffice; } },
+      setOffsiteInfo() {}, setNearestOffice() {}, finishTrackerLoading() {},
+    });
+    await getNearOffice();
+    assert.equal(payloads.length, 1);
+  });
+}
+
+test('일반 사원은 일반 홈과 출퇴근 정보 조회를 유지한다', async () => {
+  assert.equal(loadHomeFunction('getHomeViewType', { menuInfo: [], Util: { isEmpty: () => true }, refusal: {} })(), 'HOME');
+  let queried = false;
+  await loadHomeFunction('getInfoM', {
+    dayjs: require('dayjs'),
+    Action: { getInfoM: async () => { queried = true; return { WORK_CODE: 'WORK' }; } },
+    setTodayInfo: info => assert.equal(info.WORK_CODE, 'WORK'),
+  })();
+  assert.equal(queried, true);
+});
+
+for (const location of [
+  { locationStatus: 'BEACON', locationLoading: false, matchedBeacon: dayBeacon, attendanceOffice: beaconOffice },
+  { locationStatus: 'GPS', locationLoading: false, attendanceOffice: dayOffice },
+]) {
+  for (const [index, type, title] of [[0, 'S', '출근하기'], [1, 'E', '퇴근하기']]) {
+    test(`DDR: ${location.locationStatus} ${title}는 WA_TYPE=${type}로 저장하고 기록을 갱신한다`, async () => {
+      const env = renderDayAttendance({ ...location, distinguishAttendance: true }, undefined, {}, ddrAttendanceRecord);
+      assert.equal(env.buttons.length, 2);
+      assert.equal(env.buttons[index].props.title, title);
+      assert.equal(env.buttons[index].props.disabled, false);
+      assert.equal(env.accessRecord.props.distinguishAttendance, true);
+      await env.buttons[index].props.onPress();
+      assert.equal(env.saves.length, 1);
+      assert.equal(env.saves[0].api, 'saveM');
+      const payload = env.saves[0].payload;
+      assert.equal(Array.isArray(payload), false);
+      assert.equal(payload.WA_TYPE, type);
+      assert.equal(payload.EMP_ID, 'EMPLOYEE');
+      assert.equal(payload.WA_GUBUN, 'GW');
+      assert.equal(payload.FWH_TYPE, 'S');
+      assert.equal(payload.MOBILE_INFO, 'deviceInfo');
+      assert.equal(payload.MOBILE_TOKEN, 'deviceId');
+      assert.equal(payload.WAT_AREA, location.attendanceOffice.ET_AREA_CODE);
+      assert.equal(payload.WAT_AREA_NAME, location.attendanceOffice.ET_AREA_NAME);
+      assert.equal(payload.WAT_AREA_SEQ, location.attendanceOffice.ET_SEQ_NO);
+      assert.equal(payload.WAT_STATUS, 'Y');
+      assert.equal(payload.SAVE_TYPE, location.attendanceOffice.SAVE_TYPE);
+      assert.equal(payload.OOO_REASON, '');
+      assert.equal('UUID' in payload, false);
+      assert.deepEqual(env.recordApis, ['getMobile2']);
+      assert.match(env.records[0].WORK_DATE, /^\d{8}$/);
+      assert.equal(env.records[0].WA_GUBUN, 'GW');
+      assert.deepEqual(env.storedRecords, [ddrAttendanceRecord]);
+      assert.deepEqual(env.loading, [true, false]);
+    });
+  }
+}
+
+test('DDR: 최초 조회도 getMobile2를 사용한다', async () => {
+  const env = renderDayAttendance({ distinguishAttendance: true }, undefined, {}, ddrAttendanceRecord);
+  env.mount();
+  await flush();
+  assert.deepEqual(env.recordApis, ['getMobile2']);
+  assert.match(env.records[0].WORK_DATE, /^\d{8}$/);
+  assert.equal(env.records[0].WA_GUBUN, 'GW');
+  assert.deepEqual(env.storedRecords, [ddrAttendanceRecord]);
+});
+
+test('DAY: 최초 조회는 getDailyWorkerAttendanceRecords를 유지한다', async () => {
+  const env = renderDayAttendance({});
+  env.mount();
+  await flush();
+  assert.deepEqual(env.recordApis, ['getDailyWorkerAttendanceRecords']);
+  assert.match(env.records[0].WORKING_DATE, /^\d{8}$/);
+});
+
+test('DDR: 출퇴근 일시와 START_AREA_NAME·END_AREA_NAME을 각각 표시한다', () => {
+  const { accessRecord } = renderDayAttendance({ distinguishAttendance: true }, undefined, ddrAttendanceRecord);
+  assert.deepEqual(accessRecord.props.entry, { date: '2026-11-26', time: '08:52', centerName: '출근 지점' });
+  assert.deepEqual(accessRecord.props.exit, { date: '2026-11-26', time: '18:03', centerName: '퇴근 지점' });
+});
+
+test('DDR: 출근만 있으면 퇴근은 기록 전으로 표시한다', () => {
+  const { accessRecord } = renderDayAttendance({ distinguishAttendance: true }, undefined, {
+    START_DATETIME: ddrAttendanceRecord.START_DATETIME,
+    END_DATETIME: null,
+  });
+  assert.equal(accessRecord.props.entry.time, '08:52');
+  assert.equal(accessRecord.props.exit, undefined);
+});
+
+test('DDR: 잘못된 출퇴근 일시와 DAY MIN/MAX 필드는 기록으로 표시하지 않는다', () => {
+  for (const record of [{}, dayAttendanceRecord, { START_DATETIME: '2026-02-30 08:52:00', END_DATETIME: '2026-11-26 24:60:00' }]) {
+    const { accessRecord } = renderDayAttendance({ distinguishAttendance: true }, undefined, record);
+    assert.equal(accessRecord.props.entry, undefined);
+    assert.equal(accessRecord.props.exit, undefined);
+  }
+});
+
+test('DDR: 비콘 저장 후 기록이 같아도 DAY 전용 출입 미확인 오류를 표시하지 않는다', async () => {
+  const env = renderDayAttendance({ distinguishAttendance: true, matchedBeacon: dayBeacon, attendanceOffice: beaconOffice }, undefined, ddrAttendanceRecord, ddrAttendanceRecord);
+  await env.buttons[0].props.onPress();
+  assert.deepEqual(env.toasts, []);
+  assert.deepEqual(env.storedRecords, [ddrAttendanceRecord]);
+});
+
+for (const props of [
+  { locationStatus: 'GPS', locationLoading: true, attendanceOffice: dayOffice },
+  { locationStatus: 'GPS', locationLoading: false, attendanceOffice: { ET_STATUS: 'N' } },
+  { locationStatus: 'NONE', locationLoading: false },
+]) {
+  test(`DDR: 위치 미확정 시 출근·퇴근 모두 저장하지 않는다 (${JSON.stringify(props)})`, async () => {
+    const env = renderDayAttendance({ ...props, distinguishAttendance: true });
+    for (const button of env.buttons) {
+      assert.equal(button.props.disabled, true);
+      await button.props.onPress();
+    }
+    assert.deepEqual(env.saves, []);
+    assert.deepEqual(env.records, []);
+  });
+}
+
+test('DDR: 저장 실패 시 출퇴근 기록을 갱신하지 않는다', async () => {
+  const env = renderDayAttendance({ distinguishAttendance: true, matchedBeacon: dayBeacon }, { TYPE: -1 });
+  await env.buttons[0].props.onPress();
+  assert.deepEqual(env.records, []);
+  assert.deepEqual(env.storedRecords, []);
+  assert.deepEqual(env.loading, [true, false]);
+});
+
+test('DAY는 단일 진입/진출 버튼을 유지한다', () => {
+  const env = renderDayAttendance({});
+  assert.equal(env.buttons.length, 1);
+  assert.equal(env.buttons[0].props.title, '진입/진출하기');
+  assert.equal(env.accessRecord.props.distinguishAttendance, false);
+});
+
+test('기록 카드는 DAY의 진입·진출과 DDR의 출근·퇴근 라벨을 구분한다', () => {
+  const React = require('react');
+  const imports = {
+    react: React,
+    'react-native': { StyleSheet: { create: value => value }, View: 'View' },
+    '@/src/components': { Icon: 'Icon', Text: 'Text' },
+    '@/src/i18n': { trMsg: (_, fallback) => fallback, useLanguageVersion() {} },
+  };
+  const source = fs.readFileSync(path.join(root, 'src/screens/MyHome/TodayAccessRecord.tsx'), 'utf8');
+  const module = { exports: {} };
+  const compiled = ts.transpileModule(source, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.React, esModuleInterop: true },
+  }).outputText;
+  new Function('require', 'module', 'exports', compiled)(name => imports[name], module, module.exports);
+  for (const [distinguishAttendance, expected] of [[false, ['진입', '진출']], [true, ['출근', '퇴근']]]) {
+    const texts = [];
+    function visit(node) {
+      if (Array.isArray(node)) return node.forEach(visit);
+      if (!node || typeof node !== 'object') return;
+      if (node.type === 'Text' && typeof node.props.children === 'string') texts.push(node.props.children);
+      visit(node.props?.children);
+    }
+    visit(module.exports.default({ distinguishAttendance }));
+    assert.deepEqual(texts, [expected[0], '기록 전', expected[1], '기록 전']);
+  }
 });

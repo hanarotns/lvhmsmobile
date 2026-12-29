@@ -1,7 +1,9 @@
 -- DB 문구 변경 및 관련 파일 변경 이력
 -- 앞으로 변경할 때는 이 파일 끝에 번호, 변경 내용, 변경 파일, 필요한 SQL을 추가합니다.
 -- DB 변경이 없으면 변경 파일과 내용만 주석으로 기록합니다.
--- 적용한 이력은 수정하지 않고 다음 번호에 정정 내역을 추가합니다.
+-- 현재 적용된 변경을 관리하며, 새로운 변경은 남아 있는 최대 번호 다음으로 추가합니다.
+-- 원복한 변경 내역과 관련 SQL은 삭제하고, 일부 원복은 해당 설명과 SQL만 정리합니다.
+-- 원복과 관계없는 이력 및 삭제로 생긴 번호의 결번은 유지합니다.
 -- 전체 파일을 재실행하지 말고 적용할 번호의 SQL만 선택해서 실행합니다.
 -- Manual commit에서 실행하고 각 UPDATE가 1행인지 확인한 후 직접 COMMIT합니다.
 -- 예상과 다르면 같은 세션에서 ROLLBACK합니다. 이 파일에는 COMMIT을 포함하지 않습니다.
@@ -456,14 +458,108 @@ INSERT INTO G1EADM.ADMSY011 (MSG_ID, MSG_LANG, L_FUNC_CODE, MSG_TYPE, KEYWORD, M
 -- ============================================================================
 -- 0034. 일용직 홈의 불필요한 조회·주소 변환 제외
 -- 변경 파일:
---   src/screens/MyHome/MYH010101.tsx: EMPLOY_TYPE이 DAY이면
---     PORM020201SVC/getMobile2 및 PORM020113SVC/LaborRefusal_get 호출 생략
+--   src/screens/MyHome/MYH010101.tsx: EMPLOY_TYPE이 DAY 또는 DDR이면
+--     부모 홈의 getInfoM·getLaborInfo 호출에서 실제 조회를 생략
+--     부모 홈의 PORM020201SVC/getMobile2 및 PORM020113SVC/LaborRefusal_get 호출 생략
 --     getALPromotionInfo, LaborRefusalNotice, LaborRefusalNotice2 호출 생략
 --     getInfoM·getLaborInfo는 상태 초기화 없이 return으로 즉시 종료
 --     일용직의 연차촉진·노무수령거부 조회 제외 조건에 설명 주석 추가
 --     getAttendanceAddress의 좌표 주소 변환 생략, GPS 사업장 조회는 유지
---     일용직 외 사원의 조회 및 주소 변환 동작 유지
+--     DAY·DDR 외 사원의 조회 및 주소 변환 동작 유지
+--     DDR 기록 조회는 공용 일용직 화면에서 별도로 수행하며 0038 참조
 --   i18n/db-changes.sql: 변경 내역 기록
 -- 신규 문구 및 DB 변경 없음
+-- DB 실행 없음
+-- ============================================================================
+
+-- ============================================================================
+-- 0035. DDR 일용직(직고용) 홈의 출근·퇴근 구분 추가
+-- 변경 파일:
+--   src/screens/MyHome/MYH010101.tsx: DAY와 DDR을 일용직 홈으로 우선 분기하고
+--     부모 홈의 중복 출퇴근 조회·연차촉진·노무수령거부 조회 및 주소 변환 제외 적용
+--     DDR에만 distinguishAttendance=true를 전달해 출근·퇴근 구분 활성화
+--   src/screens/MyHome/BeaconAttendanceScreen.tsx: DDR에 출근하기·퇴근하기 버튼 표시
+--     WA_TYPE을 출근 S / 퇴근 E로 구분
+--     DAY의 단일 진입·진출 버튼과 빈 WA_TYPE 유지
+--     비콘/GPS 위치 확인 화면 공유
+--   src/screens/MyHome/TodayAccessRecord.tsx: DDR 기록 라벨을 출근·퇴근으로 표시
+--   scripts/attendance-location.test.cjs: DDR 홈 분기·조회 제외·주소 변환 생략,
+--     비콘/GPS 출퇴근 저장 구분·미확정 위치 차단·실패 시 미갱신·기록 라벨 검증 추가
+--     기존 테스트의 조회 요청 필드 WORKING_DATE 및 GPS 저장 구분 APP 기대값 갱신
+--   i18n/db-changes.sql: 변경 내역 기록
+-- 기존 메시지 ID 재사용, 신규 문구 및 DB 변경 없음
+-- DB 실행 없음
+-- ============================================================================
+
+-- ============================================================================
+-- 0036. DDR 출근·퇴근 버튼 색상 구분
+-- 변경 파일:
+--   src/screens/MyHome/BeaconAttendanceScreen.tsx: DDR 출근·퇴근 버튼에
+--     활성 상태별 색상 스타일을 분리하고 위치 미확인 시 기존 비활성 색상 유지
+--   i18n/db-changes.sql: 변경 내역 기록
+-- 신규 문구 및 DB 변경 없음
+-- DB 실행 없음
+-- ============================================================================
+
+-- ============================================================================
+-- 0037. DDR 버튼을 일반 홈 출근·퇴근 버튼과 동일한 색상으로 변경
+-- 변경 파일:
+--   src/screens/MyHome/BeaconAttendanceScreen.tsx: 출근 배경 #EEF8FF / 글자 #27A7FF,
+--     퇴근 배경 #D5ECFF / 글자 #003282 적용, 비활성 색상 유지
+--     DDR 출근·퇴근 버튼은 아이콘 없이 텍스트로 표시
+--   i18n/db-changes.sql: 0036의 교체된 색상 설명 정리 및 변경 내역 기록
+-- 신규 문구 및 DB 변경 없음
+-- DB 실행 없음
+-- ============================================================================
+
+-- ============================================================================
+-- 0038. DDR 출퇴근을 일반 사원용 저장·조회 API로 연결
+-- 변경 파일:
+--   src/screens/MyHome/BeaconAttendanceScreen.tsx: DDR은 WorkLog/Action.saveM의
+--     PORM020201SVC/saveMobile2로 객체 저장하고 MyHome/Action.getInfoM의
+--     PORM020201SVC/getMobile2로 최초 조회 및 저장 후 조회 수행
+--     조회 조건 WORK_DATE·WA_GUBUN, 기록 필드 START_DATETIME·END_DATETIME 사용
+--     비콘/GPS 모두 일반 홈과 동일한 사업장·SAVE_TYPE 필드로 저장
+--     비콘은 부모 홈이 매핑한 BEACON_ID·BEACON_NAME을 사업장 정보로 사용
+--     위치 미확정 시 저장을 차단하고 저장 API가 TYPE=-1을 반환하면 재조회하지 않음
+--     DDR에는 DAY 전용 MIN/MAX 비교에 따른 출입 미확인 오류 판정을 적용하지 않음
+--     DAY의 saveBeaconM·getDailyWorkerAttendanceRecords 및 MIN/MAX 기록 연결 유지
+--     DAY 조회 조건은 WORKING_DATE, GPS 저장 시 SAVE_TYPE은 APP 유지
+--   scripts/attendance-location.test.cjs: DDR 비콘/GPS 저장 payload와 조회 API,
+--     최초 조회·기록 표시·미기록·유효하지 않은 날짜·DAY 전용 오류 제외 검증
+--   i18n/db-changes.sql: 0035에서 교체된 API 설명 정리 및 변경 내역 기록
+-- 신규 문구 및 DB 변경 없음
+-- DB 실행 없음
+-- ============================================================================
+
+-- ============================================================================
+-- 0039. DDR 출퇴근 기록 카드에 지점명 연결
+-- 변경 파일:
+--   src/screens/MyHome/BeaconAttendanceScreen.tsx: getMobile2 응답의 START_AREA_NAME을
+--     출근 기록 지점명에, END_AREA_NAME을 퇴근 기록 지점명에 연결
+--     지점명이 null이거나 누락되면 기존과 같이 빈 문자열로 표시
+--   scripts/attendance-location.test.cjs: DDR 출퇴근 지점명 응답 및 표시 검증 갱신
+--   i18n/db-changes.sql: 변경 내역 기록
+-- 신규 문구 및 프론트 작업에 따른 DB 테이블·데이터 변경 없음
+-- 서버 연동 요구사항: getMobile2가 START_AREA_NAME·END_AREA_NAME을 반환해야 함
+-- 서버 mapper는 현재 저장소에 없으며 쿼리 수정·배포 여부는 확인하지 않음
+-- DB 실행 없음
+-- ============================================================================
+
+-- ============================================================================
+-- 0040. 현재 소스 기준 DDR 변경 내역 및 서버 연동 범위 정리
+-- 변경 파일:
+--   i18n/db-changes.sql: 상단 관리 규칙을 AGENTS.md와 일치하도록 수정
+--     0034~0039의 조회 생략 범위·화면 옵션·아이콘 없는 버튼·API·응답 필드 설명 보완
+-- 서버 SQL 검토안(현재 저장소 미포함, 반영 여부 미확인):
+--   getMobile2의 S는 최초 출근 START_DATETIME과 해당 기록의 START_AREA_NAME 반환
+--   getMobile2의 E는 최종 퇴근 END_DATETIME과 해당 기록의 END_AREA_NAME 반환
+--   지점명은 MAX(WAT_AREA_NAME) KEEP (DENSE_RANK FIRST ORDER BY ...)로 선택
+--   S 정렬: WA_LOG_DATETIME ASC NULLS LAST, ADD_DATE DESC NULLS LAST, SAVE_TYPE ASC
+--   E 정렬: WA_LOG_DATETIME DESC NULLS LAST, ADD_DATE DESC NULLS LAST, SAVE_TYPE ASC
+--   최상위 SELECT에 S.START_AREA_NAME·E.END_AREA_NAME 추가
+--   사용하지 않는 S.END_DATETIME·E.START_DATETIME 제거, 기존 WHERE·조인 조건 유지
+--   대화에서 제공한 시간·지점명 비교 검증 쿼리는 실제 DB에서 실행하지 않음
+-- 이번 작업은 이력 주석만 수정, 앱 소스 및 기존 DB 등록 SQL 변경 없음
 -- DB 실행 없음
 -- ============================================================================

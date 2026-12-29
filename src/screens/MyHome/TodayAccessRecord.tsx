@@ -12,21 +12,30 @@ interface AccessRecord {
 interface TodayAccessRecordProps {
   entry?: AccessRecord;
   exit?: AccessRecord;
+  distinguishAttendance?: boolean;
 }
 
-const TodayAccessRecord = ({ entry, exit }: TodayAccessRecordProps) => {
+const TodayAccessRecord = ({
+  entry,
+  exit,
+  distinguishAttendance = false,
+}: TodayAccessRecordProps) => {
   useLanguageVersion();
 
   const columns = [
     {
       key: 'entry',
-      label: trMsg('MOBILE_000677', '진입'),
+      label: distinguishAttendance
+        ? trMsg('MOBILE_000649', '출근')
+        : trMsg('MOBILE_000677', '진입'),
       color: '#48A868',
       record: entry,
     },
     {
       key: 'exit',
-      label: trMsg('MOBILE_000678', '진출'),
+      label: distinguishAttendance
+        ? trMsg('MOBILE_000650', '퇴근')
+        : trMsg('MOBILE_000678', '진출'),
       color: '#4169E1',
       record: exit,
     },

@@ -76,6 +76,7 @@ const MYH010101 = ({ navigation }) => {
   const setMenuInfo = useMenuStore((state) => state.setMenuInfo);
   const empInfo = useEmpStore((state) => state.empInfo);
   const setEmpInfo = useEmpStore((state) => state.setEmpInfo);
+  const isDailyWorker = ['DAY', 'DDR'].includes(empInfo?.EMPLOY_TYPE);
 
   const [coverLoading, setCoverLoading] = useState(true);
   const [loading, setLoading] = useState(false);
@@ -274,6 +275,7 @@ const MYH010101 = ({ navigation }) => {
   const notice2 = laborNotice2;
   const refusal = laborRefusal;
   const getHomeViewType = () => {
+    if (isDailyWorker) return 'DAYLABORER';
     const isCheckMenuPermi = menuInfo.some(
       (item) => item.CODE === 'MMLEA030101',
     );
@@ -304,9 +306,6 @@ const MYH010101 = ({ navigation }) => {
     }
     if (!Util.isEmpty(refusal) && Util.isEmpty(refusal.CONFIRM_DATE))
       return 'REFUSAL';
-    if (empInfo?.EMPLOY_TYPE === 'DAY') {
-      return 'DAYLABORER';
-    }
     return 'HOME';
   };
   const homeViewType = getHomeViewType();
@@ -454,7 +453,7 @@ const MYH010101 = ({ navigation }) => {
    */
   const getLaborInfo = async () => {
     // 일용직은 연차촉진·노무수령거부 조회 대상에서 제외
-    if (empInfo?.EMPLOY_TYPE === 'DAY') return;
+    if (isDailyWorker) return;
     const payload = {
       S_COMPANY_CODE: empInfo?.COMPANY_CODE,
       S_EMP_ID: empInfo?.EMP_ID,
@@ -500,7 +499,7 @@ const MYH010101 = ({ navigation }) => {
    * 출퇴근 정보 조회
    */
   const getInfoM = async () => {
-    if (empInfo?.EMPLOY_TYPE === 'DAY') return;
+    if (isDailyWorker) return;
     const payload = {
       WORK_DATE: dayjs(new Date()).format('YYYYMMDD'),
       WA_GUBUN: 'GW', // GW(일반)으로 값고정 (나머지 미사용)
@@ -659,10 +658,9 @@ const MYH010101 = ({ navigation }) => {
         },
       };
       if (!gpsAllowed() || epoch !== gpsEpochRef.current) return;
-      const tempAddress =
-        empInfo?.EMPLOY_TYPE === 'DAY'
-          ? ''
-          : await getAttendanceAddress(position);
+      const tempAddress = isDailyWorker
+        ? ''
+        : await getAttendanceAddress(position);
       if (!gpsAllowed() || epoch !== gpsEpochRef.current) return;
       setAdress(tempAddress);
       const result = await WLOAction.getNearOfficeM(payload);
@@ -1231,6 +1229,7 @@ const MYH010101 = ({ navigation }) => {
                   {LayoutOfGreeting('sec')}
                   <BeaconAttendanceScreen
                     empInfo={empInfo}
+                    distinguishAttendance={empInfo?.EMPLOY_TYPE === 'DDR'}
                     setLoading={setLoading}
                     matchedBeacon={registeredBeacon ? matchedBeacon : null}
                     beaconStatus={beaconStatus}
