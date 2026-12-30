@@ -19,10 +19,10 @@
     "CHANGE_USER_ID",
     "CHANGE_USER_NAME"
   ],
-  "sourceMessageCount": 730,
+  "sourceMessageCount": 731,
   "splitMessageCount": 9,
-  "messageCount": 741,
-  "rowCount": 1482,
+  "messageCount": 742,
+  "rowCount": 1484,
   "rows": [
     {
       "MSG_ID": "MOBILE_000001",
@@ -29651,6 +29651,46 @@
       "MSG_TYPE": "L",
       "KEYWORD": "모바일사용",
       "MSG_CONTENTS": "※ The deduction may change depending on the remaining compensatory leave at final approval.",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000731",
+      "MSG_LANG": "KO",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "기기 중복",
+      "MSG_TOOLTIP": null,
+      "REMARKS": null,
+      "STATUS": "C",
+      "TIME_ZONE": "GMT +09:00",
+      "ADD_DATE": {
+        "sql": "CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP)"
+      },
+      "ADD_USER_ID": "shpark93",
+      "ADD_USER_NAME": "박소희",
+      "CHANGE_DATE": null,
+      "CHANGE_USER_ID": null,
+      "CHANGE_USER_NAME": null
+    },
+    {
+      "MSG_ID": "MOBILE_000731",
+      "MSG_LANG": "EN",
+      "L_FUNC_CODE": "POR",
+      "MSG_TYPE": "L",
+      "KEYWORD": "모바일사용",
+      "MSG_CONTENTS": "Duplicate device",
       "MSG_TOOLTIP": null,
       "REMARKS": null,
       "STATUS": "C",

@@ -365,6 +365,7 @@ const isNextDayCheckout = (elem: any): boolean => {
 
 const Form = (props: any) => {
   const { elem } = props;
+  const isDuplicateDevice = elem?.DUPLICATED_DEVICES === 'Y';
   const nextDayCheckout = isNextDayCheckout(elem);
   const logDate = String(elem?.WA_LOG_DATETIME ?? '').slice(4, 8);
   const displayLogDate = `${logDate.slice(0, 2)}-${logDate.slice(2, 4)}`;
@@ -400,6 +401,15 @@ const Form = (props: any) => {
             backgroundColor: bg2,
           }}
         >
+          {isDuplicateDevice && (
+            <Text
+              style={styles.duplicateDeviceBadge}
+              numberOfLines={1}
+              maxFontSizeMultiplier={1}
+            >
+              {trMsg('MOBILE_000731', '기기 중복')}
+            </Text>
+          )}
           <View style={{ width: '20%' }}>
             <Text style={styles.label}>{trMsg('MOBILE_000554', '시간')}</Text>
             <View style={styles.cardValueArea}>
@@ -556,6 +566,21 @@ const styles = StyleSheet.create({
     padding: 16,
     flexDirection: 'row',
     justifyContent: 'space-between',
+  },
+  duplicateDeviceBadge: {
+    position: 'absolute',
+    top: 1,
+    right: 6,
+    maxWidth: '90%',
+    paddingHorizontal: 8,
+    paddingVertical: 0,
+    borderRadius: 8,
+    backgroundColor: '#FDE4E8',
+    color: '#A52A3A',
+    fontSize: 12,
+    lineHeight: 14,
+    fontWeight: '600',
+    includeFontPadding: false,
   },
   offsiteCardForm: {
     flex: 1,

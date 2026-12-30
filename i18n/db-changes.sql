@@ -563,3 +563,24 @@ INSERT INTO G1EADM.ADMSY011 (MSG_ID, MSG_LANG, L_FUNC_CODE, MSG_TYPE, KEYWORD, M
 -- 이번 작업은 이력 주석만 수정, 앱 소스 및 기존 DB 등록 SQL 변경 없음
 -- DB 실행 없음
 -- ============================================================================
+
+-- ============================================================================
+-- 0041. 출퇴근 기록 카드에 기기 중복 배지 추가
+-- 변경 파일:
+--   src/screens/WorkLog/WLO010101.tsx:
+--     getInfoM의 DT 항목에서 DUPLICATED_DEVICES='Y'인 출근(S)·퇴근(E)에만 배지 표시
+--     기존 문구 위치·카드 크기·코드 포맷을 유지하고 Text 하나로 배지 추가
+--     배지: top 1·right 6·maxWidth 90%·좌우 여백 8·상하 여백 0
+--     글자 크기 12·줄높이 14·최대 글자 배율 1, 글자 #A52A3A·배경 #FDE4E8
+--   i18n/new-messages.json, i18n/message-mapping.json:
+--     MOBILE_000731 KO '기기 중복' / EN 'Duplicate device' 및 화면 참조 위치 추가
+--   i18n/db-registration.json, i18n/db-registration.sql, i18n/db-registration-check.sql:
+--     등록 대상 742개 ID, KO/EN 총 1484행으로 갱신
+--   I18N.md, i18n/DBEAVER.md: 등록 건수와 다음 신규 문구 ID 갱신
+--   i18n/db-changes.sql: 이번 배지 관련 변경을 하나의 이력으로 통합
+-- 영어 표시를 위해 서버 초기화 메시지에 MOBILE_000731의 EN 문구 제공 필요
+-- DB 실행: 이 작업에서는 실행하지 않음. 기등록 여부 확인 후 미등록 행만 적용
+-- ============================================================================
+
+INSERT INTO G1EADM.ADMSY011 (MSG_ID, MSG_LANG, L_FUNC_CODE, MSG_TYPE, KEYWORD, MSG_CONTENTS, MSG_TOOLTIP, REMARKS, STATUS, TIME_ZONE, ADD_DATE, ADD_USER_ID, ADD_USER_NAME, CHANGE_DATE, CHANGE_USER_ID, CHANGE_USER_NAME) VALUES ('MOBILE_000731', 'KO', 'POR', 'L', '모바일사용', '기기 중복', NULL, NULL, 'C', 'GMT +09:00', CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP), 'shpark93', '박소희', NULL, NULL, NULL);
+INSERT INTO G1EADM.ADMSY011 (MSG_ID, MSG_LANG, L_FUNC_CODE, MSG_TYPE, KEYWORD, MSG_CONTENTS, MSG_TOOLTIP, REMARKS, STATUS, TIME_ZONE, ADD_DATE, ADD_USER_ID, ADD_USER_NAME, CHANGE_DATE, CHANGE_USER_ID, CHANGE_USER_NAME) VALUES ('MOBILE_000731', 'EN', 'POR', 'L', '모바일사용', 'Duplicate device', NULL, NULL, 'C', 'GMT +09:00', CAST(SYSTIMESTAMP AT TIME ZONE '+09:00' AS TIMESTAMP), 'shpark93', '박소희', NULL, NULL, NULL);

@@ -4737,6 +4737,12 @@
       "MSG_ID": "MOBILE_000730",
       "existing": false,
       "candidates": []
+    },
+    {
+      "source": "기기 중복",
+      "MSG_ID": "MOBILE_000731",
+      "existing": false,
+      "candidates": []
     }
   ],
   "migration": {
@@ -12824,72 +12830,79 @@
         "sites": [
           {
             "file": "src/screens/WorkLog/WLO010101.tsx",
-            "line": 201,
+            "line": 210,
             "text": "yyyy년 M월",
             "MSG_ID": "MOBILE_000025",
             "existing": false
           },
           {
             "file": "src/screens/WorkLog/WLO010101.tsx",
-            "line": 323,
+            "line": 335,
             "text": "오늘",
             "MSG_ID": "MOBILE_000617",
             "existing": false
           },
           {
             "file": "src/screens/WorkLog/WLO010101.tsx",
-            "line": 387,
+            "line": 414,
             "text": "시간",
             "MSG_ID": "MOBILE_000554",
             "existing": false
           },
           {
             "file": "src/screens/WorkLog/WLO010101.tsx",
-            "line": 398,
+            "line": 425,
             "text": "구분",
             "MSG_ID": "MOBILE_000559",
             "existing": false
           },
           {
             "file": "src/screens/WorkLog/WLO010101.tsx",
-            "line": 404,
+            "line": 432,
             "text": "반경여부",
             "MSG_ID": "MOBILE_000269",
             "existing": false
           },
           {
             "file": "src/screens/WorkLog/WLO010101.tsx",
-            "line": 410,
+            "line": 440,
             "text": "지점명",
             "MSG_ID": "MOBILE_000635",
             "existing": false
           },
           {
             "file": "src/screens/WorkLog/WLO010101.tsx",
-            "line": 429,
+            "line": 460,
             "text": "시간",
             "MSG_ID": "MOBILE_000554",
             "existing": false
           },
           {
             "file": "src/screens/WorkLog/WLO010101.tsx",
-            "line": 435,
+            "line": 466,
             "text": "구분",
             "MSG_ID": "MOBILE_000559",
             "existing": false
           },
           {
             "file": "src/screens/WorkLog/WLO010101.tsx",
-            "line": 439,
+            "line": 470,
             "text": "지역",
             "MSG_ID": "MOBILE_000446",
             "existing": false
           },
           {
             "file": "src/screens/WorkLog/WLO010101.tsx",
-            "line": 447,
+            "line": 479,
             "text": "업체명 / 내용",
             "MSG_ID": "MOBILE_000357",
+            "existing": false
+          },
+          {
+            "file": "src/screens/WorkLog/WLO010101.tsx",
+            "line": 410,
+            "text": "기기 중복",
+            "MSG_ID": "MOBILE_000731",
             "existing": false
           }
         ]

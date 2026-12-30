@@ -5110,6 +5110,13 @@
       "EN": "※ The deduction may change depending on the remaining compensatory leave at final approval.",
       "PARAMETERS": [],
       "STATUS": "영문 검토 후 DB 등록"
+    },
+    {
+      "MSG_ID": "MOBILE_000731",
+      "KO": "기기 중복",
+      "EN": "Duplicate device",
+      "PARAMETERS": [],
+      "STATUS": "영문 검토 후 DB 등록"
     }
   ],
   "defaults": {
